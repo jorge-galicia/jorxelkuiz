@@ -1,4 +1,4 @@
-@extends('layouts.juego', ['titulo' => 'Partida '.$partida->pin])
+@extends('layouts.juego', ['titulo' => 'Partida '.$partida->pin, 'copos' => 70])
 
 @section('contenido')
 <div x-data="anfitrion(@js($config))" class="flex min-h-dvh flex-col">
@@ -6,6 +6,16 @@
 
     <header class="flex items-center justify-between px-6 py-3 text-lg text-white/80">
         <span class="font-bold">JorxelKuiz · <span x-text="e.titulo"></span></span>
+        <span class="flex items-center gap-2">
+            <template x-if="navidad">
+                <span class="flex gap-2 text-base">
+                    <button @click="alternarMusica()" :aria-pressed="musica" class="rounded-full bg-white/15 px-3 py-1 hover:bg-white/25"
+                            x-text="musica ? '🎵 Música: sí' : '🔇 Música: no'"></button>
+                    <button @click="alternarNieve()" :aria-pressed="nieve" class="rounded-full bg-white/15 px-3 py-1 hover:bg-white/25"
+                            x-text="nieve ? '❄️ Nieve: sí' : '❄️ Nieve: no'"></button>
+                </span>
+            </template>
+        </span>
         <span x-show="e.fase !== 'espera'">PIN <b class="font-mono">{{ $partida->pin }}</b> · <span x-text="e.jugadores"></span> <span x-text="e.modo === 'equipos' ? 'equipos' : 'jugadores'"></span></span>
     </header>
 

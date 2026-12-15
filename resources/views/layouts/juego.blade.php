@@ -11,6 +11,12 @@
 <body class="min-h-dvh select-none antialiased text-white {{ ($tema ?? 'normal') === 'navidad'
     ? 'bg-linear-to-br from-red-800 via-red-900 to-emerald-900'
     : 'bg-linear-to-br from-indigo-700 to-purple-900' }}">
-    @yield('contenido')
+    @if (($tema ?? 'normal') === 'navidad')
+        {{-- Nieve de fondo, detrás del contenido y sin bloquear los toques --}}
+        <canvas id="nieve" data-copos="{{ $copos ?? 50 }}" class="pointer-events-none fixed inset-0 z-0" aria-hidden="true"></canvas>
+    @endif
+    <div class="relative z-10">
+        @yield('contenido')
+    </div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-@extends('layouts.juego', ['titulo' => 'PIN '.$pin])
+@extends('layouts.juego', ['titulo' => 'PIN '.$pin, 'copos' => 30])
 
 @section('contenido')
 <div x-data="jugador(@js($config))" class="flex min-h-dvh flex-col">

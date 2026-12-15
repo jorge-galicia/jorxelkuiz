@@ -1,6 +1,6 @@
 # JorxelKuiz · Manual de usuario
 
-Este manual describe lo que JorxelKuiz hace hoy. El tema decembrino con nieve y música todavía está en construcción.
+Este manual describe lo que JorxelKuiz hace hoy.
 
 Contenido:
 
@@ -64,7 +64,7 @@ Es la pantalla principal. Muestra tus quizzes con su número de preguntas y su t
 | Campo | Qué es | Reglas |
 |---|---|---|
 | Título | El nombre del quiz | Obligatorio, máximo 150 caracteres |
-| Tema | La apariencia del juego | Normal o Navidad |
+| Tema | La apariencia del juego | **Navidad:** fondo rojo y verde, nieve y música. **Normal:** fondo morado, sin nieve ni música |
 | Público | Si otros anfitriones podrán usarlo | Opcional |
 
 3. Toca **Crear quiz**. Pasarás directo a la pantalla del quiz para agregar preguntas.
@@ -204,6 +204,19 @@ Una respuesta correcta vale entre **500 y 1000 puntos** según la rapidez: conte
 Después de la última pregunta, el anfitrión toca **Ver podio**. La TV muestra a los 3 primeros en el podio con confeti y, debajo, los lugares 4 y 5. Cada celular muestra su lugar final y sus puntos.
 
 Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El juego pasa directo al podio.
+
+### Tema Navidad: nieve y música
+
+Si el quiz tiene tema **Navidad**, la TV y los celulares muestran nieve cayendo detrás del juego. Arriba de la pantalla grande hay dos botones:
+
+| Botón | Qué hace |
+|---|---|
+| **🔇 Música: no / 🎵 Música: sí** | Prende o apaga *Jingle Bells* con campanitas. Empieza apagada: el navegador solo deja sonar audio después de un clic. Baja de volumen mientras hay una pregunta abierta |
+| **❄️ Nieve: sí / no** | Prende o apaga la nieve en la TV. Se recuerda para la siguiente partida en esa computadora |
+
+- La música suena solo en la TV, no en los celulares. Sube el volumen de la TV o de la laptop.
+- *Jingle Bells* es de 1857 y es de dominio público. El navegador la toca nota por nota, sin grabaciones, así que no hay problema de derechos de autor.
+- Si el celular de un jugador tiene activado "Reducir movimiento", no le sale la nieve.
 
 ### Si alguien llega tarde
 

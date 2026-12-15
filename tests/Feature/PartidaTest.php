@@ -94,6 +94,19 @@ class PartidaTest extends TestCase
         $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertOk()->assertSee(substr($p->pin, 0, 3));
     }
 
+    public function test_la_nieve_y_la_musica_solo_salen_con_tema_navidad(): void
+    {
+        $p = $this->iniciar();
+        $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertOk()
+            ->assertSee('id="nieve"', false)
+            ->assertSee('alternarMusica', false);
+        $this->get("/j/{$p->pin}")->assertSee('id="nieve"', false);
+
+        $this->quiz->update(['tema' => 'normal']);
+        $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertDontSee('id="nieve"', false);
+        $this->get("/j/{$p->pin}")->assertDontSee('id="nieve"', false);
+    }
+
     public function test_no_se_inicia_un_quiz_sin_preguntas(): void
     {
         $vacio = $this->anfitrion->quizzes()->create(['titulo' => 'Vacío', 'tema' => 'normal']);

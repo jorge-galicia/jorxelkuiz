@@ -40,6 +40,7 @@ class PartidaController extends Controller
             'unirseCorta' => preg_replace('#^https?://#', '', $unirse),
             'config' => [
                 'pin' => $partida->pin,
+                'tema' => $partida->quiz->tema,
                 'estado' => $this->juego->estado($partida),
                 'estadoUrl' => $this->juego->urlEstado($partida),
                 'unirseUrl' => route('jugar.mostrar', $partida->pin),
