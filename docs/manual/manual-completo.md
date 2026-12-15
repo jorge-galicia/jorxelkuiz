@@ -172,8 +172,8 @@ El recuadro solo aparece si el quiz tiene al menos una pregunta.
 
 1. Escanea el QR con la cámara del celular. También puedes abrir la dirección que sale en la TV y escribir el PIN.
 2. Escribe tu **apodo** (o el **nombre del equipo**), de 1 a 20 caracteres.
-3. Elige un **avatar** navideño y toca **¡Entrar!**.
-4. Tu nombre aparece en la pantalla grande. Espera a que empiece.
+3. Elige uno de los **25 avatares** navideños (reno, Santa, piñata, tamal, pingüino, chocolate caliente y más). Al tocarlo se ve su nombre. Si no eliges, te toca uno al azar. Toca **¡Entrar!**.
+4. Tu nombre y tu avatar aparecen en la pantalla grande. Tu avatar se ve arriba en tu celular durante todo el juego. Espera a que empiece.
 
 No se necesita cuenta ni instalar nada. Dos jugadores no pueden usar el mismo apodo en la misma partida.
 
@@ -191,7 +191,9 @@ No se necesita cuenta ni instalar nada. Dos jugadores no pueden usar el mismo ap
 
 1. La pantalla grande marca la respuesta correcta con ✓ y muestra cuántos eligieron cada opción.
 2. Cada celular dice **¡Correcto!** con los puntos ganados, **Incorrecto** o **No respondiste**, y el lugar que lleva el jugador.
-3. El anfitrión toca **Ver top 5** para mostrar a los 5 primeros y luego **Siguiente pregunta**.
+3. El anfitrión elige qué sigue:
+   - **Siguiente pregunta:** pasa directo a la próxima.
+   - **Ver top 5:** muestra a los 5 primeros con su avatar y sus puntos; desde ahí toca **Siguiente pregunta**.
 
 ### Puntaje
 
@@ -199,9 +201,16 @@ Una respuesta correcta vale entre **500 y 1000 puntos** según la rapidez: conte
 
 ### Final
 
-Después de la última pregunta, el anfitrión toca **Ver podio**. La TV muestra a los 3 primeros con confeti. Cada celular muestra su lugar final y sus puntos.
+Después de la última pregunta, el anfitrión toca **Ver podio**. La TV muestra a los 3 primeros en el podio con confeti y, debajo, los lugares 4 y 5. Cada celular muestra su lugar final y sus puntos.
 
 Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El juego pasa directo al podio.
+
+### Si alguien llega tarde
+
+- Puede entrar con el mismo PIN o QR en cualquier momento antes del podio.
+- La pantalla grande muestra unos segundos un aviso arriba a la derecha, por ejemplo "Ana se unió", con su avatar.
+- Si entra durante una pregunta, puede contestarla con el tiempo que quede. Los puntos se cuentan desde que se abrió la pregunta, así que gana menos aunque acierte.
+- Las preguntas que ya pasaron le cuentan 0 puntos.
 
 ### Si se cae el internet
 
@@ -242,6 +251,7 @@ Comandos desde la carpeta del proyecto:
 | Compilar estilos y scripts | `npm run build` |
 | Habilitar imágenes subidas | `php artisan storage:link` |
 | Revisión completa antes de subir cambios | `powershell -File scripts/pre-push.ps1` |
+| Volver a descargar los avatares | `powershell -File scripts/descargar-avatares.ps1` |
 | Simular una partida con 60 jugadores (solo local) | `php scripts/simular-partida.php --jugadores=60 --preguntas=3` |
 | Borrar jugadores de más de 30 días y cerrar partidas abandonadas | `php artisan kuiz:limpiar` |
 
@@ -254,6 +264,10 @@ En el cPanel agrega un cron que corra cada minuto:
 ```
 
 Con eso, `kuiz:limpiar` corre solo todos los días a las 4:00. Borra los jugadores y respuestas de más de 30 días, cierra las partidas abiertas sin actividad por más de un día y borra sus archivos de estado.
+
+### Avatares
+
+Son 25 imágenes de **Noto Emoji** de Google (licencia Apache 2.0) guardadas en `public/avatares`, con su licencia en `public/avatares/LICENSE.txt`. Están dentro del proyecto para que todos los celulares, Android o iPhone, vean el mismo dibujo. Pesan 258 KB en total y cada celular las descarga una sola vez.
 
 ### Archivos de estado
 

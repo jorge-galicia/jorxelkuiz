@@ -46,7 +46,7 @@ class PartidaController extends Controller
                 'avanzarUrl' => route('partidas.avanzar', $partida),
                 'terminarUrl' => route('partidas.terminar', $partida),
                 'ahora' => $this->juego->ahoraMs(),
-                'avatares' => PartidaService::AVATARES,
+                'avatares' => PartidaService::avatares(),
             ],
         ]);
     }
@@ -55,11 +55,12 @@ class PartidaController extends Controller
     {
         Gate::authorize('update', $partida->quiz);
 
-        $desde = $request->validate([
+        $datos = $request->validate([
             'desde' => ['required', Rule::in(['espera', 'pregunta', 'resultado', 'ranking'])],
-        ])['desde'];
+            'saltar_ranking' => ['nullable', 'boolean'],
+        ]);
 
-        return $this->responderEstado($this->juego->avanzar($partida, $desde));
+        return $this->responderEstado($this->juego->avanzar($partida, $datos['desde'], $request->boolean('saltar_ranking')));
     }
 
     public function terminar(Partida $partida): JsonResponse

@@ -9,6 +9,16 @@
         <span x-show="e.fase !== 'espera'">PIN <b class="font-mono">{{ $partida->pin }}</b> · <span x-text="e.jugadores"></span> <span x-text="e.modo === 'equipos' ? 'equipos' : 'jugadores'"></span></span>
     </header>
 
+    {{-- Avisos de quien entra a media partida --}}
+    <div class="pointer-events-none fixed right-6 top-16 z-50 flex flex-col items-end gap-2" aria-live="polite">
+        <template x-for="j in avisos" :key="j.id">
+            <div class="flex items-center gap-3 rounded-full bg-white py-1 pl-1 pr-5 text-2xl font-bold text-slate-900 shadow-xl">
+                <img :src="avatar(j.v)" alt="" class="h-11 w-11">
+                <span><span x-text="j.a"></span> se unió</span>
+            </div>
+        </template>
+    </div>
+
     <p x-show="error" x-cloak x-text="error" class="mx-6 rounded-lg bg-black/40 px-4 py-2 text-lg text-yellow-300"></p>
 
     {{-- Sala de espera --}}
@@ -29,7 +39,10 @@
             <p x-show="e.jugadores === 0" class="text-xl text-white/70">Esperando jugadores…</p>
             <ul class="flex flex-wrap gap-2">
                 <template x-for="j in e.lobby ?? []" :key="j.a">
-                    <li class="rounded-full bg-white/15 px-4 py-2 text-2xl"><span x-text="avatar(j.v)"></span> <span x-text="j.a"></span></li>
+                    <li class="flex items-center gap-2 rounded-full bg-white/15 py-1 pl-1 pr-4 text-2xl">
+                        <img :src="avatar(j.v)" alt="" class="h-11 w-11">
+                        <span x-text="j.a"></span>
+                    </li>
                 </template>
             </ul>
         </div>
@@ -66,12 +79,18 @@
                 </template>
             </div>
 
-            <div class="mt-6 flex justify-end">
+            <div class="mt-6 flex flex-wrap justify-end gap-3">
                 <button x-show="e.fase === 'pregunta'" @click="avanzar('pregunta')" :disabled="enviando"
                         class="rounded-xl bg-white/20 px-6 py-3 text-xl hover:bg-white/30">Cerrar pregunta</button>
-                <button x-show="e.fase === 'resultado'" @click="avanzar('resultado')" :disabled="enviando"
+
+                {{-- Tras el resultado el anfitrión elige: ver el top 5 o pasar directo a la siguiente. --}}
+                <template x-if="e.fase === 'resultado' && e.pregunta.n < e.total">
+                    <button @click="avanzar('resultado')" :disabled="enviando"
+                            class="rounded-2xl bg-white/20 px-8 py-4 text-2xl font-bold hover:bg-white/30">Ver top 5</button>
+                </template>
+                <button x-show="e.fase === 'resultado'" @click="avanzar('resultado', e.pregunta.n < e.total)" :disabled="enviando"
                         class="rounded-2xl bg-green-500 px-10 py-4 text-3xl font-black shadow-lg hover:bg-green-400"
-                        x-text="e.pregunta.n >= e.total ? 'Ver podio' : 'Ver top 5'"></button>
+                        x-text="e.pregunta.n >= e.total ? 'Ver podio' : 'Siguiente pregunta'"></button>
             </div>
         </section>
     </template>
@@ -82,9 +101,9 @@
             <h1 class="mb-6 text-5xl font-black">Top 5</h1>
             <ol class="w-full max-w-3xl space-y-3">
                 <template x-for="(j, i) in e.top" :key="j.a">
-                    <li class="flex items-center gap-4 rounded-2xl bg-white/15 px-6 py-4 text-3xl">
+                    <li class="flex items-center gap-4 rounded-2xl bg-white/15 px-6 py-3 text-3xl">
                         <span class="w-10 font-black" x-text="i + 1"></span>
-                        <span x-text="avatar(j.v)"></span>
+                        <img :src="avatar(j.v)" alt="" class="h-14 w-14">
                         <span class="flex-1 font-bold" x-text="j.a"></span>
                         <span class="font-mono" x-text="j.p"></span>
                     </li>
@@ -95,7 +114,7 @@
         </section>
     </template>
 
-    {{-- Podio --}}
+    {{-- Podio con los 3 primeros y, debajo, los lugares 4 y 5 --}}
     <template x-if="e.fase === 'podio'">
         <section class="flex flex-1 flex-col items-center justify-center p-6">
             <h1 class="mb-10 text-6xl font-black">¡Podio!</h1>
@@ -103,7 +122,7 @@
             <div class="flex items-end gap-4">
                 <template x-for="lugar in [1, 0, 2].filter((i) => e.top?.[i])" :key="lugar">
                     <div class="flex w-44 flex-col items-center">
-                        <span class="text-7xl" x-text="avatar(e.top[lugar].v)"></span>
+                        <img :src="avatar(e.top[lugar].v)" alt="" class="h-28 w-28 drop-shadow-xl">
                         <span class="mt-2 text-center text-2xl font-bold" x-text="e.top[lugar].a"></span>
                         <span class="text-xl" x-text="e.top[lugar].p + ' pts'"></span>
                         <div class="mt-2 flex w-full justify-center rounded-t-2xl pt-3 text-5xl font-black text-slate-900"
@@ -111,7 +130,19 @@
                     </div>
                 </template>
             </div>
-            <a href="{{ route('quizzes.edit', $partida->quiz) }}" class="mt-12 rounded-xl bg-white/20 px-6 py-3 text-xl hover:bg-white/30">Volver al quiz</a>
+
+            <ol x-show="(e.top ?? []).length > 3" class="mt-8 w-full max-w-xl space-y-2">
+                <template x-for="(j, i) in (e.top ?? []).slice(3, 5)" :key="j.a">
+                    <li class="flex items-center gap-4 rounded-2xl bg-white/15 px-5 py-2 text-2xl">
+                        <span class="w-8 font-black" x-text="i + 4"></span>
+                        <img :src="avatar(j.v)" alt="" class="h-11 w-11">
+                        <span class="flex-1 font-bold" x-text="j.a"></span>
+                        <span class="font-mono" x-text="j.p + ' pts'"></span>
+                    </li>
+                </template>
+            </ol>
+
+            <a href="{{ route('quizzes.edit', $partida->quiz) }}" class="mt-10 rounded-xl bg-white/20 px-6 py-3 text-xl hover:bg-white/30">Volver al quiz</a>
         </section>
     </template>
 

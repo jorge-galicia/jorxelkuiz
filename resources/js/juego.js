@@ -84,6 +84,9 @@ export function anfitrion(cfg) {
         error: '',
         sinConexion: false,
         cerrada: null,
+        avisos: [],
+        // Los que ya estaban al abrir la pantalla no generan aviso.
+        ultimoVisto: Math.max(0, ...(cfg.estado.ultimos ?? []).map((j) => j.id)),
 
         init() {
             QRCode.toCanvas(this.$refs.qr, cfg.unirseUrl, { width: 320, margin: 1 });
@@ -96,6 +99,19 @@ export function anfitrion(cfg) {
             const antes = this.e.fase;
             this.e = e;
             if (e.fase === 'podio' && antes !== 'podio') lanzarConfeti();
+            this.avisarLlegadas(e);
+        },
+
+        // En la sala de espera ya se ve la lista; a media partida se avisa con un globo unos segundos.
+        avisarLlegadas(e) {
+            const nuevos = (e.ultimos ?? []).filter((j) => j.id > this.ultimoVisto).sort((a, b) => a.id - b.id);
+            if (!nuevos.length) return;
+            this.ultimoVisto = nuevos[nuevos.length - 1].id;
+            if (e.fase === 'espera') return;
+            for (const j of nuevos) {
+                this.avisos.push(j);
+                setTimeout(() => (this.avisos = this.avisos.filter((a) => a.id !== j.id)), 4000);
+            }
         },
 
         tic() {
@@ -110,15 +126,15 @@ export function anfitrion(cfg) {
         },
 
         avatar(clave) {
-            return cfg.avatares[clave] ?? '🙂';
+            return cfg.avatares[clave]?.url ?? '';
         },
 
-        async avanzar(desde) {
+        async avanzar(desde, saltarRanking = false) {
             if (this.enviando) return;
             this.enviando = true;
             this.error = '';
             try {
-                const { data } = await axios.post(cfg.avanzarUrl, { desde });
+                const { data } = await axios.post(cfg.avanzarUrl, { desde, saltar_ranking: saltarRanking });
                 this.offset = data.ahora - Date.now();
                 this.sondeo.forzar(data.estado);
             } catch (err) {
@@ -155,7 +171,8 @@ export function jugador(cfg) {
         e: null,
         yo: null,
         apodo: '',
-        avatar: Object.keys(cfg.avatares)[0],
+        // Avatar al azar para que no todos queden con el mismo si no eligen.
+        avatar: Object.keys(cfg.avatares)[Math.floor(Math.random() * Object.keys(cfg.avatares).length)],
         avatares: cfg.avatares,
         colores: COLORES,
         errores: {},

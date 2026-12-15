@@ -27,10 +27,31 @@ class PartidaService
 {
     public const COLORES = ['rojo', 'azul', 'amarillo', 'verde'];
 
+    /**
+     * Avatares navideños: clave => nombre. La imagen está en public/avatares/<clave>.svg
+     * (Noto Emoji de Google, licencia Apache 2.0; se descargan con scripts/descargar-avatares.ps1).
+     */
     public const AVATARES = [
-        'reno' => '🦌', 'santa' => '🎅', 'arbol' => '🎄', 'muneco' => '⛄', 'estrella' => '⭐',
-        'regalo' => '🎁', 'campana' => '🔔', 'galleta' => '🍪', 'pinguino' => '🐧', 'angel' => '👼',
+        'reno' => 'Reno', 'santa' => 'Santa Claus', 'mama_noel' => 'Mamá Noel', 'arbol' => 'Árbol de Navidad',
+        'muneco' => 'Muñeco de nieve', 'estrella' => 'Estrella', 'regalo' => 'Regalo', 'campana' => 'Campana',
+        'galleta' => 'Galleta', 'pinguino' => 'Pingüino', 'angel' => 'Angelito', 'copo' => 'Copo de nieve',
+        'vela' => 'Vela', 'pinata' => 'Piñata', 'tamal' => 'Tamal', 'chocolate' => 'Chocolate caliente',
+        'oso_polar' => 'Oso polar', 'calcetin' => 'Calcetín', 'dulce' => 'Dulce', 'bufanda' => 'Bufanda',
+        'fuegos' => 'Fuegos artificiales', 'confeti' => 'Confeti', 'mono' => 'Moño', 'pastel' => 'Pastel',
+        'paloma' => 'Paloma',
     ];
+
+    /**
+     * Para las vistas: clave => [nombre, url de la imagen].
+     *
+     * @return array<string, array{nombre: string, url: string}>
+     */
+    public static function avatares(): array
+    {
+        return collect(self::AVATARES)
+            ->map(fn ($nombre, $clave) => ['nombre' => $nombre, 'url' => asset("avatares/$clave.svg")])
+            ->all();
+    }
 
     /** @var array<int, Collection<int, Pregunta>> */
     private array $preguntas = [];
@@ -166,9 +187,9 @@ class PartidaService
      * Pasa a la siguiente fase solo si la partida sigue en $desde.
      * Así un doble clic o el reloj y el botón al mismo tiempo no se saltan una fase.
      */
-    public function avanzar(Partida $partida, string $desde): Partida
+    public function avanzar(Partida $partida, string $desde, bool $saltarRanking = false): Partida
     {
-        DB::transaction(function () use ($partida, $desde) {
+        DB::transaction(function () use ($partida, $desde, $saltarRanking) {
             $p = Partida::lockForUpdate()->findOrFail($partida->id);
 
             if ($p->fase !== $desde) {
@@ -192,8 +213,11 @@ class PartidaService
                     break;
 
                 case 'resultado':
+                    // El anfitrión elige: ver el top 5 o pasar directo a la siguiente pregunta.
                     if ($p->pregunta_orden >= $total) {
                         $this->finalizar($p);
+                    } elseif ($saltarRanking) {
+                        $this->iniciarPregunta($p, $p->pregunta_orden + 1);
                     } else {
                         $p->fase = 'ranking';
                     }
@@ -241,6 +265,9 @@ class PartidaService
             'tema' => $p->quiz->tema,
             'total' => $preguntas->count(),
             'jugadores' => $p->jugadores()->count(),
+            // Los últimos en entrar, para que la pantalla grande avise de quien llega tarde.
+            'ultimos' => $p->jugadores()->latest('id')->limit(3)->get(['id', 'apodo', 'avatar'])
+                ->map(fn ($j) => ['id' => $j->id, 'a' => $j->apodo, 'v' => $j->avatar])->values()->all(),
         ];
 
         if ($p->fase === 'espera') {

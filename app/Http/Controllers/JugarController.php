@@ -50,7 +50,7 @@ class JugarController extends Controller
                 'pin' => $pin,
                 'estadoUrl' => $this->juego->urlEstado($partida),
                 'ahora' => $this->juego->ahoraMs(),
-                'avatares' => PartidaService::AVATARES,
+                'avatares' => PartidaService::avatares(),
                 'urls' => [
                     'unirse' => route('jugar.unirse', $pin),
                     'reconectar' => route('jugar.reconectar', $pin),

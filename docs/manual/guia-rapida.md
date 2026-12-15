@@ -14,10 +14,10 @@ También tienes listo el quiz **Navidad mexicana** con 15 preguntas.
 
 1. Conecta la laptop a la TV y abre el quiz.
 2. Elige **Individual** o **Equipos** y toca **Iniciar partida**.
-3. Los jugadores escanean el QR de la TV, o entran a la dirección que aparece y escriben el PIN. Luego eligen apodo y avatar.
+3. Los jugadores escanean el QR de la TV, o entran a la dirección que aparece y escriben el PIN. Luego escriben su apodo y eligen uno de los 25 avatares navideños.
 4. Cuando estén todos, toca **Empezar**.
 5. En cada pregunta, los jugadores tocan el color de su respuesta en el celular.
-6. Toca **Ver top 5** y luego **Siguiente pregunta**. Al final, **Ver podio**.
+6. Después de cada respuesta toca **Siguiente pregunta**, o **Ver top 5** si quieres mostrar quién va ganando. Al final toca **Ver podio**: salen los 3 primeros y los lugares 4 y 5.
 
 ## Puntos
 
@@ -25,6 +25,7 @@ Una respuesta correcta vale de 500 a 1000 puntos: más rápido, más puntos. Una
 
 ## Si algo falla
 
+- Si alguien llega tarde, puede entrar con el mismo PIN; la TV avisa "se unió".
 - Si a un jugador se le cae el internet, vuelve a abrir la página y regresa con sus puntos.
 - Si una partida no tiene jugadores, el botón **Empezar** sale gris.
 

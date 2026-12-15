@@ -24,6 +24,8 @@ class PartidaTest extends TestCase
         parent::setUp();
         config(['kuiz.ruta_estado' => storage_path('framework/testing/kuiz')]);
         File::deleteDirectory(config('kuiz.ruta_estado'));
+        // Reloj congelado: el puntaje depende de milisegundos y la prueba no debe depender de lo rápido que corra.
+        $this->freezeTime();
 
         $this->anfitrion = User::factory()->create();
         $this->quiz = $this->anfitrion->quizzes()->create(['titulo' => 'Posada', 'tema' => 'navidad']);
@@ -219,6 +221,52 @@ class PartidaTest extends TestCase
         $this->avanzar($p, 'espera')->assertJsonPath('estado.fase', 'pregunta')->assertJsonPath('estado.pregunta.n', 1);
         $this->avanzar($p, 'pregunta');
         $this->avanzar($p, 'pregunta')->assertJsonPath('estado.fase', 'resultado');
+    }
+
+    public function test_tras_el_resultado_se_puede_pasar_directo_a_la_siguiente(): void
+    {
+        $p = $this->iniciar();
+        $this->unir($p, 'Ana');
+        $this->avanzar($p, 'espera');
+        $this->avanzar($p, 'pregunta');
+
+        $this->actingAs($this->anfitrion)->postJson("/partidas/{$p->id}/avanzar", ['desde' => 'resultado', 'saltar_ranking' => true])
+            ->assertJsonPath('estado.fase', 'pregunta')
+            ->assertJsonPath('estado.pregunta.n', 2);
+
+        // En la última pregunta, saltar el ranking igual lleva al podio.
+        $this->avanzar($p, 'pregunta');
+        $this->actingAs($this->anfitrion)->postJson("/partidas/{$p->id}/avanzar", ['desde' => 'resultado', 'saltar_ranking' => true])
+            ->assertJsonPath('estado.fase', 'podio');
+    }
+
+    public function test_el_json_avisa_quien_entra_a_media_partida(): void
+    {
+        $p = $this->iniciar();
+        $this->unir($p, 'Ana');
+        $this->avanzar($p, 'espera');
+        $this->unir($p, 'Tardío', 'pinata');
+
+        $estado = $this->estadoPublico($p);
+        $this->assertSame('pregunta', $estado['fase']);
+        $this->assertSame(['a' => 'Tardío', 'v' => 'pinata'], array_intersect_key($estado['ultimos'][0], ['a' => 1, 'v' => 1]));
+        $this->assertSame(2, $estado['jugadores']);
+        $this->assertArrayNotHasKey('token_reconexion', $estado['ultimos'][0]);
+    }
+
+    public function test_cada_avatar_tiene_su_imagen_sin_codigo(): void
+    {
+        $this->assertGreaterThanOrEqual(20, count(PartidaService::AVATARES));
+
+        foreach (array_keys(PartidaService::AVATARES) as $clave) {
+            $ruta = public_path("avatares/$clave.svg");
+            $this->assertFileExists($ruta, "Falta la imagen del avatar $clave");
+            $svg = File::get($ruta);
+            $this->assertStringContainsString('<svg', $svg);
+            $this->assertDoesNotMatchRegularExpression('/<script|javascript:|\son\w+=|<foreignObject/i', $svg, "El avatar $clave trae código");
+        }
+
+        $this->assertFileExists(public_path('avatares/LICENSE.txt'));
     }
 
     public function test_no_empieza_sin_jugadores(): void

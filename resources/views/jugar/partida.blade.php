@@ -7,7 +7,7 @@
     <p x-show="paso === 'cargando'" class="m-auto text-xl">Cargando…</p>
 
     {{-- Unirse --}}
-    <form x-show="paso === 'unirse'" x-cloak @submit.prevent="unirse" class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-5 p-6">
+    <form x-show="paso === 'unirse'" x-cloak @submit.prevent="unirse" class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-5 p-6">
         <h1 class="text-center text-4xl font-black">JorxelKuiz</h1>
         <p class="text-center text-white/80">PIN {{ $pin }}</p>
 
@@ -19,11 +19,16 @@
         </div>
 
         <fieldset>
-            <legend class="mb-2 text-lg font-semibold">Elige tu avatar</legend>
+            <legend class="mb-2 flex w-full items-center justify-between text-lg font-semibold">
+                <span>Elige tu avatar</span>
+                <span class="text-base font-normal text-white/80" x-text="avatares[avatar]?.nombre"></span>
+            </legend>
             <div class="grid grid-cols-5 gap-2">
-                <template x-for="(emoji, clave) in avatares" :key="clave">
-                    <button type="button" @click="avatar = clave" x-text="emoji" :aria-label="clave" :aria-pressed="avatar === clave"
-                            class="rounded-xl py-2 text-4xl" :class="avatar === clave ? 'bg-white ring-4 ring-yellow-300' : 'bg-white/20'"></button>
+                <template x-for="(datos, clave) in avatares" :key="clave">
+                    <button type="button" @click="avatar = clave" :aria-label="datos.nombre" :aria-pressed="avatar === clave"
+                            class="aspect-square rounded-xl p-1.5 transition" :class="avatar === clave ? 'scale-110 bg-white ring-4 ring-yellow-300' : 'bg-white/20'">
+                        <img :src="datos.url" :alt="datos.nombre" class="h-full w-full" loading="lazy" draggable="false">
+                    </button>
                 </template>
             </div>
             <p x-show="errores.avatar" x-text="errores.avatar?.[0]" class="mt-1 text-yellow-300"></p>
@@ -36,14 +41,17 @@
     {{-- Juego --}}
     <template x-if="paso === 'juego' && e">
         <div class="flex flex-1 flex-col">
-            <header class="flex items-center justify-between bg-black/25 px-4 py-2 text-lg">
-                <span><span x-text="avatares[yo?.avatar]"></span> <b x-text="yo?.apodo"></b></span>
+            <header class="flex items-center justify-between gap-2 bg-black/25 px-4 py-2 text-lg">
+                <span class="flex min-w-0 items-center gap-2">
+                    <img :src="avatares[yo?.avatar]?.url" alt="" class="h-9 w-9 shrink-0">
+                    <b class="truncate" x-text="yo?.apodo"></b>
+                </span>
                 <span x-show="e.fase === 'pregunta'" class="font-mono font-bold" x-text="restante + ' s'"></span>
-                <span x-text="(yo?.puntos ?? 0) + ' pts'"></span>
+                <span class="shrink-0" x-text="(yo?.puntos ?? 0) + ' pts'"></span>
             </header>
 
             <div x-show="e.fase === 'espera'" class="m-auto p-6 text-center">
-                <p class="text-8xl" x-text="avatares[yo?.avatar]"></p>
+                <img :src="avatares[yo?.avatar]?.url" :alt="avatares[yo?.avatar]?.nombre" class="mx-auto h-40 w-40 drop-shadow-xl">
                 <p class="mt-4 text-3xl font-bold">¡Ya estás dentro!</p>
                 <p class="mt-2 text-lg text-white/80">Mira la pantalla grande. El juego empieza pronto.</p>
             </div>
@@ -80,7 +88,8 @@
             </div>
 
             <div x-show="e.fase === 'podio'" class="m-auto p-6 text-center">
-                <p class="text-8xl" x-text="yo?.lugar === 1 ? '🥇' : yo?.lugar === 2 ? '🥈' : yo?.lugar === 3 ? '🥉' : '🎉'"></p>
+                <img :src="avatares[yo?.avatar]?.url" alt="" class="mx-auto h-32 w-32 drop-shadow-xl">
+                <p class="mt-2 text-6xl" x-text="yo?.lugar === 1 ? '🥇' : yo?.lugar === 2 ? '🥈' : yo?.lugar === 3 ? '🥉' : '🎉'"></p>
                 <p class="mt-4 text-3xl font-black">¡Terminó la partida!</p>
                 <p x-show="yo?.lugar" class="mt-3 text-xl">Quedaste en el lugar <b x-text="yo?.lugar"></b> de <span x-text="yo?.jugadores"></span></p>
                 <p class="mt-1 text-xl">con <b x-text="yo?.puntos"></b> puntos</p>
