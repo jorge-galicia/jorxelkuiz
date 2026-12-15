@@ -130,7 +130,9 @@ try {
         $lat['unirse'][] = $ms;
         $tokens[$i] = json_decode((string) $cuerpo, true)['token'] ?? null;
         if ($codigo !== 201 || ! $tokens[$i]) {
-            $errores[] = "Unirse jugador $i: $codigo ".substr((string) $cuerpo, 0, 120);
+            // Para diagnosticar un 419: qué cookies tenía guardadas ese jugador.
+            $nombres = array_map(fn ($l) => explode("\t", trim($l))[5] ?? '?', array_filter(file($cookies[$i]) ?: [], fn ($l) => substr_count($l, "\t") >= 6));
+            $errores[] = "Unirse jugador $i: $codigo ".substr((string) $cuerpo, 0, 120).' · cookies: '.implode(',', $nombres);
         }
     }
 

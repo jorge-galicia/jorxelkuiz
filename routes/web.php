@@ -9,16 +9,16 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/quizzes');
 
-// Jugadores: sin cuenta. Los límites son por IP y holgados porque toda una familia
-// o un salón puede compartir la misma IP del WiFi.
+// Jugadores: sin cuenta. Toda una familia o un salón puede compartir la misma IP del WiFi,
+// así que no hay límite por IP para quien entra bien: JugarController solo frena los PIN equivocados.
 Route::get('/j', [JugarController::class, 'inicio'])->name('jugar.inicio');
-Route::post('/j', [JugarController::class, 'buscar'])->middleware('throttle:60,1')->name('jugar.buscar');
+Route::post('/j', [JugarController::class, 'buscar'])->name('jugar.buscar');
 
 Route::prefix('/j/{pin}')->where(['pin' => '[0-9]{6}'])->controller(JugarController::class)->group(function () {
-    Route::get('/', 'mostrar')->middleware('throttle:120,1')->name('jugar.mostrar');
-    Route::post('/unirse', 'unirse')->middleware('throttle:120,1')->name('jugar.unirse');
-    Route::post('/reconectar', 'reconectar')->middleware('throttle:120,1')->name('jugar.reconectar');
-    // Exigen un token de 64 caracteres; sin límite por IP para no frenar a un salón entero.
+    Route::get('/', 'mostrar')->name('jugar.mostrar');
+    Route::post('/unirse', 'unirse')->name('jugar.unirse');
+    // Exigen un token de 64 caracteres aleatorios: no se pueden adivinar.
+    Route::post('/reconectar', 'reconectar')->name('jugar.reconectar');
     Route::post('/responder', 'responder')->name('jugar.responder');
     Route::get('/yo', 'yo')->name('jugar.yo');
 });

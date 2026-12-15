@@ -248,6 +248,7 @@ Si el quiz tiene tema **Navidad**, la TV y los celulares muestran nieve cayendo 
 | "No hay ninguna partida abierta con ese PIN" | Revisa los 6 dígitos en la TV. Si la partida ya terminó, el anfitrión debe iniciar otra |
 | "Ese nombre ya está en uso" | Otro jugador ya tiene ese apodo; elige uno distinto |
 | "La partida está llena" | Ya hay 80 jugadores o equipos |
+| "Demasiados PIN equivocados" | Desde esa red se escribieron más de 30 PIN incorrectos en un minuto. Espera un minuto. Esto frena a quien intenta adivinar PINs; quien escribe el PIN correcto nunca se bloquea, aunque toda la familia use el mismo WiFi |
 | El botón **Empezar** está gris | Todavía no entra ningún jugador |
 | El celular no puede abrir el QR en pruebas locales | La laptop debe abrir JorxelKuiz con su IP de la red (por ejemplo `http://192.168.1.50/jorxelQuiz/public`) y no con `localhost`; el QR usa la misma dirección |
 | Los celulares tardan en ver la siguiente pregunta | Es normal un retraso de hasta 1 segundo. Si es mayor, revisa la señal del WiFi |
@@ -285,6 +286,8 @@ Son 26 imágenes en `public/avatares`. `jorxel.svg` es el logo propio de Jorxel 
 ### Archivos de estado
 
 Cada partida escribe su estado en `public/kuiz/<código>.json`. Apache sirve ese archivo directo a los celulares, sin pasar por PHP, y por eso el juego aguanta 60 jugadores en el cPanel. La carpeta debe tener permiso de escritura para PHP. Esos archivos no se suben a git.
+
+En el `.env` de producción deja `CACHE_STORE=file`: así el contador de PIN equivocados no carga la base de datos.
 
 Para un rendimiento aceptable, PHP necesita **OPcache** activo (`zend_extension=opcache` y `opcache.enable=1` en `php.ini`).
 

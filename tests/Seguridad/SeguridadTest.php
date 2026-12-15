@@ -84,11 +84,35 @@ class SeguridadTest extends TestCase
 
     public function test_adivinar_pines_se_frena(): void
     {
-        for ($i = 0; $i < 60; $i++) {
+        for ($i = 0; $i < 30; $i++) {
             $this->post('/j', ['pin' => str_pad((string) $i, 6, '0', STR_PAD_LEFT)]);
         }
 
         $this->post('/j', ['pin' => '123456'])->assertStatus(429);
+    }
+
+    public function test_adivinar_pines_por_cualquier_ruta_cuenta_igual(): void
+    {
+        for ($i = 0; $i < 15; $i++) {
+            $this->get('/j/'.str_pad((string) $i, 6, '0', STR_PAD_LEFT));
+            $this->postJson('/j/'.str_pad((string) ($i + 100), 6, '0', STR_PAD_LEFT).'/unirse', ['apodo' => 'X', 'avatar' => 'reno']);
+        }
+
+        $this->get('/j/999999')->assertStatus(429);
+        $this->postJson('/j/999998/unirse', ['apodo' => 'X', 'avatar' => 'reno'])->assertStatus(429);
+    }
+
+    public function test_quien_entra_con_el_pin_correcto_nunca_se_frena(): void
+    {
+        [, $partida] = $this->partidaJugando();
+
+        // Como una familia de 60 en el mismo WiFi: misma IP, todos con el PIN correcto.
+        for ($i = 0; $i < 60; $i++) {
+            $this->get("/j/{$partida->pin}")->assertOk();
+            $this->postJson("/j/{$partida->pin}/unirse", ['apodo' => "Primo $i", 'avatar' => 'reno'])->assertCreated();
+        }
+
+        \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
     }
 
     public function test_toda_ruta_no_publica_exige_sesion(): void

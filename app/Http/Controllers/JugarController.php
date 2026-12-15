@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Jugador;
+use App\Models\Partida;
 use App\Services\JuegoException;
 use App\Services\PartidaService;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -16,6 +19,8 @@ use Illuminate\View\View;
  */
 class JugarController extends Controller
 {
+    private const PINES_EQUIVOCADOS_POR_MINUTO = 30;
+
     public function __construct(private PartidaService $juego) {}
 
     public function inicio(): View
@@ -27,16 +32,16 @@ class JugarController extends Controller
     {
         $pin = $request->validate(['pin' => ['required', 'digits:6']], [], ['pin' => 'PIN'])['pin'];
 
-        if (! $this->juego->activaPorPin($pin)) {
+        if (! $this->partidaPorPin($request, $pin)) {
             return back()->withInput()->withErrors(['pin' => 'No hay ninguna partida abierta con ese PIN.']);
         }
 
         return redirect()->route('jugar.mostrar', $pin);
     }
 
-    public function mostrar(string $pin): View|RedirectResponse
+    public function mostrar(Request $request, string $pin): View|RedirectResponse
     {
-        $partida = $this->juego->activaPorPin($pin);
+        $partida = $this->partidaPorPin($request, $pin);
 
         if (! $partida) {
             return redirect()->route('jugar.inicio')->withErrors(['pin' => 'Esa partida ya terminó o el PIN no existe.']);
@@ -63,7 +68,7 @@ class JugarController extends Controller
 
     public function unirse(Request $request, string $pin): JsonResponse
     {
-        $partida = $this->juego->activaPorPin($pin) ?? throw new JuegoException('Esa partida ya terminó o el PIN no existe.', 404);
+        $partida = $this->partidaPorPin($request, $pin) ?? throw new JuegoException('Esa partida ya terminó o el PIN no existe.', 404);
 
         $datos = $request->validate([
             'apodo' => ['required', 'string', 'max:20'],
@@ -101,6 +106,28 @@ class JugarController extends Controller
         $this->juego->responder($jugador, (int) $datos['n'], $datos['color']);
 
         return response()->json(['ok' => true, 'ahora' => $this->juego->ahoraMs()]);
+    }
+
+    /**
+     * Busca la partida y frena a quien adivina PINs. Solo cuentan los PIN equivocados:
+     * quien entra con el PIN correcto no toca el contador, así 60 celulares en la misma IP
+     * no compiten por él (con la base de datos causaba deadlocks y con archivos, bloqueos en Windows).
+     */
+    private function partidaPorPin(Request $request, string $pin): ?Partida
+    {
+        $clave = 'pin-equivocado:'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($clave, self::PINES_EQUIVOCADOS_POR_MINUTO)) {
+            throw new ThrottleRequestsException('Demasiados PIN equivocados. Espera un minuto e intenta de nuevo.');
+        }
+
+        $partida = $this->juego->activaPorPin($pin);
+
+        if (! $partida) {
+            RateLimiter::hit($clave, 60);
+        }
+
+        return $partida;
     }
 
     private function responderYo(Jugador $jugador): JsonResponse
