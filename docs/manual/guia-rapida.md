@@ -2,7 +2,7 @@
 
 ## Preparar (anfitrión)
 
-1. Abre JorxelKuiz en tu navegador (en local: `http://localhost/jorxelQuiz/public`).
+1. Abre JorxelKuiz en tu navegador (en local: `http://localhost/jorxelkuiz/public`).
 2. Entra con tu **usuario o correo** y tu **contraseña**.
 3. En **Mis quizzes** toca **+ Nuevo**, escribe el título y toca **Crear quiz**.
 4. Toca **+ Pregunta**, escribe la pregunta, llena de 2 a 4 opciones y toca el círculo ✓ de la correcta. También puedes elegir **Verdadero/falso**.

@@ -250,7 +250,7 @@ Si el quiz tiene tema **Navidad**, la TV y los celulares muestran nieve cayendo 
 | "La partida está llena" | Ya hay 80 jugadores o equipos |
 | "Demasiados PIN equivocados" | Desde esa red se escribieron más de 30 PIN incorrectos en un minuto. Espera un minuto. Esto frena a quien intenta adivinar PINs; quien escribe el PIN correcto nunca se bloquea, aunque toda la familia use el mismo WiFi |
 | El botón **Empezar** está gris | Todavía no entra ningún jugador |
-| El celular no puede abrir el QR en pruebas locales | La laptop debe abrir JorxelKuiz con su IP de la red (por ejemplo `http://192.168.1.50/jorxelQuiz/public`) y no con `localhost`; el QR usa la misma dirección |
+| El celular no puede abrir el QR en pruebas locales | La laptop debe abrir JorxelKuiz con su IP de la red (por ejemplo `http://192.168.1.50/jorxelkuiz/public`) y no con `localhost`; el QR usa la misma dirección |
 | Los celulares tardan en ver la siguiente pregunta | Es normal un retraso de hasta 1 segundo. Si es mayor, revisa la señal del WiFi |
 
 ## 10. Para el administrador

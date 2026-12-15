@@ -12,10 +12,10 @@
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File scripts/pre-push.ps1
-    powershell -ExecutionPolicy Bypass -File scripts/pre-push.ps1 -BaseUrl http://localhost/jorxelQuiz/public
+    powershell -ExecutionPolicy Bypass -File scripts/pre-push.ps1 -BaseUrl http://localhost/jorxelkuiz/public
 #>
 param(
-    [string]$BaseUrl = 'http://localhost/jorxelQuiz/public',
+    [string]$BaseUrl = 'http://localhost/jorxelkuiz/public',
     [int]$Jugadores = 60,
     [int]$Segundos = 15
 )

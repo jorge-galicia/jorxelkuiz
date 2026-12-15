@@ -13,7 +13,7 @@ Todo se puede correr de una vez:
 powershell -ExecutionPolicy Bypass -File scripts/pre-push.ps1
 ```
 
-Requisitos: Apache y MySQL de XAMPP encendidos; el sitio responde en `http://localhost/jorxelQuiz/public` (otra URL con `-BaseUrl`).
+Requisitos: Apache y MySQL de XAMPP encendidos; el sitio responde en `http://localhost/jorxelkuiz/public` (otra URL con `-BaseUrl`).
 
 Corre el script en segundo plano con la salida a un archivo de `storage/logs/` y luego lee ese archivo; la salida larga directa puede cortarse. Borra el archivo al terminar.
 

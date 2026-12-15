@@ -9,7 +9,7 @@
  * - Recorre las preguntas pedidas, termina y borra todo lo que creó.
  *
  * Uso:
- *   php scripts/simular-partida.php --url=http://localhost/jorxelQuiz/public --jugadores=60 --preguntas=3
+ *   php scripts/simular-partida.php --url=http://localhost/jorxelkuiz/public --jugadores=60 --preguntas=3
  *
  * Solo localhost. Termina con código 1 si hay errores o el p95 de las respuestas supera --max-p95 (ms).
  */
@@ -19,7 +19,7 @@ use App\Models\Quiz;
 use App\Services\PartidaService;
 
 $op = getopt('', ['url:', 'jugadores::', 'preguntas::', 'quiz::', 'max-p95::']);
-$base = rtrim($op['url'] ?? 'http://localhost/jorxelQuiz/public', '/');
+$base = rtrim($op['url'] ?? 'http://localhost/jorxelkuiz/public', '/');
 $n = (int) ($op['jugadores'] ?? 60);
 $maxPreguntas = (int) ($op['preguntas'] ?? 3);
 $maxP95 = (int) ($op['max-p95'] ?? 1500);

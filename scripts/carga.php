@@ -7,7 +7,7 @@
  * durante un tiempo limitado, y reporta latencias y errores.
  *
  * Uso:
- *   php scripts/carga.php --url=http://localhost/jorxelQuiz/public/up --usuarios=60 --segundos=20 --intervalo=500
+ *   php scripts/carga.php --url=http://localhost/jorxelkuiz/public/up --usuarios=60 --segundos=20 --intervalo=500
  *
  * Límites de seguridad:
  *   - Solo apunta a localhost o 127.0.0.1, salvo que se pase --permitir-remoto (y solo contra servidores propios).
