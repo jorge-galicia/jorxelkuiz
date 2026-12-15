@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Partida;
+use App\Models\Quiz;
+use App\Services\PartidaService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+/**
+ * Pantalla grande y controles del anfitrión.
+ */
+class PartidaController extends Controller
+{
+    public function __construct(private PartidaService $juego) {}
+
+    public function store(Request $request, Quiz $quiz): RedirectResponse
+    {
+        Gate::authorize('update', $quiz);
+
+        $modo = $request->validate(['modo' => ['required', Rule::in(['individual', 'equipos'])]])['modo'];
+
+        return redirect()->route('partidas.show', $this->juego->crear($quiz, $modo));
+    }
+
+    public function show(Partida $partida): View
+    {
+        Gate::authorize('update', $partida->quiz);
+
+        $unirse = url('/j');
+
+        return view('partidas.show', [
+            'partida' => $partida,
+            'tema' => $partida->quiz->tema,
+            'unirseCorta' => preg_replace('#^https?://#', '', $unirse),
+            'config' => [
+                'pin' => $partida->pin,
+                'estado' => $this->juego->estado($partida),
+                'estadoUrl' => $this->juego->urlEstado($partida),
+                'unirseUrl' => route('jugar.mostrar', $partida->pin),
+                'avanzarUrl' => route('partidas.avanzar', $partida),
+                'terminarUrl' => route('partidas.terminar', $partida),
+                'ahora' => $this->juego->ahoraMs(),
+                'avatares' => PartidaService::AVATARES,
+            ],
+        ]);
+    }
+
+    public function avanzar(Request $request, Partida $partida): JsonResponse
+    {
+        Gate::authorize('update', $partida->quiz);
+
+        $desde = $request->validate([
+            'desde' => ['required', Rule::in(['espera', 'pregunta', 'resultado', 'ranking'])],
+        ])['desde'];
+
+        return $this->responderEstado($this->juego->avanzar($partida, $desde));
+    }
+
+    public function terminar(Partida $partida): JsonResponse
+    {
+        Gate::authorize('update', $partida->quiz);
+
+        return $this->responderEstado($this->juego->terminar($partida));
+    }
+
+    private function responderEstado(Partida $partida): JsonResponse
+    {
+        return response()->json(['estado' => $this->juego->estado($partida), 'ahora' => $this->juego->ahoraMs()]);
+    }
+}

@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Jugador;
+use App\Services\JuegoException;
+use App\Services\PartidaService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+/**
+ * Lado del jugador: sin cuenta, solo apodo. Se identifica con el token que guarda su navegador.
+ */
+class JugarController extends Controller
+{
+    public function __construct(private PartidaService $juego) {}
+
+    public function inicio(): View
+    {
+        return view('jugar.inicio');
+    }
+
+    public function buscar(Request $request): RedirectResponse
+    {
+        $pin = $request->validate(['pin' => ['required', 'digits:6']], [], ['pin' => 'PIN'])['pin'];
+
+        if (! $this->juego->activaPorPin($pin)) {
+            return back()->withInput()->withErrors(['pin' => 'No hay ninguna partida abierta con ese PIN.']);
+        }
+
+        return redirect()->route('jugar.mostrar', $pin);
+    }
+
+    public function mostrar(string $pin): View|RedirectResponse
+    {
+        $partida = $this->juego->activaPorPin($pin);
+
+        if (! $partida) {
+            return redirect()->route('jugar.inicio')->withErrors(['pin' => 'Esa partida ya terminó o el PIN no existe.']);
+        }
+
+        return view('jugar.partida', [
+            'pin' => $pin,
+            'modo' => $partida->modo,
+            'tema' => $partida->quiz->tema,
+            'config' => [
+                'pin' => $pin,
+                'estadoUrl' => $this->juego->urlEstado($partida),
+                'ahora' => $this->juego->ahoraMs(),
+                'avatares' => PartidaService::AVATARES,
+                'urls' => [
+                    'unirse' => route('jugar.unirse', $pin),
+                    'reconectar' => route('jugar.reconectar', $pin),
+                    'responder' => route('jugar.responder', $pin),
+                    'yo' => route('jugar.yo', $pin),
+                ],
+            ],
+        ]);
+    }
+
+    public function unirse(Request $request, string $pin): JsonResponse
+    {
+        $partida = $this->juego->activaPorPin($pin) ?? throw new JuegoException('Esa partida ya terminó o el PIN no existe.', 404);
+
+        $datos = $request->validate([
+            'apodo' => ['required', 'string', 'max:20'],
+            'avatar' => ['required', Rule::in(array_keys(PartidaService::AVATARES))],
+        ], [], ['apodo' => $partida->modo === 'equipos' ? 'nombre del equipo' : 'apodo', 'avatar' => 'avatar']);
+
+        $jugador = $this->juego->unir($partida, $datos['apodo'], $datos['avatar']);
+
+        return response()->json([
+            'token' => $jugador->token_reconexion,
+            'yo' => $this->juego->yo($jugador),
+            'ahora' => $this->juego->ahoraMs(),
+        ], 201);
+    }
+
+    public function reconectar(Request $request, string $pin): JsonResponse
+    {
+        return $this->responderYo($this->jugador($request, $pin));
+    }
+
+    public function yo(Request $request, string $pin): JsonResponse
+    {
+        return $this->responderYo($this->jugador($request, $pin));
+    }
+
+    public function responder(Request $request, string $pin): JsonResponse
+    {
+        $jugador = $this->jugador($request, $pin);
+
+        $datos = $request->validate([
+            'n' => ['required', 'integer', 'min:1'],
+            'color' => ['required', Rule::in(PartidaService::COLORES)],
+        ]);
+
+        $this->juego->responder($jugador, (int) $datos['n'], $datos['color']);
+
+        return response()->json(['ok' => true, 'ahora' => $this->juego->ahoraMs()]);
+    }
+
+    private function responderYo(Jugador $jugador): JsonResponse
+    {
+        return response()->json(['yo' => $this->juego->yo($jugador), 'ahora' => $this->juego->ahoraMs()]);
+    }
+
+    private function jugador(Request $request, string $pin): Jugador
+    {
+        $token = (string) $request->header('X-Kuiz-Token');
+
+        $jugador = strlen($token) === 64
+            ? Jugador::where('token_reconexion', $token)->whereHas('partida', fn ($q) => $q->where('pin', $pin))->first()
+            : null;
+
+        return $jugador ?? throw new JuegoException('Tu sesión ya no es válida. Vuelve a entrar.', 401);
+    }
+}

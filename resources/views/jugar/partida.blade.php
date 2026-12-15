@@ -1,0 +1,93 @@
+@extends('layouts.juego', ['titulo' => 'PIN '.$pin])
+
+@section('contenido')
+<div x-data="jugador(@js($config))" class="flex min-h-dvh flex-col">
+    <div x-show="sinConexion" x-cloak class="bg-yellow-400 px-4 py-2 text-center font-semibold text-slate-900">Sin conexión. Reintentando…</div>
+
+    <p x-show="paso === 'cargando'" class="m-auto text-xl">Cargando…</p>
+
+    {{-- Unirse --}}
+    <form x-show="paso === 'unirse'" x-cloak @submit.prevent="unirse" class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-5 p-6">
+        <h1 class="text-center text-4xl font-black">JorxelKuiz</h1>
+        <p class="text-center text-white/80">PIN {{ $pin }}</p>
+
+        <div>
+            <label for="apodo" class="mb-1 block text-lg font-semibold">{{ $modo === 'equipos' ? 'Nombre del equipo' : 'Tu apodo' }}</label>
+            <input id="apodo" x-model="apodo" maxlength="20" required autocomplete="off" enterkeyhint="go"
+                   class="w-full select-text rounded-xl px-4 py-4 text-xl text-slate-900">
+            <p x-show="errores.apodo" x-text="errores.apodo?.[0]" class="mt-1 text-yellow-300"></p>
+        </div>
+
+        <fieldset>
+            <legend class="mb-2 text-lg font-semibold">Elige tu avatar</legend>
+            <div class="grid grid-cols-5 gap-2">
+                <template x-for="(emoji, clave) in avatares" :key="clave">
+                    <button type="button" @click="avatar = clave" x-text="emoji" :aria-label="clave" :aria-pressed="avatar === clave"
+                            class="rounded-xl py-2 text-4xl" :class="avatar === clave ? 'bg-white ring-4 ring-yellow-300' : 'bg-white/20'"></button>
+                </template>
+            </div>
+            <p x-show="errores.avatar" x-text="errores.avatar?.[0]" class="mt-1 text-yellow-300"></p>
+        </fieldset>
+
+        <p x-show="error" x-text="error" class="rounded-lg bg-black/30 px-3 py-2 text-yellow-300"></p>
+        <button :disabled="enviando" class="w-full rounded-xl bg-green-500 py-4 text-2xl font-bold disabled:opacity-50">¡Entrar!</button>
+    </form>
+
+    {{-- Juego --}}
+    <template x-if="paso === 'juego' && e">
+        <div class="flex flex-1 flex-col">
+            <header class="flex items-center justify-between bg-black/25 px-4 py-2 text-lg">
+                <span><span x-text="avatares[yo?.avatar]"></span> <b x-text="yo?.apodo"></b></span>
+                <span x-show="e.fase === 'pregunta'" class="font-mono font-bold" x-text="restante + ' s'"></span>
+                <span x-text="(yo?.puntos ?? 0) + ' pts'"></span>
+            </header>
+
+            <div x-show="e.fase === 'espera'" class="m-auto p-6 text-center">
+                <p class="text-8xl" x-text="avatares[yo?.avatar]"></p>
+                <p class="mt-4 text-3xl font-bold">¡Ya estás dentro!</p>
+                <p class="mt-2 text-lg text-white/80">Mira la pantalla grande. El juego empieza pronto.</p>
+            </div>
+
+            <div x-show="puedeResponder()" class="grid flex-1 gap-3 p-3" :class="(e.opciones?.length ?? 0) > 2 ? 'grid-cols-2' : 'grid-cols-1'">
+                <template x-for="o in e.opciones ?? []" :key="o.c">
+                    <button @click="responder(o.c)" :disabled="enviando" :aria-label="o.t"
+                            class="flex items-center justify-center rounded-2xl font-black shadow-lg transition active:scale-95"
+                            :class="[colores[o.c].fondo, e.pregunta?.tipo === 'verdadero_falso' ? 'text-4xl' : 'text-7xl']"
+                            x-text="e.pregunta?.tipo === 'verdadero_falso' ? o.t : colores[o.c].forma"></button>
+                </template>
+            </div>
+
+            <div x-show="e.fase === 'pregunta' && respondida === e.pregunta?.n" class="m-auto p-6 text-center">
+                <p class="text-7xl">⏳</p>
+                <p class="mt-4 text-3xl font-bold">¡Respuesta enviada!</p>
+                <p class="mt-2 text-lg text-white/80">Espera a que respondan todos.</p>
+            </div>
+
+            <div x-show="e.fase === 'pregunta' && respondida !== e.pregunta?.n && restante === 0" class="m-auto p-6 text-center">
+                <p class="text-7xl">⌛</p>
+                <p class="mt-4 text-3xl font-bold">¡Se acabó el tiempo!</p>
+            </div>
+
+            <div x-show="['resultado', 'ranking'].includes(e.fase)" class="m-auto w-full max-w-sm p-6 text-center">
+                <template x-if="yo?.ultima && yo.ultima.n === e.pregunta?.n">
+                    <div class="rounded-2xl px-6 py-8" :class="yo.ultima.correcta ? 'bg-green-600' : 'bg-red-600'">
+                        <p class="text-6xl" x-text="yo.ultima.correcta ? '✅' : (yo.ultima.respondio ? '❌' : '😶')"></p>
+                        <p class="mt-3 text-3xl font-black" x-text="yo.ultima.correcta ? '¡Correcto!' : (yo.ultima.respondio ? 'Incorrecto' : 'No respondiste')"></p>
+                        <p x-show="yo.ultima.correcta" class="mt-1 text-2xl font-bold" x-text="'+' + yo.ultima.puntos"></p>
+                    </div>
+                </template>
+                <p x-show="yo?.lugar" class="mt-6 text-xl">Vas en el lugar <b x-text="yo?.lugar"></b> de <span x-text="yo?.jugadores"></span></p>
+            </div>
+
+            <div x-show="e.fase === 'podio'" class="m-auto p-6 text-center">
+                <p class="text-8xl" x-text="yo?.lugar === 1 ? '🥇' : yo?.lugar === 2 ? '🥈' : yo?.lugar === 3 ? '🥉' : '🎉'"></p>
+                <p class="mt-4 text-3xl font-black">¡Terminó la partida!</p>
+                <p x-show="yo?.lugar" class="mt-3 text-xl">Quedaste en el lugar <b x-text="yo?.lugar"></b> de <span x-text="yo?.jugadores"></span></p>
+                <p class="mt-1 text-xl">con <b x-text="yo?.puntos"></b> puntos</p>
+            </div>
+
+            <p x-show="aviso" x-text="aviso" class="mx-4 mb-4 rounded-lg bg-black/30 px-3 py-2 text-center text-yellow-300"></p>
+        </div>
+    </template>
+</div>
+@endsection

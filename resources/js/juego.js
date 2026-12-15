@@ -1,0 +1,278 @@
+import axios from 'axios';
+import QRCode from 'qrcode';
+import confetti from 'canvas-confetti';
+
+// Color y forma de cada opción. La forma ayuda a quien no distingue bien los colores.
+export const COLORES = {
+    rojo: { fondo: 'bg-red-600', forma: '▲' },
+    azul: { fondo: 'bg-blue-600', forma: '◆' },
+    amarillo: { fondo: 'bg-yellow-500', forma: '●' },
+    verde: { fondo: 'bg-green-600', forma: '■' },
+};
+
+const ERROR_RED = 'No se pudo conectar. Revisa tu internet e intenta de nuevo.';
+
+/**
+ * Consulta el JSON estático de la partida cada 500 ms (2 s si la pestaña está oculta)
+ * y avisa solo cuando cambia la versión.
+ */
+function crearSondeo(url, alCambiar, alPerderConexion) {
+    let version = -1;
+    let fallos = 0;
+    let activo = true;
+    let temporizador;
+
+    async function ciclo() {
+        if (!activo) return;
+        try {
+            const r = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            const estado = await r.json();
+            fallos = 0;
+            alPerderConexion(false);
+            if (estado.v !== version) {
+                version = estado.v;
+                alCambiar(estado);
+            }
+        } catch {
+            fallos++;
+            if (fallos >= 3) alPerderConexion(true);
+        }
+        temporizador = setTimeout(ciclo, document.hidden ? 2000 : 500);
+    }
+
+    ciclo();
+
+    return {
+        // Aplica un estado que llegó en la respuesta de una acción, sin esperar al siguiente sondeo.
+        forzar(estado) {
+            if (estado.v >= version) {
+                version = estado.v;
+                alCambiar(estado);
+            }
+        },
+        parar() {
+            activo = false;
+            clearTimeout(temporizador);
+        },
+    };
+}
+
+function lanzarConfeti() {
+    const fin = Date.now() + 3000;
+    (function cuadro() {
+        confetti({ particleCount: 6, angle: 60, spread: 70, origin: { x: 0 } });
+        confetti({ particleCount: 6, angle: 120, spread: 70, origin: { x: 1 } });
+        if (Date.now() < fin) requestAnimationFrame(cuadro);
+    })();
+}
+
+function mensajeDeError(err) {
+    return err.response?.data?.mensaje ?? ERROR_RED;
+}
+
+/**
+ * Pantalla grande del anfitrión.
+ */
+export function anfitrion(cfg) {
+    return {
+        e: cfg.estado,
+        colores: COLORES,
+        offset: cfg.ahora - Date.now(),
+        restante: 0,
+        enviando: false,
+        error: '',
+        sinConexion: false,
+        cerrada: null,
+
+        init() {
+            QRCode.toCanvas(this.$refs.qr, cfg.unirseUrl, { width: 320, margin: 1 });
+            this.sondeo = crearSondeo(cfg.estadoUrl, (e) => this.aplicar(e), (sin) => (this.sinConexion = sin));
+            this.tic();
+            setInterval(() => this.tic(), 200);
+        },
+
+        aplicar(e) {
+            const antes = this.e.fase;
+            this.e = e;
+            if (e.fase === 'podio' && antes !== 'podio') lanzarConfeti();
+        },
+
+        tic() {
+            if (this.e.fase !== 'pregunta' || !this.e.pregunta) return;
+            const ms = this.e.pregunta.fin - (Date.now() + this.offset);
+            this.restante = Math.max(0, Math.ceil(ms / 1000));
+            // Al acabar el tiempo la pantalla grande pide cerrar la pregunta, una sola vez.
+            if (ms <= 0 && this.cerrada !== this.e.pregunta.n) {
+                this.cerrada = this.e.pregunta.n;
+                this.avanzar('pregunta');
+            }
+        },
+
+        avatar(clave) {
+            return cfg.avatares[clave] ?? '🙂';
+        },
+
+        async avanzar(desde) {
+            if (this.enviando) return;
+            this.enviando = true;
+            this.error = '';
+            try {
+                const { data } = await axios.post(cfg.avanzarUrl, { desde });
+                this.offset = data.ahora - Date.now();
+                this.sondeo.forzar(data.estado);
+            } catch (err) {
+                this.error = mensajeDeError(err);
+            } finally {
+                this.enviando = false;
+            }
+        },
+
+        async terminar() {
+            if (!confirm('¿Terminar la partida ahora y mostrar el podio?')) return;
+            try {
+                const { data } = await axios.post(cfg.terminarUrl);
+                this.sondeo.forzar(data.estado);
+            } catch (err) {
+                this.error = mensajeDeError(err);
+            }
+        },
+
+        maxConteo() {
+            return Math.max(1, ...Object.values(this.e.resultado?.conteo ?? {}));
+        },
+    };
+}
+
+/**
+ * Celular del jugador.
+ */
+export function jugador(cfg) {
+    const clave = `kuiz:${cfg.pin}`;
+
+    return {
+        paso: 'cargando',
+        e: null,
+        yo: null,
+        apodo: '',
+        avatar: Object.keys(cfg.avatares)[0],
+        avatares: cfg.avatares,
+        colores: COLORES,
+        errores: {},
+        error: '',
+        aviso: '',
+        enviando: false,
+        respondida: 0,
+        offset: cfg.ahora - Date.now(),
+        restante: 0,
+        sinConexion: false,
+
+        async init() {
+            // Reconexión: si el navegador guarda un token de esta partida, se retoma sin perder puntos.
+            if (localStorage.getItem(clave)) {
+                try {
+                    const { data } = await this.api('post', cfg.urls.reconectar);
+                    this.empezar(data);
+                    return;
+                } catch (err) {
+                    if (err.response?.status === 401) localStorage.removeItem(clave);
+                }
+            }
+            this.paso = 'unirse';
+        },
+
+        api(method, url, data) {
+            return axios({ method, url, data, headers: { 'X-Kuiz-Token': localStorage.getItem(clave) ?? '' } });
+        },
+
+        async unirse() {
+            this.enviando = true;
+            this.errores = {};
+            this.error = '';
+            try {
+                const { data } = await axios.post(cfg.urls.unirse, { apodo: this.apodo, avatar: this.avatar });
+                localStorage.setItem(clave, data.token);
+                this.empezar(data);
+            } catch (err) {
+                if (err.response?.status === 422 && err.response.data.errors) {
+                    this.errores = err.response.data.errors;
+                } else {
+                    this.error = mensajeDeError(err);
+                }
+            } finally {
+                this.enviando = false;
+            }
+        },
+
+        empezar(data) {
+            this.offset = data.ahora - Date.now();
+            this.yo = data.yo;
+            if (data.yo.ultima?.respondio) this.respondida = data.yo.ultima.n;
+            this.paso = 'juego';
+            this.sondeo = crearSondeo(cfg.estadoUrl, (e) => this.aplicar(e), (sin) => (this.sinConexion = sin));
+            setInterval(() => this.tic(), 250);
+        },
+
+        aplicar(e) {
+            const cambio = !this.e || this.e.fase !== e.fase || this.e.pregunta?.n !== e.pregunta?.n;
+            this.e = e;
+            if (!cambio) return;
+            this.aviso = '';
+            if (['resultado', 'ranking', 'podio'].includes(e.fase)) this.pedirYo();
+        },
+
+        async pedirYo() {
+            // Se reparte en 1.2 s para que 60 celulares no pidan su puntaje en el mismo instante.
+            await new Promise((r) => setTimeout(r, Math.random() * 1200));
+            try {
+                const { data } = await this.api('get', cfg.urls.yo);
+                this.yo = data.yo;
+                if (this.e?.fase === 'podio' && data.yo.lugar <= 3) lanzarConfeti();
+            } catch (err) {
+                this.revisarSesion(err);
+            }
+        },
+
+        tic() {
+            if (this.e?.fase !== 'pregunta' || !this.e.pregunta) return;
+            this.restante = Math.max(0, Math.ceil((this.e.pregunta.fin - (Date.now() + this.offset)) / 1000));
+        },
+
+        puedeResponder() {
+            return this.e?.fase === 'pregunta' && this.respondida !== this.e.pregunta?.n && this.restante > 0;
+        },
+
+        async responder(color) {
+            const n = this.e.pregunta.n;
+            if (this.respondida === n || this.enviando) return;
+            this.enviando = true;
+            this.aviso = '';
+            try {
+                await this.api('post', cfg.urls.responder, { n, color });
+                this.respondida = n;
+                navigator.vibrate?.(60);
+            } catch (err) {
+                const status = err.response?.status;
+                if (status === 409) {
+                    this.respondida = n;
+                    this.aviso = mensajeDeError(err);
+                } else if (status === 401) {
+                    this.revisarSesion(err);
+                } else {
+                    this.aviso = 'No se pudo enviar. Toca otra vez.';
+                }
+            } finally {
+                this.enviando = false;
+            }
+        },
+
+        revisarSesion(err) {
+            if (err.response?.status !== 401) return;
+            localStorage.removeItem(clave);
+            this.sondeo?.parar();
+            this.e = null;
+            this.paso = 'unirse';
+            this.error = mensajeDeError(err);
+        },
+    };
+}

@@ -132,10 +132,18 @@ Etapa '4. Manual de usuario' {
 
 # --- 5. Fuerza controlada --------------------------------------------------
 Etapa '5. Prueba de fuerza controlada' {
-    # Archivo estático: simula el polling de los celulares al JSON de la partida.
-    Ejecutar 'Carga estática' { php scripts/carga.php "--url=$BaseUrl/build/manifest.json" "--usuarios=$Jugadores" "--segundos=$Segundos" --intervalo=500 --max-p95=500 }
-    # PHP: simula el envío de respuestas, con menos concurrencia, como en el juego real.
-    Ejecutar 'Carga PHP' { php scripts/carga.php "--url=$BaseUrl/up" --usuarios=10 "--segundos=$Segundos" --intervalo=1000 --max-p95=1500 }
+    # JSON del tamaño real de una sala de espera llena (~1.7 KB), como el que consultan los celulares.
+    $lobby = 1..60 | ForEach-Object { @{ a = "Jugador $_"; v = 'reno' } }
+    $muestra = @{ v = 1; fase = 'espera'; modo = 'individual'; titulo = 'Carga'; tema = 'navidad'; total = 15; jugadores = 60; lobby = $lobby } | ConvertTo-Json -Compress
+    New-Item -ItemType Directory -Force public/kuiz | Out-Null
+    [IO.File]::WriteAllText("$PWD/public/kuiz/_carga.json", $muestra)
+    try {
+        Ejecutar 'Sondeo al JSON' { php scripts/carga.php "--url=$BaseUrl/kuiz/_carga.json" "--usuarios=$Jugadores" "--segundos=$Segundos" --intervalo=500 --max-p95=500 }
+    } finally {
+        Remove-Item public/kuiz/_carga.json -ErrorAction SilentlyContinue
+    }
+    # Partida completa: unirse, responder y cierre automático, con $Jugadores jugadores reales por HTTP.
+    Ejecutar 'Partida simulada' { php scripts/simular-partida.php "--url=$BaseUrl" "--jugadores=$Jugadores" --preguntas=3 --max-p95=1500 }
 }
 
 Resumen

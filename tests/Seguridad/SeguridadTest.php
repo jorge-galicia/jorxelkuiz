@@ -19,7 +19,77 @@ class SeguridadTest extends TestCase
     use RefreshDatabase;
 
     /** Rutas que pueden abrirse sin sesión. Cualquier ruta nueva pública debe agregarse aquí a propósito. */
-    private const RUTAS_PUBLICAS = ['login', 'up', '/', 'storage/{path}'];
+    private const RUTAS_PUBLICAS = [
+        'login', 'up', '/', 'storage/{path}',
+        // Jugadores: sin cuenta, se identifican con su token.
+        'j', 'j/{pin}', 'j/{pin}/unirse', 'j/{pin}/reconectar', 'j/{pin}/responder', 'j/{pin}/yo',
+    ];
+
+    private function partidaJugando(): array
+    {
+        config(['kuiz.ruta_estado' => storage_path('framework/testing/kuiz-seguridad')]);
+        $dueno = User::factory()->create();
+        $quiz = $dueno->quizzes()->create(['titulo' => 'Q', 'tema' => 'normal']);
+        $pregunta = $quiz->preguntas()->create(['orden' => 1, 'texto' => '¿?', 'tipo' => 'verdadero_falso', 'tiempo_seg' => 20]);
+        $pregunta->opciones()->create(['texto' => 'Verdadero', 'color' => 'azul', 'es_correcta' => true]);
+        $pregunta->opciones()->create(['texto' => 'Falso', 'color' => 'rojo', 'es_correcta' => false]);
+
+        $juego = app(\App\Services\PartidaService::class);
+        $partida = $juego->crear($quiz, 'individual');
+        $jugador = $juego->unir($partida, 'Ana', 'reno');
+        $juego->avanzar($partida, 'espera');
+
+        return [$dueno, $partida->fresh(), $jugador];
+    }
+
+    public function test_el_jugador_necesita_su_token_de_esa_partida(): void
+    {
+        [, $partida, $jugador] = $this->partidaJugando();
+        [, $otra, $ajeno] = $this->partidaJugando();
+
+        $datos = ['n' => 1, 'color' => 'azul'];
+        $this->postJson("/j/{$partida->pin}/responder", $datos)->assertStatus(401);
+        $this->postJson("/j/{$partida->pin}/responder", $datos, ['X-Kuiz-Token' => 'corto'])->assertStatus(401);
+        // Un token válido de otra partida no sirve aquí.
+        $this->postJson("/j/{$partida->pin}/responder", $datos, ['X-Kuiz-Token' => $ajeno->token_reconexion])->assertStatus(401);
+        $this->getJson("/j/{$partida->pin}/yo")->assertStatus(401);
+
+        $this->assertDatabaseCount('respuestas', 0);
+        \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
+    }
+
+    public function test_el_json_publico_no_trae_la_respuesta_ni_tokens(): void
+    {
+        [, $partida, $jugador] = $this->partidaJugando();
+
+        $crudo = file_get_contents(app(\App\Services\PartidaService::class)->rutaEstado($partida));
+
+        $this->assertStringNotContainsString('correcta', $crudo);
+        $this->assertStringNotContainsString($jugador->token_reconexion, $crudo);
+        \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
+    }
+
+    public function test_otro_anfitrion_no_controla_la_partida(): void
+    {
+        [, $partida] = $this->partidaJugando();
+
+        $this->actingAs(User::factory()->create());
+        $this->get("/partidas/{$partida->id}")->assertForbidden();
+        $this->postJson("/partidas/{$partida->id}/avanzar", ['desde' => 'pregunta'])->assertForbidden();
+        $this->postJson("/partidas/{$partida->id}/terminar")->assertForbidden();
+
+        $this->assertSame('pregunta', $partida->fresh()->fase);
+        \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
+    }
+
+    public function test_adivinar_pines_se_frena(): void
+    {
+        for ($i = 0; $i < 60; $i++) {
+            $this->post('/j', ['pin' => str_pad((string) $i, 6, '0', STR_PAD_LEFT)]);
+        }
+
+        $this->post('/j', ['pin' => '123456'])->assertStatus(429);
+    }
 
     public function test_toda_ruta_no_publica_exige_sesion(): void
     {

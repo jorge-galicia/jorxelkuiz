@@ -27,7 +27,9 @@ Fuente de verdad del producto: `docs/prd.md`. Léelo antes de decidir alcance. S
 
 ## Modelo de datos
 
-Tablas: `quizzes`, `preguntas`, `opciones`, `partidas`, `jugadores`, `respuestas` (campos en el PRD). El estado vivo (pregunta actual, cronómetro, quién respondió) va en el JSON o caché; solo el resultado final se guarda en MySQL. El modo equipos usa un campo `equipo` en `jugadores`.
+Tablas: `quizzes`, `preguntas`, `opciones`, `partidas`, `jugadores`, `respuestas` (campos en el PRD). El estado vivo (pregunta actual, cronómetro, quién respondió) va en el JSON o caché; solo el resultado final se guarda en MySQL. El modo equipos usa un campo `equipo` en `jugadores` (cada celular es un equipo; `equipo` = apodo).
+
+Partida en vivo (ya construida): toda la lógica está en `app/Services/PartidaService.php`. El estado vivo está en columnas de `partidas` y se publica con `publicar()` a `public/kuiz/<canal>.json` bajo bloqueo de fila. Fases: espera → pregunta → resultado → ranking → … → podio. `avanzar($desde)` solo actúa si la fase actual es `$desde`. Los jugadores se identifican con el encabezado `X-Kuiz-Token`. Cualquier cambio al juego debe mantener verdes `tests/Feature/PartidaTest.php` y `scripts/simular-partida.php`.
 
 Base de datos: base MySQL propia `jorxelkuiz`, creada primero en local (XAMPP) con migraciones y seeders. Se sube al cPanel al terminar el MVP con `php artisan migrate --force`; no se copia la base local. Plan B si cPanel no permite otra base: prefijo `kuiz_` en las tablas.
 

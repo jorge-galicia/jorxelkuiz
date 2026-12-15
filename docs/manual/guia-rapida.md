@@ -1,38 +1,31 @@
 # JorxelKuiz · Guía rápida
 
-Versión actual: editor de quizzes. La partida en vivo con PIN y QR está en construcción.
+## Preparar (anfitrión)
 
-## 1. Entra
+1. Abre JorxelKuiz en tu navegador (en local: `http://localhost/jorxelQuiz/public`).
+2. Entra con tu **usuario o correo** y tu **contraseña**.
+3. En **Mis quizzes** toca **+ Nuevo**, escribe el título y toca **Crear quiz**.
+4. Toca **+ Pregunta**, escribe la pregunta, llena de 2 a 4 opciones y toca el círculo ✓ de la correcta. También puedes elegir **Verdadero/falso**.
+5. Toca **Guardar y agregar otra** hasta terminar. Usa **↑ ↓** para ordenar.
 
-1. Abre la página de JorxelKuiz en tu navegador (en local: `http://localhost/jorxelQuiz/public`).
-2. Escribe tu **usuario o correo** y tu **contraseña**.
-3. Toca **Entrar**. Verás la lista **Mis quizzes**.
+También tienes listo el quiz **Navidad mexicana** con 15 preguntas.
 
-## 2. Crea un quiz
+## Jugar
 
-1. Toca **+ Nuevo**.
-2. Escribe el **título**, elige el **tema** (Normal o Navidad) y toca **Crear quiz**.
+1. Conecta la laptop a la TV y abre el quiz.
+2. Elige **Individual** o **Equipos** y toca **Iniciar partida**.
+3. Los jugadores escanean el QR de la TV, o entran a la dirección que aparece y escriben el PIN. Luego eligen apodo y avatar.
+4. Cuando estén todos, toca **Empezar**.
+5. En cada pregunta, los jugadores tocan el color de su respuesta en el celular.
+6. Toca **Ver top 5** y luego **Siguiente pregunta**. Al final, **Ver podio**.
 
-## 3. Agrega preguntas
+## Puntos
 
-1. Dentro del quiz, toca **+ Pregunta**.
-2. Escribe la pregunta y elige el **tipo** y el **tiempo**.
-   - **Opción múltiple:** llena de 2 a 4 opciones y toca el círculo ✓ de la correcta.
-   - **Verdadero/falso:** toca la respuesta correcta.
-3. Si quieres, sube una imagen (máximo 2 MB).
-4. Toca **Guardar y agregar otra** para seguir, o **Guardar** para terminar.
+Una respuesta correcta vale de 500 a 1000 puntos: más rápido, más puntos. Una incorrecta vale 0.
 
-## 4. Ordena y corrige
+## Si algo falla
 
-- Usa **↑** y **↓** para cambiar el orden de las preguntas.
-- Toca **Editar** para corregir una pregunta o **Borrar** para quitarla.
+- Si a un jugador se le cae el internet, vuelve a abrir la página y regresa con sus puntos.
+- Si una partida no tiene jugadores, el botón **Empezar** sale gris.
 
-## 5. Usa el pack listo
-
-Ya tienes el quiz **Navidad mexicana** con 15 preguntas. Ábrelo desde **Mis quizzes** y edítalo si quieres.
-
-## 6. Sal
-
-Toca **Salir** arriba a la derecha.
-
-¿Algo no funciona? Revisa la sección "Problemas comunes" del [manual completo](manual-completo.md).
+Más detalles y soluciones en el [manual completo](manual-completo.md).

@@ -16,6 +16,21 @@
         </form>
     </details>
 
+    @if ($quiz->preguntas->isNotEmpty())
+        <form method="POST" action="{{ route('partidas.store', $quiz) }}"
+              class="mb-6 flex flex-col gap-3 rounded-xl bg-green-700 p-4 text-white shadow sm:flex-row sm:items-center">
+            @csrf
+            <span class="flex-1 text-lg font-bold">¿Listos para jugar?</span>
+            <label for="modo" class="sr-only">Modo</label>
+            <select id="modo" name="modo" class="rounded-lg px-3 py-3 text-base text-slate-900">
+                <option value="individual">Individual</option>
+                <option value="equipos">Equipos (un celular por equipo)</option>
+            </select>
+            <button class="rounded-lg bg-white px-5 py-3 font-bold text-green-800 hover:bg-green-50">Iniciar partida</button>
+        </form>
+    @endif
+    @error('juego') <div class="mb-4 rounded-lg bg-red-100 px-4 py-3 text-red-800">{{ $message }}</div> @enderror
+
     <div class="mb-3 flex items-center justify-between">
         <h2 class="text-xl font-bold">Preguntas ({{ $quiz->preguntas->count() }})</h2>
         <a href="{{ route('quizzes.preguntas.create', $quiz) }}" class="rounded-lg bg-red-700 px-4 py-2 font-semibold text-white hover:bg-red-800">+ Pregunta</a>

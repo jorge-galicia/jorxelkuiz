@@ -1,6 +1,6 @@
 # JorxelKuiz · Manual de usuario
 
-Este manual describe lo que JorxelKuiz hace hoy. Las funciones marcadas como **en construcción** todavía no están disponibles.
+Este manual describe lo que JorxelKuiz hace hoy. El tema decembrino con nieve y música todavía está en construcción.
 
 Contenido:
 
@@ -10,7 +10,7 @@ Contenido:
 4. Mis quizzes
 5. Preguntas
 6. Pack "Navidad mexicana"
-7. Partida en vivo (en construcción)
+7. Partida en vivo
 8. Privacidad
 9. Problemas comunes
 10. Para el administrador
@@ -150,23 +150,64 @@ JorxelKuiz incluye un quiz listo con 15 preguntas sobre posadas, piñatas, comid
 
 Puedes editarlo como cualquier otro quiz. Si el administrador vuelve a cargar el pack, **se reemplazan sus preguntas** y se pierden tus cambios. Si quieres conservar una versión propia, crea un quiz nuevo con otro título.
 
-## 7. Partida en vivo (en construcción)
+## 7. Partida en vivo
 
-Esta parte todavía no está disponible. Cuando esté lista funcionará así:
+### Antes de empezar
 
-1. El anfitrión elige un quiz y toca **Iniciar partida**. La pantalla grande muestra un PIN de 6 dígitos y un código QR.
-2. Cada jugador escanea el QR (o entra a la página y escribe el PIN), elige un apodo y un avatar navideño.
-3. La pregunta y sus 4 opciones de colores salen en la TV. En el celular solo aparecen los 4 botones de color.
-4. Al terminar el tiempo, la TV muestra la respuesta correcta y cuántos eligieron cada opción.
-5. Se muestra el top 5. Cada jugador ve sus puntos y su lugar.
-6. Al final, podio con los 3 primeros.
+- Conecta la laptop a la TV (cable HDMI o Chromecast) y pon el navegador en pantalla completa (tecla F11).
+- Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles.
+- Cada partida aguanta hasta 80 jugadores o equipos.
 
-**Puntaje:** una respuesta correcta vale entre 500 y 1000 puntos según la rapidez. Contestar al instante da 1000 y en el último segundo da 500. Una respuesta incorrecta da 0.
+### Iniciar la partida (anfitrión)
 
-**Modo equipos:** un celular por equipo, pensado para niños pequeños y abuelos.
+1. Abre el quiz desde **Mis quizzes**.
+2. En el recuadro verde **¿Listos para jugar?** elige el modo:
+   - **Individual:** cada persona juega con su celular.
+   - **Equipos (un celular por equipo):** cada celular es un equipo. Útil cuando hay niños pequeños o abuelos sin celular.
+3. Toca **Iniciar partida**. La pantalla grande muestra el **PIN de 6 dígitos**, un **código QR** y la dirección para entrar.
 
-Este manual se actualizará cuando la partida en vivo esté lista.
+El recuadro solo aparece si el quiz tiene al menos una pregunta.
 
+### Entrar a jugar (jugadores)
+
+1. Escanea el QR con la cámara del celular. También puedes abrir la dirección que sale en la TV y escribir el PIN.
+2. Escribe tu **apodo** (o el **nombre del equipo**), de 1 a 20 caracteres.
+3. Elige un **avatar** navideño y toca **¡Entrar!**.
+4. Tu nombre aparece en la pantalla grande. Espera a que empiece.
+
+No se necesita cuenta ni instalar nada. Dos jugadores no pueden usar el mismo apodo en la misma partida.
+
+### Durante cada pregunta
+
+| Pantalla grande | Celular |
+|---|---|
+| La pregunta, la imagen (si tiene), las opciones con su color y forma, el reloj y cuántos ya respondieron | Solo los botones de color con su forma (▲ rojo, ◆ azul, ● amarillo, ■ verde). En verdadero/falso dicen "Verdadero" y "Falso" |
+
+- Cada jugador toca el color de la respuesta que cree correcta. **Solo se puede responder una vez.**
+- La pregunta se cierra sola cuando se acaba el tiempo o cuando respondieron todos.
+- El anfitrión puede cerrarla antes con **Cerrar pregunta**.
+
+### Después de cada pregunta
+
+1. La pantalla grande marca la respuesta correcta con ✓ y muestra cuántos eligieron cada opción.
+2. Cada celular dice **¡Correcto!** con los puntos ganados, **Incorrecto** o **No respondiste**, y el lugar que lleva el jugador.
+3. El anfitrión toca **Ver top 5** para mostrar a los 5 primeros y luego **Siguiente pregunta**.
+
+### Puntaje
+
+Una respuesta correcta vale entre **500 y 1000 puntos** según la rapidez: contestar al instante da 1000 y en el último segundo da 500. Una respuesta incorrecta o sin contestar da 0. El servidor mide el tiempo, así que nadie puede hacer trampa con el reloj de su celular.
+
+### Final
+
+Después de la última pregunta, el anfitrión toca **Ver podio**. La TV muestra a los 3 primeros con confeti. Cada celular muestra su lugar final y sus puntos.
+
+Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El juego pasa directo al podio.
+
+### Si se cae el internet
+
+- **Jugador:** vuelve a abrir la página o espera a que regrese la señal. El celular recuerda quién eres y regresas con tus puntos. Si te tocó una pregunta mientras estabas fuera, esa cuenta como no respondida.
+- **Pantalla grande:** aparece un aviso amarillo "Sin conexión con el servidor. Reintentando…". El juego sigue en cuanto vuelve la red. Si recargas la página, la partida continúa donde iba.
+- Si un jugador borra los datos del navegador o cambia de celular, debe entrar con un apodo nuevo y empieza en 0.
 ## 8. Privacidad
 
 - Los jugadores solo dan un **apodo** y un **avatar**. No se pide correo, teléfono ni nombre real.
@@ -182,6 +223,12 @@ Este manual se actualizará cuando la partida en vivo esté lista.
 | La página se ve sin colores ni estilos | El administrador debe compilar el front (ver sección 10) |
 | La imagen no aparece | El administrador debe crear el enlace de almacenamiento (ver sección 10) |
 | "403 Forbidden" al abrir un quiz | Ese quiz es de otro anfitrión; solo su dueño puede editarlo |
+| "No hay ninguna partida abierta con ese PIN" | Revisa los 6 dígitos en la TV. Si la partida ya terminó, el anfitrión debe iniciar otra |
+| "Ese nombre ya está en uso" | Otro jugador ya tiene ese apodo; elige uno distinto |
+| "La partida está llena" | Ya hay 80 jugadores o equipos |
+| El botón **Empezar** está gris | Todavía no entra ningún jugador |
+| El celular no puede abrir el QR en pruebas locales | La laptop debe abrir JorxelKuiz con su IP de la red (por ejemplo `http://192.168.1.50/jorxelQuiz/public`) y no con `localhost`; el QR usa la misma dirección |
+| Los celulares tardan en ver la siguiente pregunta | Es normal un retraso de hasta 1 segundo. Si es mayor, revisa la señal del WiFi |
 
 ## 10. Para el administrador
 
@@ -195,5 +242,23 @@ Comandos desde la carpeta del proyecto:
 | Compilar estilos y scripts | `npm run build` |
 | Habilitar imágenes subidas | `php artisan storage:link` |
 | Revisión completa antes de subir cambios | `powershell -File scripts/pre-push.ps1` |
+| Simular una partida con 60 jugadores (solo local) | `php scripts/simular-partida.php --jugadores=60 --preguntas=3` |
+| Borrar jugadores de más de 30 días y cerrar partidas abandonadas | `php artisan kuiz:limpiar` |
+
+### Tareas programadas
+
+En el cPanel agrega un cron que corra cada minuto:
+
+```
+* * * * * cd /ruta/al/proyecto && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Con eso, `kuiz:limpiar` corre solo todos los días a las 4:00. Borra los jugadores y respuestas de más de 30 días, cierra las partidas abiertas sin actividad por más de un día y borra sus archivos de estado.
+
+### Archivos de estado
+
+Cada partida escribe su estado en `public/kuiz/<código>.json`. Apache sirve ese archivo directo a los celulares, sin pasar por PHP, y por eso el juego aguanta 60 jugadores en el cPanel. La carpeta debe tener permiso de escritura para PHP. Esos archivos no se suben a git.
+
+Para un rendimiento aceptable, PHP necesita **OPcache** activo (`zend_extension=opcache` y `opcache.enable=1` en `php.ini`).
 
 Las credenciales del anfitrión y de la base de datos viven solo en el archivo `.env`, que nunca se sube a git.

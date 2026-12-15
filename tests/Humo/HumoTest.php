@@ -29,6 +29,29 @@ class HumoTest extends TestCase
         $this->get('/login')->assertOk()->assertSee('Usuario o correo')->assertSee('JorxelKuiz');
     }
 
+    public function test_la_entrada_de_jugadores_carga(): void
+    {
+        $this->get('/j')->assertOk()->assertSee('PIN');
+    }
+
+    public function test_una_partida_arranca_y_publica_su_estado(): void
+    {
+        config(['kuiz.ruta_estado' => storage_path('framework/testing/kuiz-humo')]);
+        $user = User::factory()->create();
+        $quiz = $user->quizzes()->create(['titulo' => 'Humo', 'tema' => 'navidad']);
+        $pregunta = $quiz->preguntas()->create(['orden' => 1, 'texto' => '¿?', 'tipo' => 'verdadero_falso', 'tiempo_seg' => 10]);
+        $pregunta->opciones()->create(['texto' => 'Verdadero', 'color' => 'azul', 'es_correcta' => true]);
+
+        $this->actingAs($user)->post("/quizzes/{$quiz->id}/partidas", ['modo' => 'individual'])->assertRedirect();
+        $partida = \App\Models\Partida::sole();
+
+        $this->get("/partidas/{$partida->id}")->assertOk();
+        $this->get("/j/{$partida->pin}")->assertOk();
+        $this->assertFileExists(app(\App\Services\PartidaService::class)->rutaEstado($partida));
+
+        \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
+    }
+
     public function test_la_raiz_lleva_al_editor(): void
     {
         $this->get('/')->assertRedirect('/quizzes');

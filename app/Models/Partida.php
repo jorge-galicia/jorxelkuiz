@@ -10,11 +10,17 @@ class Partida extends Model
 {
     protected $table = 'partidas';
 
-    protected $fillable = ['quiz_id', 'pin', 'estado', 'modo', 'iniciada_at', 'terminada_at'];
+    protected $fillable = [
+        'quiz_id', 'pin', 'canal', 'estado', 'fase', 'modo',
+        'pregunta_orden', 'pregunta_inicio_ms', 'version', 'iniciada_at', 'terminada_at',
+    ];
 
     protected function casts(): array
     {
         return [
+            'pregunta_orden' => 'integer',
+            'pregunta_inicio_ms' => 'integer',
+            'version' => 'integer',
             'iniciada_at' => 'datetime',
             'terminada_at' => 'datetime',
         ];

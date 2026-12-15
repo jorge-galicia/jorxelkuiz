@@ -47,13 +47,9 @@ Corre el script en segundo plano con la salida a un archivo de `storage/logs/` y
 
 ## 5. Prueba de fuerza controlada
 
-- `scripts/carga.php` simula jugadores haciendo polling:
-  - Estático: 60 jugadores cada 500 ms contra `build/manifest.json` (simula el JSON de la partida), p95 ≤ 500 ms.
-  - PHP: 10 clientes cada 1000 ms contra `/up` (simula el envío de respuestas), p95 ≤ 1500 ms.
-  - Errores ≤ 1 % en ambos.
-- Solo contra localhost. El script rechaza otros hosts salvo con `--permitir-remoto`; no lo uses sin que el usuario lo pida y confirme que el servidor es suyo. Contra el cPanel real (prueba del 22 dic) pide confirmación explícita antes.
-- Cuando exista el JSON real de la partida, cambia la carga estática para apuntar a él.
-
+- Sondeo: `scripts/carga.php` con 60 jugadores cada 500 ms contra un JSON del tamaño real de la sala de espera (`public/kuiz/_carga.json`, se crea y se borra en la etapa). p95 ≤ 500 ms, errores ≤ 1 %.
+- Partida: `scripts/simular-partida.php` crea una partida, 60 jugadores entran por HTTP (página, CSRF, unirse), responden 3 preguntas con retraso al azar y se verifica que cada pregunta se cierre sola, que el JSON cambie de fase y que se llegue al podio. p95 de responder ≤ 1500 ms y cero errores. Borra la partida al terminar.
+- Solo contra localhost. `carga.php` rechaza otros hosts salvo con `--permitir-remoto` y `simular-partida.php` no los acepta. No los uses contra otro servidor sin que el usuario lo pida y confirme que es suyo. Contra el cPanel real (prueba del 22 dic) pide confirmación explícita antes.
 ## 6. Commit y push
 
 1. Muestra al usuario el resumen de las cinco etapas (OK o FALLA, y los números de la carga).

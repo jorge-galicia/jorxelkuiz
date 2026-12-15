@@ -173,3 +173,6 @@ El MVP familiar cabe en 8 días si se recorta a lo marcado como MVP; lo de la es
 | Modo equipos | Campo `equipo` en la tabla `jugadores` |
 | Login del anfitrión | Usuario o correo; credenciales solo en `.env`, contraseña con hash |
 | Acceso de jugadores | Solo con apodo; registro opcional después del MVP, no disponible en modo escuela |
+| Estado vivo de la partida | En columnas de `partidas` (`fase`, `pregunta_orden`, `pregunta_inicio_ms`, `version`, `canal`) y publicado a `public/kuiz/<canal>.json` en cada cambio. Sin Redis porque el cPanel no lo tiene |
+| Quién cierra cada pregunta | El servidor, cuando responden todos; o la pantalla grande al acabar el tiempo, y el servidor rechaza respuestas fuera de tiempo (margen de 1.5 s por la red) |
+| Tope por partida | 80 jugadores o equipos |
