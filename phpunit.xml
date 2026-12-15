@@ -11,6 +11,12 @@
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
         </testsuite>
+        <testsuite name="Humo">
+            <directory>tests/Humo</directory>
+        </testsuite>
+        <testsuite name="Seguridad">
+            <directory>tests/Seguridad</directory>
+        </testsuite>
     </testsuites>
     <source>
         <include>

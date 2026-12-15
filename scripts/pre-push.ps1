@@ -1,0 +1,144 @@
+﻿<#
+.SYNOPSIS
+    Revisión obligatoria de JorxelKuiz antes de hacer push.
+
+.DESCRIPTION
+    Corre en orden y se detiene en la primera falla:
+      1. Prueba de humo
+      2. Prueba de seguridad
+      3. Regresión (todas las pruebas y compilación del front)
+      4. Manual de usuario al día
+      5. Prueba de fuerza controlada (solo contra localhost)
+
+.EXAMPLE
+    powershell -ExecutionPolicy Bypass -File scripts/pre-push.ps1
+    powershell -ExecutionPolicy Bypass -File scripts/pre-push.ps1 -BaseUrl http://localhost/jorxelQuiz/public
+#>
+param(
+    [string]$BaseUrl = 'http://localhost/jorxelQuiz/public',
+    [int]$Jugadores = 60,
+    [int]$Segundos = 15
+)
+
+$ErrorActionPreference = 'Stop'
+Set-Location (Split-Path -Parent $PSScriptRoot)
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+
+$resultados = [ordered]@{}
+
+function Etapa([string]$nombre, [scriptblock]$accion) {
+    Write-Host ''
+    Write-Host "=== $nombre ===" -ForegroundColor Cyan
+    try {
+        & $accion
+        $resultados[$nombre] = 'OK'
+        Write-Host "OK: $nombre" -ForegroundColor Green
+    } catch {
+        $resultados[$nombre] = "FALLA: $($_.Exception.Message)"
+        Write-Host "FALLA: $nombre -> $($_.Exception.Message)" -ForegroundColor Red
+        Resumen
+        exit 1
+    }
+}
+
+function Resumen {
+    Write-Host ''
+    Write-Host '=== Resumen ===' -ForegroundColor Cyan
+    foreach ($k in $resultados.Keys) { Write-Host ("{0,-28} {1}" -f $k, $resultados[$k]) }
+}
+
+function Ejecutar([string]$descripcion, [scriptblock]$comando) {
+    & $comando
+    if ($LASTEXITCODE -ne 0) { throw "$descripcion terminó con código $LASTEXITCODE" }
+}
+
+function UrlResponde([string]$url) {
+    try {
+        $r = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 10
+        return $r.StatusCode
+    } catch {
+        if ($_.Exception.Response) { return [int]$_.Exception.Response.StatusCode }
+        return 0
+    }
+}
+
+# --- 1. Humo ---------------------------------------------------------------
+Etapa '1. Prueba de humo' {
+    Ejecutar 'Pruebas de humo' { php artisan test --testsuite=Humo }
+
+    foreach ($ruta in '/up', '/login') {
+        $codigo = UrlResponde "$BaseUrl$ruta"
+        if ($codigo -ne 200) { throw "$BaseUrl$ruta respondió $codigo (¿Apache y MySQL de XAMPP encendidos?)" }
+        Write-Host "  $ruta -> 200"
+    }
+}
+
+# --- 2. Seguridad ----------------------------------------------------------
+Etapa '2. Prueba de seguridad' {
+    Ejecutar 'Pruebas de seguridad' { php artisan test --testsuite=Seguridad }
+
+    # El .env nunca debe estar en git.
+    $envEnGit = git ls-files .env '.env.*' | Where-Object { $_ -ne '.env.example' }
+    if ($envEnGit) { throw "Archivos de entorno en git: $envEnGit" }
+
+    # La contraseña real del anfitrión y la APP_KEY no deben aparecer en archivos versionados ni en el próximo commit.
+    $envLocal = Get-Content .env -ErrorAction SilentlyContinue
+    foreach ($clave in 'KUIZ_HOST_PASSWORD', 'APP_KEY', 'DB_PASSWORD') {
+        $linea = $envLocal | Where-Object { $_ -match "^$clave=" } | Select-Object -First 1
+        if (-not $linea) { continue }
+        $valor = ($linea -replace "^$clave=", '').Trim().Trim("'").Trim('"')
+        if ($valor.Length -lt 6) { continue }
+        git grep -q -F -e $valor -- .
+        if ($LASTEXITCODE -eq 0) { throw "El valor de $clave aparece en un archivo versionado" }
+        git grep -q --cached -F -e $valor -- .
+        if ($LASTEXITCODE -eq 0) { throw "El valor de $clave aparece en el área de preparación" }
+    }
+    Write-Host '  Sin secretos en git'
+
+    $exampleDebug = Select-String -Path .env.example -Pattern '^KUIZ_HOST_PASSWORD=.+' -Quiet
+    if ($exampleDebug) { throw '.env.example contiene una contraseña de anfitrión' }
+
+    Ejecutar 'composer audit' { composer audit --no-interaction }
+    Ejecutar 'npm audit' { npm audit --audit-level=high }
+}
+
+# --- 3. Regresión ----------------------------------------------------------
+Etapa '3. Regresión' {
+    Ejecutar 'Todas las pruebas' { php artisan test }
+    Ejecutar 'Compilación del front' { npm run build }
+}
+
+# --- 4. Manual -------------------------------------------------------------
+Etapa '4. Manual de usuario' {
+    foreach ($f in 'docs/manual/guia-rapida.md', 'docs/manual/manual-completo.md') {
+        if (-not (Test-Path $f)) { throw "Falta $f" }
+    }
+
+    # Sin upstream (primer push) se compara contra el primer commit.
+    $rama = git rev-parse --abbrev-ref HEAD
+    $remoto = git config --get "branch.$rama.remote"
+    $base = if ($remoto) { "$remoto/$rama" } else { git rev-list --max-parents=0 HEAD | Select-Object -First 1 }
+
+    # Cambios visibles para el usuario desde el último push (incluye lo no confirmado).
+    $cambios = @(git diff --name-only $base) + @(git ls-files --others --exclude-standard)
+    $visibles = $cambios | Where-Object { $_ -match '^(app/Http/|routes/|resources/views/|lang/|database/seeders/)' }
+    $manual = $cambios | Where-Object { $_ -like 'docs/manual/*' }
+
+    if ($visibles -and -not $manual) {
+        throw "Hay cambios visibles para el usuario sin actualizar docs/manual: $($visibles -join ', ')"
+    }
+    Write-Host "  Base de comparación: $base"
+}
+
+# --- 5. Fuerza controlada --------------------------------------------------
+Etapa '5. Prueba de fuerza controlada' {
+    # Archivo estático: simula el polling de los celulares al JSON de la partida.
+    Ejecutar 'Carga estática' { php scripts/carga.php "--url=$BaseUrl/build/manifest.json" "--usuarios=$Jugadores" "--segundos=$Segundos" --intervalo=500 --max-p95=500 }
+    # PHP: simula el envío de respuestas, con menos concurrencia, como en el juego real.
+    Ejecutar 'Carga PHP' { php scripts/carga.php "--url=$BaseUrl/up" --usuarios=10 "--segundos=$Segundos" --intervalo=1000 --max-p95=1500 }
+}
+
+Resumen
+Write-Host ''
+Write-Host 'Todo en orden. Puedes hacer push.' -ForegroundColor Green
+exit 0
