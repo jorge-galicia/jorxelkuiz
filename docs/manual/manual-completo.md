@@ -164,7 +164,7 @@ Puedes editarlo como cualquier otro quiz. Si el administrador vuelve a cargar el
 2. En el recuadro verde **¿Listos para jugar?** elige el modo:
    - **Individual:** cada persona juega con su celular.
    - **Equipos (un celular por equipo):** cada celular es un equipo. Útil cuando hay niños pequeños o abuelos sin celular.
-3. Toca **Iniciar partida**. La pantalla grande muestra el **PIN de 6 dígitos**, un **código QR** y la dirección para entrar.
+3. Toca **Iniciar partida**. La pantalla grande muestra el **PIN de 6 dígitos**, un **código QR** azul con el logo de Jorxel al centro y la dirección para entrar.
 
 El recuadro solo aparece si el quiz tiene al menos una pregunta.
 
@@ -172,7 +172,7 @@ El recuadro solo aparece si el quiz tiene al menos una pregunta.
 
 1. Escanea el QR con la cámara del celular. También puedes abrir la dirección que sale en la TV y escribir el PIN.
 2. Escribe tu **apodo** (o el **nombre del equipo**), de 1 a 20 caracteres.
-3. Elige uno de los **25 avatares** navideños (reno, Santa, piñata, tamal, pingüino, chocolate caliente y más). Al tocarlo se ve su nombre. Si no eliges, te toca uno al azar. Toca **¡Entrar!**.
+3. Elige uno de los **26 avatares** navideños (el logo de Jorxel, reno, Santa, piñata, tamal, pingüino, chocolate caliente y más). Al tocarlo se ve su nombre. Si no eliges, juegas con el logo de Jorxel. Toca **¡Entrar!**.
 4. Tu nombre y tu avatar aparecen en la pantalla grande. Tu avatar se ve arriba en tu celular durante todo el juego. Espera a que empiece.
 
 No se necesita cuenta ni instalar nada. Dos jugadores no pueden usar el mismo apodo en la misma partida.
@@ -267,7 +267,7 @@ Con eso, `kuiz:limpiar` corre solo todos los días a las 4:00. Borra los jugador
 
 ### Avatares
 
-Son 25 imágenes de **Noto Emoji** de Google (licencia Apache 2.0) guardadas en `public/avatares`, con su licencia en `public/avatares/LICENSE.txt`. Están dentro del proyecto para que todos los celulares, Android o iPhone, vean el mismo dibujo. Pesan 258 KB en total y cada celular las descarga una sola vez.
+Son 26 imágenes en `public/avatares`. `jorxel.svg` es el logo propio de Jorxel Web & Design: es el avatar por defecto y va al centro del QR. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`. Están dentro del proyecto para que todos los celulares, Android o iPhone, vean el mismo dibujo. Pesan unos 385 KB en total y cada celular las descarga una sola vez. Si cambias el logo, guarda el nuevo como `public/avatares/jorxel.svg` sin imágenes incrustadas.
 
 ### Archivos de estado
 

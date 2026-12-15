@@ -14,7 +14,7 @@ También tienes listo el quiz **Navidad mexicana** con 15 preguntas.
 
 1. Conecta la laptop a la TV y abre el quiz.
 2. Elige **Individual** o **Equipos** y toca **Iniciar partida**.
-3. Los jugadores escanean el QR de la TV, o entran a la dirección que aparece y escriben el PIN. Luego escriben su apodo y eligen uno de los 25 avatares navideños.
+3. Los jugadores escanean el QR de la TV, o entran a la dirección que aparece y escriben el PIN. Luego escriben su apodo y eligen uno de los 26 avatares navideños (si no eligen, juegan con el logo de Jorxel).
 4. Cuando estén todos, toca **Empezar**.
 5. En cada pregunta, los jugadores tocan el color de su respuesta en el celular.
 6. Después de cada respuesta toca **Siguiente pregunta**, o **Ver top 5** si quieres mostrar quién va ganando. Al final toca **Ver podio**: salen los 3 primeros y los lugares 4 y 5.

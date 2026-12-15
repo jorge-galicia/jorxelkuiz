@@ -58,6 +58,81 @@ function crearSondeo(url, alCambiar, alPerderConexion) {
     };
 }
 
+// Azul del logo de Jorxel. Contraste 7.7:1 sobre blanco: las cámaras lo leen como si fuera negro.
+const COLOR_QR = '#25509F';
+
+/**
+ * Dibuja el QR con módulos en forma de punto, las 3 esquinas redondeadas y un logo al centro.
+ * Usa corrección de errores H (tolera ~30 % del código tapado); el logo cubre ~6 %.
+ */
+function dibujarQr(canvas, texto, logoUrl, tam = 230) {
+    const qr = QRCode.create(texto, { errorCorrectionLevel: 'H' });
+    const n = qr.modules.size;
+    const datos = qr.modules.data;
+    const margen = 2; // borde blanco, en módulos
+    const celda = tam / (n + margen * 2);
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = tam * ratio;
+    canvas.height = tam * ratio;
+    canvas.style.width = `${tam}px`;
+    canvas.style.height = `${tam}px`;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio, ratio);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, tam, tam);
+
+    const x = (c) => (margen + c) * celda;
+    const esEsquina = (f, c) => (f < 7 && c < 7) || (f < 7 && c >= n - 7) || (f >= n - 7 && c < 7);
+
+    // Hueco del logo: cuadro impar centrado de ~25 % del lado.
+    let hueco = Math.round(n * 0.25);
+    if (hueco % 2 === 0) hueco++;
+    const ini = (n - hueco) / 2;
+    const enHueco = (f, c) => f >= ini && f < ini + hueco && c >= ini && c < ini + hueco;
+
+    ctx.fillStyle = COLOR_QR;
+    for (let f = 0; f < n; f++) {
+        for (let c = 0; c < n; c++) {
+            if (!datos[f * n + c] || esEsquina(f, c) || (logoUrl && enHueco(f, c))) continue;
+            ctx.beginPath();
+            ctx.arc(x(c) + celda / 2, x(f) + celda / 2, celda * 0.43, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    const cuadro = (cx, cy, lado, radio, color) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(cx + radio, cy);
+        ctx.arcTo(cx + lado, cy, cx + lado, cy + lado, radio);
+        ctx.arcTo(cx + lado, cy + lado, cx, cy + lado, radio);
+        ctx.arcTo(cx, cy + lado, cx, cy, radio);
+        ctx.arcTo(cx, cy, cx + lado, cy, radio);
+        ctx.closePath();
+        ctx.fill();
+    };
+
+    // Esquinas de posición: sólidas para que la cámara las encuentre.
+    for (const [f, c] of [[0, 0], [0, n - 7], [n - 7, 0]]) {
+        cuadro(x(c), x(f), 7 * celda, 2 * celda, COLOR_QR);
+        cuadro(x(c + 1), x(f + 1), 5 * celda, 1.4 * celda, '#ffffff');
+        cuadro(x(c + 2), x(f + 2), 3 * celda, 0.9 * celda, COLOR_QR);
+    }
+
+    if (!logoUrl) return;
+    const logo = new Image();
+    logo.onload = () => {
+        const lado = hueco * celda;
+        const pad = celda * 0.4;
+        const escala = Math.min((lado - pad * 2) / logo.naturalWidth, (lado - pad * 2) / logo.naturalHeight);
+        const w = logo.naturalWidth * escala;
+        const h = logo.naturalHeight * escala;
+        ctx.drawImage(logo, x(ini) + (lado - w) / 2, x(ini) + (lado - h) / 2, w, h);
+    };
+    logo.src = logoUrl;
+}
+
 function lanzarConfeti() {
     const fin = Date.now() + 3000;
     (function cuadro() {
@@ -89,7 +164,7 @@ export function anfitrion(cfg) {
         ultimoVisto: Math.max(0, ...(cfg.estado.ultimos ?? []).map((j) => j.id)),
 
         init() {
-            QRCode.toCanvas(this.$refs.qr, cfg.unirseUrl, { width: 320, margin: 1 });
+            dibujarQr(this.$refs.qr, cfg.unirseUrl, cfg.avatares.jorxel?.url);
             this.sondeo = crearSondeo(cfg.estadoUrl, (e) => this.aplicar(e), (sin) => (this.sinConexion = sin));
             this.tic();
             setInterval(() => this.tic(), 200);
@@ -171,8 +246,8 @@ export function jugador(cfg) {
         e: null,
         yo: null,
         apodo: '',
-        // Avatar al azar para que no todos queden con el mismo si no eligen.
-        avatar: Object.keys(cfg.avatares)[Math.floor(Math.random() * Object.keys(cfg.avatares).length)],
+        // Si el jugador no elige, juega con el logo de Jorxel.
+        avatar: 'jorxel',
         avatares: cfg.avatares,
         colores: COLORES,
         errores: {},

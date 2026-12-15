@@ -32,6 +32,8 @@ class PartidaService
      * (Noto Emoji de Google, licencia Apache 2.0; se descargan con scripts/descargar-avatares.ps1).
      */
     public const AVATARES = [
+        // Logo de Jorxel Web & Design: avatar por defecto y centro del QR. Imagen propia, no de Noto.
+        'jorxel' => 'Jorxel',
         'reno' => 'Reno', 'santa' => 'Santa Claus', 'mama_noel' => 'Mamá Noel', 'arbol' => 'Árbol de Navidad',
         'muneco' => 'Muñeco de nieve', 'estrella' => 'Estrella', 'regalo' => 'Regalo', 'campana' => 'Campana',
         'galleta' => 'Galleta', 'pinguino' => 'Pingüino', 'angel' => 'Angelito', 'copo' => 'Copo de nieve',

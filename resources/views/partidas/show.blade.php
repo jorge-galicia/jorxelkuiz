@@ -23,11 +23,12 @@
 
     {{-- Sala de espera --}}
     <section x-show="e.fase === 'espera'" class="flex flex-1 flex-col items-center gap-8 p-6 lg:flex-row lg:items-start lg:justify-center">
-        <div class="rounded-3xl bg-white p-6 text-center text-slate-900 shadow-2xl">
-            <p class="text-xl">Entra a <b>{{ $unirseCorta }}</b> o escanea</p>
+        <div class="w-72 shrink-0 rounded-3xl bg-white p-5 text-center text-slate-900 shadow-2xl">
+            <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">PIN</p>
+            <p class="whitespace-nowrap font-mono text-5xl font-black tracking-wider">{{ substr($partida->pin, 0, 3) }} {{ substr($partida->pin, 3) }}</p>
             <canvas x-ref="qr" class="mx-auto my-3"></canvas>
-            <p class="text-xl">PIN</p>
-            <p class="font-mono text-7xl font-black tracking-widest">{{ substr($partida->pin, 0, 3) }} {{ substr($partida->pin, 3) }}</p>
+            <p class="text-sm text-slate-600">Escanea o entra a</p>
+            <p class="break-all text-sm font-bold">{{ $unirseCorta }}</p>
         </div>
 
         <div class="w-full max-w-2xl">
