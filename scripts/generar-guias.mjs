@@ -209,6 +209,29 @@ async function capturas(browser) {
     await esperarTexto(jug, '¡Terminó la partida!');
     await foto(jug, 'jugador-podio', 2000);
 
+    // Temas: una pregunta en la TV y los avatares en el celular de cada pack.
+    for (const [titulo, tema] of [['Hogwarts', 'magia'], ['Disney', 'fantasia'], ['Star Wars', 'galaxia']]) {
+        const url = await urlDeQuiz(cel, titulo);
+        if (!url) throw new Error(`No encontré el quiz "${titulo}"`);
+        await tv.goto(url);
+        await pulsarYNavegar(tv, 'Iniciar partida');
+        const pinTema = (await tv.title()).match(/\d{6}/)?.[0];
+        bots('unir', { pin: pinTema });
+
+        await jug.goto(`${base}/j/${pinTema}`);
+        await jug.waitForSelector('#apodo', { visible: true }).catch(async (err) => {
+            throw new Error(`${err.message}\n${jug.url()}\n${(await jug.evaluate(() => document.body.innerText)).slice(0, 500)}`);
+        });
+        await foto(jug, `tema-${tema}-avatares`, 1500);
+
+        await esperarTexto(tv, 'Abuela Lupe');
+        await pulsar(tv, 'Empezar');
+        await esperarTexto(tv, 'Pregunta 1 de');
+        await foto(tv, `tema-${tema}`, 2500);
+        await pulsar(tv, 'Terminar partida');
+        await esperarTexto(tv, '¡Podio!');
+    }
+
     await anfitrion.close();
     await jugadorCtx.close();
 }

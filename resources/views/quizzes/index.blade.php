@@ -11,7 +11,7 @@
             <div class="font-semibold">{{ $quiz->titulo }}</div>
             <div class="text-sm text-slate-600">
                 {{ $quiz->preguntas_count }} {{ $quiz->preguntas_count === 1 ? 'pregunta' : 'preguntas' }}
-                · Tema {{ \App\Http\Controllers\QuizController::TEMAS[$quiz->tema] ?? $quiz->tema }}
+                · Tema {{ \App\Support\Temas::datos($quiz->tema)['nombre'] }}
             </div>
         </a>
     @empty

@@ -7,6 +7,7 @@ use App\Models\Partida;
 use App\Models\Pregunta;
 use App\Models\Quiz;
 use App\Models\Respuesta;
+use App\Support\Temas;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -41,17 +42,57 @@ class PartidaService
         'oso_polar' => 'Oso polar', 'calcetin' => 'Calcetín', 'dulce' => 'Dulce', 'bufanda' => 'Bufanda',
         'fuegos' => 'Fuegos artificiales', 'confeti' => 'Confeti', 'mono' => 'Moño', 'pastel' => 'Pastel',
         'paloma' => 'Paloma',
+        // Mundo mágico
+        'mago' => 'Mago', 'lechuza' => 'Lechuza', 'varita' => 'Varita mágica', 'escoba' => 'Escoba voladora',
+        'castillo' => 'Castillo', 'dragon' => 'Dragón', 'gato_negro' => 'Gato negro', 'bola_cristal' => 'Bola de cristal',
+        'pocion' => 'Poción', 'libro' => 'Libro de hechizos', 'serpiente' => 'Serpiente', 'leon' => 'León',
+        'tejon' => 'Tejón', 'aguila' => 'Águila', 'rayo' => 'Rayo',
+        // Cuento de hadas
+        'princesa' => 'Princesa', 'principe' => 'Príncipe', 'hada' => 'Hada', 'sirena' => 'Sirena', 'genio' => 'Genio',
+        'unicornio' => 'Unicornio', 'corona' => 'Corona', 'zapatilla' => 'Zapatilla de cristal', 'manzana' => 'Manzana',
+        'rosa' => 'Rosa encantada', 'raton' => 'Ratón', 'pez' => 'Pez', 'calabaza' => 'Calabaza', 'estrella_fugaz' => 'Estrella fugaz',
+        // Galaxia
+        'astronauta' => 'Astronauta', 'cohete' => 'Cohete', 'alien' => 'Alien', 'robot' => 'Robot', 'ovni' => 'Ovni',
+        'planeta' => 'Planeta', 'luna' => 'Luna', 'cometa' => 'Cometa', 'satelite' => 'Satélite',
+        'estrella_brillante' => 'Estrella brillante', 'telescopio' => 'Telescopio', 'invasor' => 'Invasor',
+        'ninja' => 'Ninja', 'linterna' => 'Sable de luz', 'tierra' => 'Planeta Tierra',
+    ];
+
+    /** Avatares que se ofrecen en cada grupo de temas (ver Temas::TEMAS['avatares']). Jorxel va siempre primero. */
+    public const AVATARES_POR_TEMA = [
+        'navidad' => [
+            'reno', 'santa', 'mama_noel', 'arbol', 'muneco', 'estrella', 'regalo', 'campana', 'galleta', 'pinguino',
+            'angel', 'copo', 'vela', 'pinata', 'tamal', 'chocolate', 'oso_polar', 'calcetin', 'dulce', 'bufanda',
+            'fuegos', 'confeti', 'mono', 'pastel', 'paloma',
+        ],
+        'magia' => [
+            'mago', 'lechuza', 'varita', 'escoba', 'castillo', 'dragon', 'gato_negro', 'bola_cristal', 'pocion', 'libro',
+            'serpiente', 'leon', 'tejon', 'aguila', 'rayo',
+        ],
+        'fantasia' => [
+            'princesa', 'principe', 'hada', 'sirena', 'genio', 'unicornio', 'castillo', 'corona', 'zapatilla', 'manzana',
+            'rosa', 'raton', 'pez', 'calabaza', 'estrella_fugaz',
+        ],
+        'galaxia' => [
+            'astronauta', 'cohete', 'alien', 'robot', 'ovni', 'planeta', 'luna', 'cometa', 'satelite', 'estrella_brillante',
+            'telescopio', 'invasor', 'ninja', 'linterna', 'tierra',
+        ],
     ];
 
     /**
      * Para las vistas: clave => [nombre, url de la imagen].
+     * Con $tema, solo los de ese tema (lo que elige el jugador); sin él, todos (la TV debe poder dibujar cualquiera).
      *
      * @return array<string, array{nombre: string, url: string}>
      */
-    public static function avatares(): array
+    public static function avatares(?string $tema = null): array
     {
-        return collect(self::AVATARES)
-            ->map(fn ($nombre, $clave) => ['nombre' => $nombre, 'url' => asset("avatares/$clave.svg")])
+        $claves = $tema === null
+            ? array_keys(self::AVATARES)
+            : ['jorxel', ...self::AVATARES_POR_TEMA[Temas::datos($tema)['avatares']]];
+
+        return collect($claves)
+            ->mapWithKeys(fn ($clave) => [$clave => ['nombre' => self::AVATARES[$clave], 'url' => asset("avatares/$clave.svg")]])
             ->all();
     }
 

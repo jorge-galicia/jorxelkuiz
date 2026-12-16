@@ -98,13 +98,37 @@ class PartidaTest extends TestCase
     {
         $p = $this->iniciar();
         $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertOk()
-            ->assertSee('id="nieve"', false)
+            ->assertSee('data-efecto="nieve"', false)
             ->assertSee('alternarMusica', false);
-        $this->get("/j/{$p->pin}")->assertSee('id="nieve"', false);
+        $this->get("/j/{$p->pin}")->assertSee('data-efecto="nieve"', false);
 
         $this->quiz->update(['tema' => 'normal']);
-        $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertDontSee('id="nieve"', false);
-        $this->get("/j/{$p->pin}")->assertDontSee('id="nieve"', false);
+        $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertDontSee('id="efectos"', false);
+        $this->get("/j/{$p->pin}")->assertDontSee('id="efectos"', false);
+    }
+
+    public function test_cada_tema_trae_su_efecto_y_sus_avatares(): void
+    {
+        $p = $this->iniciar();
+        foreach (['magia' => ['magia', 'mago', 'reno'], 'fantasia' => ['estrellas', 'princesa', 'mago'], 'galaxia' => ['galaxia', 'cohete', 'princesa']] as $tema => [$efecto, $suyo, $ajeno]) {
+            $this->quiz->update(['tema' => $tema]);
+
+            $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertSee("data-efecto=\"$efecto\"", false);
+            $config = $this->get("/j/{$p->pin}")->assertSee("data-efecto=\"$efecto\"", false)->viewData('config');
+
+            $this->assertArrayHasKey($suyo, $config['avatares'], "$tema debe ofrecer $suyo");
+            $this->assertArrayHasKey('jorxel', $config['avatares']);
+            $this->assertArrayNotHasKey($ajeno, $config['avatares'], "$tema no debe ofrecer $ajeno");
+        }
+    }
+
+    public function test_no_se_puede_entrar_con_un_avatar_de_otro_tema(): void
+    {
+        $p = $this->iniciar();
+        $this->quiz->update(['tema' => 'galaxia']);
+
+        $this->postJson("/j/{$p->pin}/unirse", ['apodo' => 'Ana', 'avatar' => 'reno'])->assertUnprocessable()->assertJsonValidationErrors('avatar');
+        $this->postJson("/j/{$p->pin}/unirse", ['apodo' => 'Ana', 'avatar' => 'cohete'])->assertCreated();
     }
 
     public function test_no_se_inicia_un_quiz_sin_preguntas(): void

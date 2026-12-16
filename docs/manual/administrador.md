@@ -10,7 +10,8 @@ Desde la carpeta del proyecto:
 |---|---|
 | Crear o actualizar las tablas | `php artisan migrate` |
 | Crear o actualizar al super admin (lee `KUIZ_HOST_*` del `.env`) | `php artisan db:seed --class=AnfitrionSeeder` |
-| Cargar o recargar el pack "Navidad mexicana" | `php artisan db:seed --class=NavidadMexicanaSeeder` |
+| Cargar o recargar los 4 quizzes listos (también crea al super admin) | `php artisan db:seed` |
+| Cargar o recargar un solo quiz | `php artisan db:seed --class=NavidadMexicanaSeeder` (o `HarryPotterSeeder`, `DisneySeeder`, `StarWarsSeeder`) |
 | Compilar estilos y scripts | `npm run build` |
 | Habilitar imágenes subidas | `php artisan storage:link` |
 | Revisión completa antes de subir cambios | `powershell -File scripts/pre-push.ps1` |
@@ -53,9 +54,13 @@ En el cPanel agrega un cron que corra cada minuto:
 
 Con eso, `kuiz:limpiar` corre solo todos los días a las 4:00. Borra los jugadores y respuestas de más de 30 días, cierra las partidas abiertas sin actividad por más de un día y borra sus archivos de estado.
 
+## Temas
+
+Cada tema está en `app/Support/Temas.php` (nombre, fondo, efecto, botón y grupo de avatares) y su efecto y su música en `resources/js/temas.js`, con la misma clave. Los avatares de cada grupo están en `PartidaService::AVATARES_POR_TEMA`; el jugador solo puede elegir los de su tema. Para agregar un tema: su entrada en los dos archivos, sus avatares en `scripts/descargar-avatares.ps1` y `npm run build`.
+
 ## Avatares
 
-Son 26 imágenes en `public/avatares`. `jorxel.svg` es el logo propio de Jorxel Web & Design: es el avatar por defecto y va al centro del QR. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`.
+Son 70 imágenes en `public/avatares`, unas 15 a 25 por tema. `jorxel.svg` es el logo propio de Jorxel Web & Design: es el avatar por defecto y va al centro del QR. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`.
 
 ## App instalable
 

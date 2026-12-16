@@ -11,6 +11,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AnfitrionSeeder::class,
             NavidadMexicanaSeeder::class,
+            HarryPotterSeeder::class,
+            DisneySeeder::class,
+            StarWarsSeeder::class,
         ]);
     }
 }

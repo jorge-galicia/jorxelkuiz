@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Quiz;
+use App\Support\Temas;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -11,8 +12,6 @@ use Illuminate\View\View;
 
 class QuizController extends Controller
 {
-    public const TEMAS = ['normal' => 'Normal', 'navidad' => 'Navidad'];
-
     public function index(Request $request): View
     {
         $quizzes = $request->user()->quizzes()->withCount('preguntas')->latest()->get();
@@ -22,7 +21,7 @@ class QuizController extends Controller
 
     public function create(): View
     {
-        return view('quizzes.form', ['quiz' => new Quiz(['tema' => 'navidad']), 'temas' => self::TEMAS]);
+        return view('quizzes.form', ['quiz' => new Quiz(['tema' => 'navidad']), 'temas' => Temas::nombres()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -38,7 +37,7 @@ class QuizController extends Controller
 
         $quiz->load('preguntas.opciones');
 
-        return view('quizzes.edit', ['quiz' => $quiz, 'temas' => self::TEMAS]);
+        return view('quizzes.edit', ['quiz' => $quiz, 'temas' => Temas::nombres()]);
     }
 
     public function update(Request $request, Quiz $quiz): RedirectResponse
@@ -63,7 +62,7 @@ class QuizController extends Controller
     {
         $datos = $request->validate([
             'titulo' => ['required', 'string', 'max:150'],
-            'tema' => ['required', Rule::in(array_keys(self::TEMAS))],
+            'tema' => ['required', Rule::in(array_keys(Temas::TEMAS))],
         ], [], ['titulo' => 'título', 'tema' => 'tema']);
 
         $datos['publico'] = $request->boolean('publico');

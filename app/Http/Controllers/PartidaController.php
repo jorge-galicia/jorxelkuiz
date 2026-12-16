@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Partida;
 use App\Models\Quiz;
 use App\Services\PartidaService;
+use App\Support\Temas;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,6 +42,7 @@ class PartidaController extends Controller
             'config' => [
                 'pin' => $partida->pin,
                 'tema' => $partida->quiz->tema,
+                'botonEfecto' => Temas::datos($partida->quiz->tema)['boton'],
                 'marca' => ['icono' => asset('marca/kuiz-icono.svg')],
                 'estado' => $this->juego->estado($partida),
                 'estadoUrl' => $this->juego->urlEstado($partida),

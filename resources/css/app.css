@@ -4,6 +4,8 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+/* Fondos de los temas (app/Support/Temas.php) */
+@source '../../app/Support/*.php';
 
 [x-cloak] { display: none !important; }
 

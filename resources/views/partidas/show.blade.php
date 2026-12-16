@@ -7,12 +7,13 @@
     <header class="flex items-center justify-between px-6 py-3 text-lg text-white/80">
         <span class="font-bold">JorxelKuiz · <span x-text="e.titulo"></span></span>
         <span class="flex items-center gap-2">
-            <template x-if="navidad">
+            {{-- Temas con efecto (Navidad, Mundo mágico, Cuento de hadas, Galaxia): música y efecto se prenden aquí --}}
+            <template x-if="botonEfecto">
                 <span class="flex gap-2 text-base">
                     <button @click="alternarMusica()" :aria-pressed="musica" class="rounded-full bg-white/15 px-3 py-1 hover:bg-white/25"
                             x-text="musica ? '🎵 Música: sí' : '🔇 Música: no'"></button>
-                    <button @click="alternarNieve()" :aria-pressed="nieve" class="rounded-full bg-white/15 px-3 py-1 hover:bg-white/25"
-                            x-text="nieve ? '❄️ Nieve: sí' : '❄️ Nieve: no'"></button>
+                    <button @click="alternarEfecto()" :aria-pressed="efecto" class="rounded-full bg-white/15 px-3 py-1 hover:bg-white/25"
+                            x-text="botonEfecto + (efecto ? ': sí' : ': no')"></button>
                 </span>
             </template>
         </span>

@@ -2,25 +2,16 @@
 
 namespace Database\Seeders;
 
-use App\Http\Requests\PreguntaRequest;
-use App\Models\User;
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use RuntimeException;
-
 /**
- * Pack precargado "Navidad mexicana" (15 preguntas) para el anfitrión.
- * Se puede correr varias veces: reemplaza las preguntas del pack.
+ * Pack precargado "Navidad mexicana" (15 preguntas).
  */
-class NavidadMexicanaSeeder extends Seeder
+class NavidadMexicanaSeeder extends PackSeeder
 {
     public const TITULO = 'Navidad mexicana';
 
-    /**
-     * [texto, opciones, índice de la correcta]. Si las opciones son null es verdadero/falso
-     * y el índice es 0 = Verdadero, 1 = Falso.
-     */
-    private const PREGUNTAS = [
+    public const TEMA = 'navidad';
+
+    public const PREGUNTAS = [
         ['¿Cuántos días duran las posadas?', ['7', '9', '12', '3'], 1],
         ['Según la tradición, ¿qué representan los siete picos de la piñata?', ['Los días de la semana', 'Los siete mares', 'Los siete pecados capitales', 'Las siete maravillas'], 2],
         ['¿Qué fruta es típica del ponche navideño?', ['Kiwi', 'Fresa', 'Mango', 'Tejocote'], 3],
@@ -37,38 +28,4 @@ class NavidadMexicanaSeeder extends Seeder
         ['¿Qué día se celebra a la Virgen de Guadalupe?', ['8 de diciembre', '24 de diciembre', '16 de diciembre', '12 de diciembre'], 3],
         ['¿En qué estado se celebra la Noche de Rábanos cada 23 de diciembre?', ['Oaxaca', 'Puebla', 'Jalisco', 'Yucatán'], 0],
     ];
-
-    public function run(): void
-    {
-        $anfitrion = User::where('username', env('KUIZ_HOST_USERNAME'))->first()
-            ?? throw new RuntimeException('Primero corre AnfitrionSeeder: no existe el anfitrión del .env.');
-
-        DB::transaction(function () use ($anfitrion) {
-            $quiz = $anfitrion->quizzes()->updateOrCreate(
-                ['titulo' => self::TITULO],
-                ['tema' => 'navidad', 'publico' => true],
-            );
-
-            $quiz->preguntas()->delete();
-
-            foreach (self::PREGUNTAS as $n => [$texto, $opciones, $correcta]) {
-                $esVerdaderoFalso = $opciones === null;
-
-                $pregunta = $quiz->preguntas()->create([
-                    'orden' => $n + 1,
-                    'texto' => $texto,
-                    'tipo' => $esVerdaderoFalso ? 'verdadero_falso' : 'opcion_multiple',
-                    'tiempo_seg' => $esVerdaderoFalso ? 10 : 20,
-                ]);
-
-                $filas = $esVerdaderoFalso
-                    ? [['texto' => 'Verdadero', 'color' => 'azul'], ['texto' => 'Falso', 'color' => 'rojo']]
-                    : array_map(fn ($t, $i) => ['texto' => $t, 'color' => PreguntaRequest::COLORES[$i]], $opciones, array_keys($opciones));
-
-                foreach ($filas as $i => $fila) {
-                    $pregunta->opciones()->create([...$fila, 'es_correcta' => $i === $correcta]);
-                }
-            }
-        });
-    }
 }

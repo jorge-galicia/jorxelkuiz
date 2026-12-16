@@ -58,7 +58,7 @@ Es la pantalla principal. Muestra tus quizzes con su número de preguntas y su t
 | Campo | Qué es | Reglas |
 |---|---|---|
 | Título | El nombre del quiz | Obligatorio, máximo 150 caracteres |
-| Tema | La apariencia del juego | **Navidad:** fondo rojo y verde, nieve y música. **Normal:** fondo morado, sin nieve ni música |
+| Tema | La apariencia del juego: fondo, efecto animado, música y avatares | **Navidad**, **Mundo mágico**, **Cuento de hadas**, **Galaxia** o **Normal** (sin efecto ni música). Ver la sección 7, "Temas" |
 | Público | Si otros anfitriones podrán usarlo | Opcional |
 
 3. Toca **Crear quiz**. Pasarás directo a la pantalla del quiz para agregar preguntas.
@@ -132,15 +132,20 @@ En la pantalla del quiz cada pregunta muestra sus opciones, con la correcta en v
 - **↑ y ↓:** suben o bajan la pregunta. El número de la izquierda es su lugar en la partida.
 - **Borrar:** confirma y las demás se renumeran solas. **No se puede deshacer.**
 
-## 6. Pack "Navidad mexicana"
+## 6. Quizzes listos para jugar
 
-Kuiz incluye un quiz listo con 15 preguntas sobre posadas, piñatas, comida de temporada, Reyes Magos, Año Nuevo y otras tradiciones.
+Kuiz incluye cuatro quizzes completos. Salen en **Mis quizzes** del super admin y son públicos.
 
-- 12 de opción múltiple (20 segundos cada una).
-- 3 de verdadero/falso (10 segundos cada una).
-- Tema: Navidad.
+| Quiz | Preguntas | Tema | De qué trata |
+|---|---|---|---|
+| **Navidad mexicana** | 15 (12 de opción múltiple y 3 de verdadero/falso) | Navidad | Posadas, piñatas, ponche, Reyes Magos, Año Nuevo y otras tradiciones |
+| **Hogwarts: ¿eres un mago de verdad?** | 20 (16 y 4) | Mundo mágico | Personajes, hechizos, casas, Quidditch y objetos de Harry Potter |
+| **Disney: la magia de los clásicos** | 20 (16 y 4) | Cuento de hadas | Princesas, Pixar, canciones y personajes de Disney |
+| **Star Wars: que la Fuerza te acompañe** | 20 (16 y 4) | Galaxia | Jedi, Sith, naves, planetas y droides de la saga |
 
-Puedes editarlo como cualquier otro quiz. Si el administrador vuelve a cargar el pack, **se reemplazan sus preguntas** y se pierden tus cambios. Si quieres conservar una versión propia, crea un quiz nuevo con otro título.
+- Las preguntas de opción múltiple duran 20 segundos y las de verdadero/falso 10.
+- La respuesta correcta va cambiando de color para que nadie gane adivinando.
+- Puedes editarlos como cualquier otro quiz. Si el administrador vuelve a cargar un pack, **se reemplazan sus preguntas** y se pierden tus cambios. Si quieres conservar una versión propia, crea un quiz nuevo con otro título.
 
 ## 7. Partida en vivo
 
@@ -203,18 +208,38 @@ Después de la última pregunta toca **Ver podio**. La TV muestra a los 3 primer
 
 Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El juego pasa directo al podio.
 
-### Tema Navidad: nieve y música
+### Temas: efecto, música y avatares
 
-Si el quiz tiene tema **Navidad**, la TV y los celulares muestran nieve cayendo detrás del juego. Arriba de la pantalla grande hay dos botones:
+Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y en los celulares), trae su propia música y ofrece a los jugadores avatares de su mundo. El logo de Jorxel siempre está disponible.
+
+| Tema | Efecto | Música | Avatares |
+|---|---|---|---|
+| **Navidad 🎄** | Nieve cayendo | *Jingle Bells* con campanitas | Reno, Santa, piñata, tamal, pingüino y 20 más |
+| **Mundo mágico 🧙** | Velas flotando y chispas doradas | Vals misterioso con celesta | Mago, lechuza, varita, dragón, castillo y 10 más |
+| **Cuento de hadas 🏰** | Estrellas que titilan y estrellas fugaces con polvo de hada | Vals de caja de música | Princesa, hada, sirena, unicornio, genio y 10 más |
+| **Galaxia 🚀** | Viaje entre las estrellas | Marcha con metales y timbales | Astronauta, cohete, alien, robot, ovni y 10 más |
+| **Normal** | Ninguno | Ninguna | Los de Navidad |
+
+![Tema Mundo mágico en la TV](../../public/guias/img/tema-magia.webp)
+
+![Tema Cuento de hadas en la TV](../../public/guias/img/tema-fantasia.webp)
+
+![Tema Galaxia en la TV](../../public/guias/img/tema-galaxia.webp)
+
+Así ve cada jugador los avatares del tema Galaxia en su celular:
+
+![Avatares del tema Galaxia](../../public/guias/img/tema-galaxia-avatares.webp)
+
+Arriba de la pantalla grande hay dos botones:
 
 | Botón | Qué hace |
 |---|---|
-| **🔇 Música: no / 🎵 Música: sí** | Prende o apaga *Jingle Bells* con campanitas. Empieza apagada: el navegador solo deja sonar audio después de un clic. Baja de volumen mientras hay una pregunta abierta |
-| **❄️ Nieve: sí / no** | Prende o apaga la nieve en la TV. Se recuerda para la siguiente partida en esa computadora |
+| **🔇 Música: no / 🎵 Música: sí** | Prende o apaga la música del tema. Empieza apagada: el navegador solo deja sonar audio después de un clic. Baja de volumen mientras hay una pregunta abierta |
+| **Efecto: sí / no** (❄️ Nieve, 🕯️ Velas, ✨ Estrellas o 🌌 Estrellas) | Prende o apaga el efecto en la TV. Se recuerda para la siguiente partida en esa computadora |
 
 - La música suena solo en la TV, no en los celulares. Sube el volumen de la TV o de la laptop.
-- *Jingle Bells* es de 1857 y es de dominio público. El navegador la toca nota por nota, sin grabaciones.
-- Si el celular de un jugador tiene activado "Reducir movimiento", no le sale la nieve.
+- El navegador toca la música nota por nota, sin grabaciones. *Jingle Bells* (1857) es de dominio público. Las melodías de Mundo mágico, Cuento de hadas y Galaxia son originales de Kuiz: no son las de las películas, que tienen derechos de autor.
+- Si el celular de un jugador tiene activado "Reducir movimiento", no le sale el efecto.
 
 ### Si alguien llega tarde
 

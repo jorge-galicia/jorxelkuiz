@@ -44,8 +44,10 @@ switch ($op['accion'] ?? '') {
 
     case 'unir':
         $p = $partida();
-        foreach (BOTS as [$apodo, $avatar]) {
-            $juego->unir($p, $apodo, $avatar);
+        // En Navidad usan los avatares de BOTS; en los otros temas, los de su tema (sin el de Jorxel).
+        $delTema = array_slice(array_keys(PartidaService::avatares($p->quiz->tema)), 1);
+        foreach (BOTS as $i => [$apodo, $avatar]) {
+            $juego->unir($p, $apodo, $p->quiz->tema === 'navidad' ? $avatar : $delTema[($i * 2) % count($delTema)]);
         }
         break;
 

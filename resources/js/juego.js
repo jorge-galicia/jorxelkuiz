@@ -1,9 +1,10 @@
 import axios from 'axios';
 import QRCode from 'qrcode';
 import confetti from 'canvas-confetti';
-import { Musica } from './navidad';
+import { Musica } from './temas';
 
-const musica = new Musica();
+// Fuera de Alpine: el AudioContext no debe quedar envuelto en un proxy reactivo.
+let musica = null;
 
 // Color y forma de cada opción. La forma ayuda a quien no distingue bien los colores.
 export const COLORES = {
@@ -163,15 +164,18 @@ export function anfitrion(cfg) {
         sinConexion: false,
         cerrada: null,
         avisos: [],
-        navidad: cfg.tema === 'navidad',
+        // Texto del botón del efecto ("❄️ Nieve", "🕯️ Velas"...); null si el tema no tiene efecto ni música.
+        botonEfecto: cfg.botonEfecto,
         musica: false,
-        nieve: localStorage.getItem('kuiz:nieve') !== 'no',
+        // Misma clave que cuando solo había nieve, para respetar lo que ya eligió el anfitrión.
+        efecto: localStorage.getItem('kuiz:nieve') !== 'no',
         // Los que ya estaban al abrir la pantalla no generan aviso.
         ultimoVisto: Math.max(0, ...(cfg.estado.ultimos ?? []).map((j) => j.id)),
 
         init() {
             dibujarQr(this.$refs.qr, cfg.unirseUrl, cfg.marca?.icono);
-            window.kuizNieve?.activar(this.nieve);
+            musica = new Musica(cfg.tema);
+            window.kuizEfecto?.activar(this.efecto);
             this.sondeo = crearSondeo(cfg.estadoUrl, (e) => this.aplicar(e), (sin) => (this.sinConexion = sin));
             this.tic();
             setInterval(() => this.tic(), 200);
@@ -182,7 +186,7 @@ export function anfitrion(cfg) {
             this.e = e;
             if (e.fase === 'podio' && antes !== 'podio') lanzarConfeti();
             this.avisarLlegadas(e);
-            musica.volumen(e.fase === 'pregunta' ? 0.05 : 0.12);
+            musica?.volumen(e.fase === 'pregunta' ? 0.05 : 0.12);
         },
 
         alternarMusica() {
@@ -192,10 +196,10 @@ export function anfitrion(cfg) {
         },
 
         // Se recuerda en este navegador para la siguiente partida.
-        alternarNieve() {
-            this.nieve = !this.nieve;
-            localStorage.setItem('kuiz:nieve', this.nieve ? 'si' : 'no');
-            window.kuizNieve?.activar(this.nieve);
+        alternarEfecto() {
+            this.efecto = !this.efecto;
+            localStorage.setItem('kuiz:nieve', this.efecto ? 'si' : 'no');
+            window.kuizEfecto?.activar(this.efecto);
         },
 
         // En la sala de espera ya se ve la lista; a media partida se avisa con un globo unos segundos.

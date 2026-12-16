@@ -55,7 +55,8 @@ class JugarController extends Controller
                 'pin' => $pin,
                 'estadoUrl' => $this->juego->urlEstado($partida),
                 'ahora' => $this->juego->ahoraMs(),
-                'avatares' => PartidaService::avatares(),
+                // Solo los avatares del tema: son los que el jugador puede elegir.
+                'avatares' => PartidaService::avatares($partida->quiz->tema),
                 'urls' => [
                     'unirse' => route('jugar.unirse', $pin),
                     'reconectar' => route('jugar.reconectar', $pin),
@@ -72,7 +73,7 @@ class JugarController extends Controller
 
         $datos = $request->validate([
             'apodo' => ['required', 'string', 'max:20'],
-            'avatar' => ['required', Rule::in(array_keys(PartidaService::AVATARES))],
+            'avatar' => ['required', Rule::in(array_keys(PartidaService::avatares($partida->quiz->tema)))],
         ], [], ['apodo' => $partida->modo === 'equipos' ? 'nombre del equipo' : 'apodo', 'avatar' => 'avatar']);
 
         $jugador = $this->juego->unir($partida, $datos['apodo'], $datos['avatar']);

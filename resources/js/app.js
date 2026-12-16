@@ -1,11 +1,19 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
 import { anfitrion, jugador } from './juego';
-import { iniciarNieve } from './navidad';
+import { iniciarEfecto } from './temas';
 
-// La nieve se arranca antes que Alpine para que la pantalla grande pueda prenderla o apagarla.
-const lienzo = document.getElementById('nieve');
-if (lienzo) window.kuizNieve = iniciarNieve(lienzo, Number(lienzo.dataset.copos) || 50);
+// El efecto del tema (nieve, velas, estrellas) se arranca antes que Alpine para que la pantalla grande pueda prenderlo o apagarlo.
+const lienzo = document.getElementById('efectos');
+if (lienzo) {
+    // Un efecto es decoración: si falla, el juego debe seguir funcionando sin él.
+    try {
+        window.kuizEfecto = iniciarEfecto(lienzo, lienzo.dataset.efecto, Number(lienzo.dataset.cantidad) || 50);
+    } catch (err) {
+        console.error('Efecto del tema', err);
+        lienzo.remove();
+    }
+}
 
 // App instalable: el service worker solo guarda archivos estáticos (ver public/sw.js).
 // Los navegadores lo permiten solo con HTTPS (o localhost); en http por IP simplemente no se registra.
