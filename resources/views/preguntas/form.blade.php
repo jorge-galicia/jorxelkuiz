@@ -80,7 +80,7 @@
                         <input name="opciones[{{ $i }}]" value="{{ $textos[$i] ?? '' }}" maxlength="150"
                                placeholder="Opción {{ $i + 1 }}{{ $i >= 2 ? ' (opcional)' : '' }}"
                                :disabled="tipo !== 'opcion_multiple'"
-                               class="w-full rounded-md border-0 px-3 py-2 text-base text-slate-900">
+                               class="w-full rounded-md border-0 bg-white px-3 py-2 text-base text-slate-900">
                     </div>
                 @endforeach
             </div>

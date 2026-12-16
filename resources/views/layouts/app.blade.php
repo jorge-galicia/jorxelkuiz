@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#b91c1c">
     <title>{{ isset($titulo) ? $titulo.' · ' : '' }}JorxelKuiz</title>
+    <link rel="manifest" href="{{ route('manifest') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('marca/kuiz-icono.svg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('marca/apple-touch-icon.png') }}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Kuiz">
+    <meta name="sw-url" content="{{ asset('sw.js') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 antialiased">

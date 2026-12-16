@@ -6,6 +6,13 @@
     <meta name="theme-color" content="#7f1d1d">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ isset($titulo) ? $titulo.' · ' : '' }}JorxelKuiz</title>
+    <link rel="manifest" href="{{ route('manifest') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('marca/kuiz-icono.svg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('marca/apple-touch-icon.png') }}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Kuiz">
+    <meta name="sw-url" content="{{ asset('sw.js') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-dvh select-none antialiased text-white {{ ($tema ?? 'normal') === 'navidad'

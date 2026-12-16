@@ -65,7 +65,7 @@ function crearSondeo(url, alCambiar, alPerderConexion) {
 const COLOR_QR = '#25509F';
 
 /**
- * Dibuja el QR con módulos en forma de punto, las 3 esquinas redondeadas y un logo al centro.
+ * Dibuja el QR con módulos en forma de punto, las 3 esquinas redondeadas y el escudo de Kuiz al centro.
  * Usa corrección de errores H (tolera ~30 % del código tapado); el logo cubre ~6 %.
  */
 function dibujarQr(canvas, texto, logoUrl, tam = 230) {
@@ -170,7 +170,7 @@ export function anfitrion(cfg) {
         ultimoVisto: Math.max(0, ...(cfg.estado.ultimos ?? []).map((j) => j.id)),
 
         init() {
-            dibujarQr(this.$refs.qr, cfg.unirseUrl, cfg.avatares.jorxel?.url);
+            dibujarQr(this.$refs.qr, cfg.unirseUrl, cfg.marca?.icono);
             window.kuizNieve?.activar(this.nieve);
             this.sondeo = crearSondeo(cfg.estadoUrl, (e) => this.aplicar(e), (sin) => (this.sinConexion = sin));
             this.tic();

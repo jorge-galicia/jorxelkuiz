@@ -26,7 +26,7 @@ class HumoTest extends TestCase
 
     public function test_la_pantalla_de_entrar_carga(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Usuario o correo')->assertSee('JorxelKuiz');
+        $this->get('/login')->assertOk()->assertSee('Usuario o correo')->assertSee('alt="JorxelKuiz"', false);
     }
 
     public function test_la_entrada_de_jugadores_carga(): void
@@ -50,6 +50,27 @@ class HumoTest extends TestCase
         $this->assertFileExists(app(\App\Services\PartidaService::class)->rutaEstado($partida));
 
         \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
+    }
+
+    public function test_la_app_es_instalable(): void
+    {
+        $manifiesto = $this->get('/manifest.webmanifest')->assertOk()->assertHeader('Content-Type', 'application/manifest+json')->json();
+
+        $this->assertSame('standalone', $manifiesto['display']);
+        $this->assertNotEmpty($manifiesto['start_url']);
+        $tamanos = array_column($manifiesto['icons'], 'sizes');
+        $this->assertContains('192x192', $tamanos);
+        $this->assertContains('512x512', $tamanos);
+        $this->assertContains('maskable', array_column($manifiesto['icons'], 'purpose'));
+
+        // Cada icono declarado existe de verdad en disco.
+        foreach ($manifiesto['icons'] as $icono) {
+            $this->assertFileExists(public_path('marca/'.basename($icono['src'])), $icono['src']);
+        }
+        $this->assertFileExists(public_path('sw.js'));
+        $this->assertFileExists(public_path('marca/apple-touch-icon.png'));
+
+        $this->get('/login')->assertSee('rel="manifest"', false)->assertSee('apple-touch-icon', false)->assertSee('name="sw-url"', false);
     }
 
     public function test_la_raiz_lleva_al_editor(): void

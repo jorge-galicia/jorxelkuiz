@@ -20,7 +20,7 @@ class SeguridadTest extends TestCase
 
     /** Rutas que pueden abrirse sin sesión. Cualquier ruta nueva pública debe agregarse aquí a propósito. */
     private const RUTAS_PUBLICAS = [
-        'login', 'up', '/', 'storage/{path}',
+        'login', 'up', '/', 'storage/{path}', 'manifest.webmanifest',
         // Jugadores: sin cuenta, se identifican con su token.
         'j', 'j/{pin}', 'j/{pin}/unirse', 'j/{pin}/reconectar', 'j/{pin}/responder', 'j/{pin}/yo',
     ];
@@ -80,6 +80,18 @@ class SeguridadTest extends TestCase
 
         $this->assertSame('pregunta', $partida->fresh()->fase);
         \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
+    }
+
+    public function test_el_service_worker_nunca_toca_el_json_de_la_partida(): void
+    {
+        $sw = file_get_contents(public_path('sw.js'));
+
+        // Solo carpetas de archivos estáticos; nada de /kuiz/ (JSON vivo), páginas ni POST.
+        $this->assertStringContainsString("const ESTATICOS = ['/build/', '/avatares/', '/marca/'];", $sw);
+        $this->assertDoesNotMatchRegularExpression("/ESTATICOS\s*=.*kuiz\//", $sw);
+        $this->assertStringContainsString("request.method !== 'GET'", $sw);
+        $this->assertStringContainsString('url.origin !== self.location.origin', $sw);
+        $this->assertStringNotContainsString('cache.addAll', $sw, 'No debe precargar páginas.');
     }
 
     public function test_adivinar_pines_se_frena(): void

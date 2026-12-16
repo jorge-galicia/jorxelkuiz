@@ -164,7 +164,7 @@ Puedes editarlo como cualquier otro quiz. Si el administrador vuelve a cargar el
 2. En el recuadro verde **¿Listos para jugar?** elige el modo:
    - **Individual:** cada persona juega con su celular.
    - **Equipos (un celular por equipo):** cada celular es un equipo. Útil cuando hay niños pequeños o abuelos sin celular.
-3. Toca **Iniciar partida**. La pantalla grande muestra el **PIN de 6 dígitos**, un **código QR** azul con el logo de Jorxel al centro y la dirección para entrar.
+3. Toca **Iniciar partida**. La pantalla grande muestra el **PIN de 6 dígitos**, un **código QR** azul con el escudo de Kuiz al centro y la dirección para entrar.
 
 El recuadro solo aparece si el quiz tiene al menos una pregunta.
 
@@ -204,6 +204,21 @@ Una respuesta correcta vale entre **500 y 1000 puntos** según la rapidez: conte
 Después de la última pregunta, el anfitrión toca **Ver podio**. La TV muestra a los 3 primeros en el podio con confeti y, debajo, los lugares 4 y 5. Cada celular muestra su lugar final y sus puntos.
 
 Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El juego pasa directo al podio.
+
+### Instalar JorxelKuiz como app
+
+El anfitrión puede dejar JorxelKuiz como un ícono en la pantalla de inicio de su celular o en el escritorio de su laptop. Se abre sin la barra del navegador, como una app. Los jugadores no necesitan instalar nada.
+
+| Dispositivo | Cómo |
+|---|---|
+| Android (Chrome) | Abre la página, toca los tres puntos y elige **Instalar aplicación** (o **Agregar a la pantalla principal**) |
+| iPhone (Safari) | Toca **Compartir** y elige **Añadir a pantalla de inicio** |
+| Laptop (Chrome o Edge) | Toca el ícono de instalar que sale a la derecha de la barra de direcciones |
+
+- La opción de **Instalar** solo aparece si la página abre con **https://** (por ejemplo `https://kuiz.jorxel.com`). Con `http://192.168...` en pruebas locales no aparece; en Android todavía puedes usar "Agregar a la pantalla principal".
+- La app necesita internet, igual que el juego.
+- La app solo guarda estilos, imágenes y avatares para abrir más rápido. Nunca guarda las preguntas ni el estado de la partida, así que no se ven datos viejos.
+- Si cambias el logo o los avatares, el navegador puede seguir mostrando los anteriores. El administrador debe cambiar `CACHE` en `public/sw.js` (por ejemplo a `kuiz-estaticos-v2`).
 
 ### Tema Navidad: nieve y música
 
@@ -249,6 +264,7 @@ Si el quiz tiene tema **Navidad**, la TV y los celulares muestran nieve cayendo 
 | "Ese nombre ya está en uso" | Otro jugador ya tiene ese apodo; elige uno distinto |
 | "La partida está llena" | Ya hay 80 jugadores o equipos |
 | "Demasiados PIN equivocados" | Desde esa red se escribieron más de 30 PIN incorrectos en un minuto. Espera un minuto. Esto frena a quien intenta adivinar PINs; quien escribe el PIN correcto nunca se bloquea, aunque toda la familia use el mismo WiFi |
+| No sale la opción **Instalar** | La página debe abrir con `https://`. Revisa que el dominio tenga certificado SSL en el cPanel |
 | El botón **Empezar** está gris | Todavía no entra ningún jugador |
 | El celular no puede abrir el QR en pruebas locales | La laptop debe abrir JorxelKuiz con su IP de la red (por ejemplo `http://192.168.1.50/jorxelkuiz/public`) y no con `localhost`; el QR usa la misma dirección |
 | Los celulares tardan en ver la siguiente pregunta | Es normal un retraso de hasta 1 segundo. Si es mayor, revisa la señal del WiFi |
@@ -265,6 +281,7 @@ Comandos desde la carpeta del proyecto:
 | Compilar estilos y scripts | `npm run build` |
 | Habilitar imágenes subidas | `php artisan storage:link` |
 | Revisión completa antes de subir cambios | `powershell -File scripts/pre-push.ps1` |
+| Volver a generar los iconos de la app (usa Chrome) | `powershell -File scripts/generar-iconos.ps1` |
 | Volver a descargar los avatares | `powershell -File scripts/descargar-avatares.ps1` |
 | Simular una partida con 60 jugadores (solo local) | `php scripts/simular-partida.php --jugadores=60 --preguntas=3` |
 | Borrar jugadores de más de 30 días y cerrar partidas abandonadas | `php artisan kuiz:limpiar` |

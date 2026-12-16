@@ -22,7 +22,7 @@
             @csrf
             <span class="flex-1 text-lg font-bold">¿Listos para jugar?</span>
             <label for="modo" class="sr-only">Modo</label>
-            <select id="modo" name="modo" class="rounded-lg px-3 py-3 text-base text-slate-900">
+            <select id="modo" name="modo" class="rounded-lg bg-white px-3 py-3 text-base text-slate-900">
                 <option value="individual">Individual</option>
                 <option value="equipos">Equipos (un celular por equipo)</option>
             </select>

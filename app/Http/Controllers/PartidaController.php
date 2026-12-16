@@ -41,6 +41,7 @@ class PartidaController extends Controller
             'config' => [
                 'pin' => $partida->pin,
                 'tema' => $partida->quiz->tema,
+                'marca' => ['icono' => asset('marca/kuiz-icono.svg')],
                 'estado' => $this->juego->estado($partida),
                 'estadoUrl' => $this->juego->urlEstado($partida),
                 'unirseUrl' => route('jugar.mostrar', $partida->pin),

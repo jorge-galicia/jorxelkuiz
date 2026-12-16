@@ -60,3 +60,5 @@ No implementes funciones de fases posteriores sin que el usuario lo pida.
 ## Estilo
 
 Interfaz en español de México, pensada para celular primero. Código y nombres de tablas como en el PRD (español). Antes de dar algo por terminado, ejecuta las pruebas disponibles.
+
+App instalable (PWA): public/sw.js solo guarda /build/, /avatares/ y /marca/. Nunca debe interceptar /kuiz/*.json, páginas ni POST (una prueba de seguridad lo vigila). Si cambian el logo o los avatares, sube la versión de CACHE. El manifiesto es la ruta manifest (ManifestController); los iconos salen de scripts/generar-iconos.ps1. Marca en public/marca/ (kuiz.svg, kuiz-icono.svg).

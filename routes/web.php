@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\JugarController;
+use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\PartidaController;
 use App\Http\Controllers\PreguntaController;
 use App\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/quizzes');
+Route::get('/manifest.webmanifest', ManifestController::class)->name('manifest');
 
 // Jugadores: sin cuenta. Toda una familia o un salón puede compartir la misma IP del WiFi,
 // así que no hay límite por IP para quien entra bien: JugarController solo frena los PIN equivocados.

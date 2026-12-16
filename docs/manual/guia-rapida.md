@@ -20,6 +20,10 @@ También tienes listo el quiz **Navidad mexicana** con 15 preguntas.
 5. En cada pregunta, los jugadores tocan el color de su respuesta en el celular.
 6. Después de cada respuesta toca **Siguiente pregunta**, o **Ver top 5** si quieres mostrar quién va ganando. Al final toca **Ver podio**: salen los 3 primeros y los lugares 4 y 5.
 
+## Instalar como app (opcional)
+
+En el celular del anfitrión, abre la página con `https://` y elige **Instalar aplicación** (Android) o **Compartir → Añadir a pantalla de inicio** (iPhone). Los jugadores no instalan nada.
+
 ## Puntos
 
 Una respuesta correcta vale de 500 a 1000 puntos: más rápido, más puntos. Una incorrecta vale 0.

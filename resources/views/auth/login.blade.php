@@ -2,7 +2,7 @@
 
 @section('contenido')
     <div class="mx-auto mt-10 max-w-sm">
-        <h1 class="mb-1 text-center text-3xl font-bold text-red-700">JorxelKuiz</h1>
+        <h1 class="mb-1"><img src="{{ asset('marca/kuiz.svg') }}" alt="JorxelKuiz" class="mx-auto w-48"></h1>
         <p class="mb-6 text-center text-slate-600">Entrada del anfitrión</p>
 
         <form method="POST" action="{{ url('/login') }}" class="space-y-4 rounded-xl bg-white p-6 shadow">

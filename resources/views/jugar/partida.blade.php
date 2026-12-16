@@ -8,13 +8,13 @@
 
     {{-- Unirse --}}
     <form x-show="paso === 'unirse'" x-cloak @submit.prevent="unirse" class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-5 p-6">
-        <h1 class="text-center text-4xl font-black">JorxelKuiz</h1>
+        <div class="mx-auto w-52 rounded-3xl bg-white p-3 shadow-xl"><img src="{{ asset('marca/kuiz.svg') }}" alt="JorxelKuiz" class="w-full"></div>
         <p class="text-center text-white/80">PIN {{ $pin }}</p>
 
         <div>
             <label for="apodo" class="mb-1 block text-lg font-semibold">{{ $modo === 'equipos' ? 'Nombre del equipo' : 'Tu apodo' }}</label>
             <input id="apodo" x-model="apodo" maxlength="20" required autocomplete="off" enterkeyhint="go"
-                   class="w-full select-text rounded-xl px-4 py-4 text-xl text-slate-900">
+                   class="w-full select-text rounded-xl bg-white px-4 py-4 text-xl text-slate-900">
             <p x-show="errores.apodo" x-text="errores.apodo?.[0]" class="mt-1 text-yellow-300"></p>
         </div>
 

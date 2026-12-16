@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566.9 566.9" role="img" aria-labelledby="t">
+  <title id="t">JorxelKuiz</title>
+  <!-- Escudo del logo de Jorxel Web &amp; Design, sin cambios -->
+  <path fill="#25509F" d="M279.4,21.2l135,74.7v187.8l-140.2,75L137.6,284V97.8l92.6-50.2v21.7L156,109.2v161.1l120.3,66.2l119-63.4V105.8L290.7,45.3l-3.9-2.6c-3.6-2.3-8.5,0-8.5,4.4v255.8c0,3.1-3.4,4.9-5.9,3.6l-2.3-1.3l-86.9-46.8c-2.6-1.6-4.4-4.1-4.4-7v-60l13.7-0.3v51.5c0,2.8,1.6,5.4,4.4,7l61.3,32.8c2.8,1.6,6.2-0.5,6.2-3.6V54.6l0.5-25.3l13.7-7.5L279.4,21.2z"/>
+  <polygon fill="#EE732E" points="222.5,240 238.8,248.3 238.8,95.5 221.7,95.5"/>
+  <path fill="#0D9A39" d="M305.2,293.8l58.5-31c5.2-2.8,8.5-8,8.5-13.7V194l-13.2,0.5v46c0,5.9-3.6,11.4-9.1,14.2l-29,14c-2.8,1.6-5.9-0.5-5.9-3.6V106.1c0-2.3,2.6-3.9,4.7-2.8l29.7,14c5.7,2.6,9.3,8,9.3,14.2l0.3,29.7l13.4-10.1v-29c0-5.7-3.1-10.6-8-13.7l-60.5-34.1c-2.1-1.3-4.9,0.3-4.9,2.8v213.4C299,293.3,302.4,295.4,305.2,293.8z"/>
+  <ellipse fill="#EE732E" cx="230.2" cy="95.5" rx="14" ry="13.7"/>
+  <ellipse fill="#25509F" cx="185.5" cy="191.4" rx="14" ry="13.7"/>
+  <ellipse fill="#0D9A39" cx="366" cy="191.9" rx="14" ry="13.7"/>
+
+  <!-- KUIZ con trazos redondeados (sin tipografía: se ve igual en todos lados) -->
+  <g transform="translate(-9.5 0)" fill="none" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#25509F" d="M130 415V500M196 415L130 457L198 500"/>
+    <path stroke="#25509F" d="M240 415V465a35 35 0 0 0 70 0V415"/>
+    <path stroke="#F17A2C" d="M345 415V500"/>
+    <path stroke="#0D9A39" d="M385 415H455L385 500H455"/>
+  </g>
+</svg>
