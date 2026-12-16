@@ -3,6 +3,13 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+// Secretos de JWD: si existe el archivo (en producción), las credenciales de la BD salen de ahí y no del .env.
+// Ruta: JWD_SECRETOS del .env, o ../../jwd_secrets/jwd-kuiz.php respecto a la app. Si no existe (local), se usa el .env.
+$secretos = (static function (): array {
+    $ruta = env('JWD_SECRETOS', dirname(base_path(), 2).'/jwd_secrets/jwd-kuiz.php');
+    return is_file($ruta) ? (array) require $ruta : [];
+})();
+
 return [
 
     /*
@@ -47,11 +54,11 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
+            'host' => $secretos['db_host'] ?? env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'laravel'),
-            'username' => env('DB_USERNAME', 'root'),
-            'password' => env('DB_PASSWORD', ''),
+            'database' => $secretos['db_nombre'] ?? env('DB_DATABASE', 'laravel'),
+            'username' => $secretos['db_usuario'] ?? env('DB_USERNAME', 'root'),
+            'password' => $secretos['db_password'] ?? env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),

@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # Producción: www y http van a https://kuiz.jorxel.com (solo para ese dominio, no afecta a localhost)
+    RewriteCond %{HTTP_HOST} ^www\.kuiz\.jorxel\.com$ [NC]
+    RewriteRule ^ https://kuiz.jorxel.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^kuiz\.jorxel\.com$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://kuiz.jorxel.com%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
