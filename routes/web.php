@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnfitrionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\JugarController;
 use App\Http\Controllers\ManifestController;
@@ -32,6 +33,13 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+
+    // Solo el super admin (KUIZ_HOST_USERNAME) da de alta anfitriones.
+    Route::middleware('can:administrar-anfitriones')->group(function () {
+        Route::get('/anfitriones', [AnfitrionController::class, 'index'])->name('anfitriones.index');
+        Route::get('/anfitriones/nuevo', [AnfitrionController::class, 'create'])->name('anfitriones.create');
+        Route::post('/anfitriones', [AnfitrionController::class, 'store'])->name('anfitriones.store');
+    });
 
     Route::resource('quizzes', QuizController::class)->except('show');
     Route::resource('quizzes.preguntas', PreguntaController::class)

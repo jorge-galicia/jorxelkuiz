@@ -41,7 +41,7 @@
         <div>
             <label for="texto" class="mb-1 block text-sm font-medium">Pregunta</label>
             <textarea id="texto" name="texto" rows="2" required maxlength="300"
-                      class="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:border-red-600 focus:outline-none">{{ old('texto', $pregunta->texto) }}</textarea>
+                      class="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:border-kuiz-morado focus:outline-none">{{ old('texto', $pregunta->texto) }}</textarea>
             @error('texto') <p class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
         </div>
 
@@ -113,9 +113,9 @@
         </div>
 
         <div class="flex flex-col gap-2 sm:flex-row">
-            <button class="flex-1 rounded-lg bg-red-700 py-3 font-semibold text-white hover:bg-red-800">Guardar</button>
+            <button class="flex-1 rounded-lg bg-kuiz-morado py-3 font-semibold text-white hover:bg-kuiz-morado-oscuro">Guardar</button>
             @unless ($pregunta->exists)
-                <button name="otra" value="1" class="flex-1 rounded-lg border-2 border-red-700 py-3 font-semibold text-red-700 hover:bg-red-50">Guardar y agregar otra</button>
+                <button name="otra" value="1" class="flex-1 rounded-lg border-2 border-kuiz-morado py-3 font-semibold text-kuiz-morado hover:bg-purple-50">Guardar y agregar otra</button>
             @endunless
         </div>
     </form>

@@ -6,6 +6,6 @@
 
     <form method="POST" action="{{ route('quizzes.store') }}" class="space-y-4 rounded-xl bg-white p-5 shadow">
         @include('quizzes._campos')
-        <button class="w-full rounded-lg bg-red-700 py-3 font-semibold text-white hover:bg-red-800">Crear quiz</button>
+        <button class="w-full rounded-lg bg-kuiz-morado py-3 font-semibold text-white hover:bg-kuiz-morado-oscuro">Crear quiz</button>
     </form>
 @endsection

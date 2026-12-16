@@ -8,6 +8,12 @@
 [x-cloak] { display: none !important; }
 
 @theme {
+    /* Colores del logo de Kuiz */
+    --color-kuiz-morado: #6b23a8;
+    --color-kuiz-morado-oscuro: #531a82;
+    --color-kuiz-naranja: #f47a20;
+    --color-kuiz-naranja-oscuro: #dc6a12;
+    --color-kuiz-tinta: #2a0a45;
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }

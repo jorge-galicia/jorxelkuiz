@@ -12,7 +12,7 @@
         <form method="POST" action="{{ route('quizzes.update', $quiz) }}" class="space-y-4 px-5 pb-5">
             @method('PUT')
             @include('quizzes._campos')
-            <button class="w-full rounded-lg bg-red-700 py-3 font-semibold text-white hover:bg-red-800">Guardar datos del quiz</button>
+            <button class="w-full rounded-lg bg-kuiz-morado py-3 font-semibold text-white hover:bg-kuiz-morado-oscuro">Guardar datos del quiz</button>
         </form>
     </details>
 
@@ -33,7 +33,7 @@
 
     <div class="mb-3 flex items-center justify-between">
         <h2 class="text-xl font-bold">Preguntas ({{ $quiz->preguntas->count() }})</h2>
-        <a href="{{ route('quizzes.preguntas.create', $quiz) }}" class="rounded-lg bg-red-700 px-4 py-2 font-semibold text-white hover:bg-red-800">+ Pregunta</a>
+        <a href="{{ route('quizzes.preguntas.create', $quiz) }}" class="rounded-lg bg-kuiz-naranja px-4 py-2 font-semibold text-kuiz-tinta hover:bg-kuiz-naranja-oscuro">+ Pregunta</a>
     </div>
 
     @forelse ($quiz->preguntas as $pregunta)

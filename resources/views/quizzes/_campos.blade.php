@@ -2,7 +2,7 @@
 <div>
     <label for="titulo" class="mb-1 block text-sm font-medium">Título</label>
     <input id="titulo" name="titulo" value="{{ old('titulo', $quiz->titulo) }}" required maxlength="150"
-           class="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:border-red-600 focus:outline-none">
+           class="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:border-kuiz-morado focus:outline-none">
     @error('titulo') <p class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
 </div>
 <div>

@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // Super admin: el usuario de KUIZ_HOST_USERNAME. Es el único que crea anfitriones.
+    'superadmin' => env('KUIZ_HOST_USERNAME'),
+
     // Carpeta pública donde se escribe el JSON de estado de cada partida (Apache lo sirve sin PHP).
     'ruta_estado' => env('KUIZ_RUTA_ESTADO', public_path('kuiz')),
 

@@ -22,7 +22,7 @@ class ManifestController extends Controller
             'display' => 'standalone',
             'orientation' => 'any',
             'background_color' => '#ffffff',
-            'theme_color' => '#b91c1c',
+            'theme_color' => '#6b23a8',
             'icons' => [
                 ['src' => asset('marca/icon-192.png'), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
                 ['src' => asset('marca/icon-512.png'), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],

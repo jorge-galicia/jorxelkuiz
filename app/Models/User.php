@@ -53,4 +53,15 @@ class User extends Authenticatable
     {
         return $this->hasMany(Quiz::class);
     }
+
+    /**
+     * El super admin es el usuario de KUIZ_HOST_USERNAME. No se guarda en la base: así nadie
+     * puede ascenderse a sí mismo y quitarle el cargo es cambiar una línea del .env.
+     */
+    public function esSuperAdmin(): bool
+    {
+        $admin = (string) config('kuiz.superadmin');
+
+        return $admin !== '' && mb_strtolower($this->username) === mb_strtolower($admin);
+    }
 }
