@@ -10,6 +10,7 @@
     <form x-show="paso === 'unirse'" x-cloak @submit.prevent="unirse" class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-5 p-6">
         <div class="mx-auto w-52 rounded-3xl bg-white p-3 shadow-xl"><img src="{{ asset('marca/kuiz.svg') }}" alt="JorxelKuiz" class="w-full"></div>
         <p class="text-center text-white/80">PIN {{ $pin }}</p>
+        @include('jugar._guia')
 
         <div>
             <label for="apodo" class="mb-1 block text-lg font-semibold">{{ $modo === 'equipos' ? 'Nombre del equipo' : 'Tu apodo' }}</label>

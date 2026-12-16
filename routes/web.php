@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AnfitrionController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GuiaController;
 use App\Http\Controllers\JugarController;
 use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\PartidaController;
@@ -33,6 +34,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+    Route::get('/guia', [GuiaController::class, 'show'])->name('guia');
 
     // Solo el super admin (KUIZ_HOST_USERNAME) da de alta anfitriones.
     Route::middleware('can:administrar-anfitriones')->group(function () {

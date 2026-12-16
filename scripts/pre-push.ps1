@@ -127,6 +127,14 @@ Etapa '4. Manual de usuario' {
     if ($visibles -and -not $manual) {
         throw "Hay cambios visibles para el usuario sin actualizar docs/manual: $($visibles -join ', ')"
     }
+    # Guías con capturas: si cambió una pantalla, los estilos o el texto de una guía, hay que
+    # volver a generar capturas, HTML y PDF (npm run guias). GuiasTest ya revisa que los HTML
+    # coincidan con el Markdown; aquí se revisa que las capturas y los PDF se hayan rehecho.
+    $pantallas = $cambios | Where-Object { $_ -match '^(resources/views/|resources/css/|resources/js/|docs/manual/(guia-rapida|manual-completo)\.md)' }
+    $guias = $cambios | Where-Object { $_ -match '^public/guias/.+\.pdf$' }
+    if ($pantallas -and -not $guias) {
+        throw "Cambiaron pantallas o guías sin regenerar public/guias. Corre: npm run guias. Archivos: $($pantallas -join ', ')"
+    }
     Write-Host "  Base de comparación: $base"
 }
 

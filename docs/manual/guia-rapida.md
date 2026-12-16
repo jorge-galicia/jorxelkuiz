@@ -1,37 +1,57 @@
-# JorxelKuiz · Guía rápida
+# Cómo jugar Kuiz
 
-## Preparar (anfitrión)
+Kuiz es un juego de preguntas en vivo. Las preguntas salen en la pantalla grande y tú contestas desde tu celular. No necesitas cuenta ni instalar nada.
 
-1. Abre JorxelKuiz en tu navegador (en local: `http://localhost/jorxelkuiz/public`).
-2. Entra con tu **usuario o correo** y tu **contraseña**.
-3. En **Mis quizzes** toca **+ Nuevo**, escribe el título y toca **Crear quiz**.
-4. Toca **+ Pregunta**, escribe la pregunta, llena de 2 a 4 opciones y toca el círculo ✓ de la correcta. También puedes elegir **Verdadero/falso**.
-5. Toca **Guardar y agregar otra** hasta terminar. Usa **↑ ↓** para ordenar.
+## 1. Entra a la partida
 
-También tienes listo el quiz **Navidad mexicana** con 15 preguntas.
+Escanea con la cámara el código QR que sale en la pantalla grande. También puedes abrir la dirección que aparece abajo del QR y escribir el **PIN de 6 dígitos**. Luego toca **Entrar**.
 
-## Jugar
+![Pantalla para escribir el PIN](../../public/guias/img/jugador-pin.webp)
 
-1. Conecta la laptop a la TV y abre el quiz.
-2. Elige **Individual** o **Equipos** y toca **Iniciar partida**.
-   Con tema Navidad, toca **🔇 Música** arriba para prenderla. La nieve sale sola y se apaga con **❄️ Nieve**.
-3. Los jugadores escanean el QR de la TV, o entran a la dirección que aparece y escriben el PIN. Luego escriben su apodo y eligen uno de los 26 avatares navideños (si no eligen, juegan con el logo de Jorxel).
-4. Cuando estén todos, toca **Empezar**.
-5. En cada pregunta, los jugadores tocan el color de su respuesta en el celular.
-6. Después de cada respuesta toca **Siguiente pregunta**, o **Ver top 5** si quieres mostrar quién va ganando. Al final toca **Ver podio**: salen los 3 primeros y los lugares 4 y 5.
+## 2. Escribe tu apodo y elige tu avatar
 
-## Instalar como app (opcional)
+- Escribe tu **apodo**, de 1 a 20 letras. Si juegan por equipos, escribe el **nombre del equipo**.
+- Toca el **avatar** que más te guste. Si no eliges, juegas con el logo de Jorxel.
+- Toca **¡Entrar!**.
 
-En el celular del anfitrión, abre la página con `https://` y elige **Instalar aplicación** (Android) o **Compartir → Añadir a pantalla de inicio** (iPhone). Los jugadores no instalan nada.
+![Apodo y avatar](../../public/guias/img/jugador-avatar.webp)
 
-## Puntos
+Tu nombre y tu avatar aparecen en la pantalla grande. Espera a que empiece el juego.
 
-Una respuesta correcta vale de 500 a 1000 puntos: más rápido, más puntos. Una incorrecta vale 0.
+![Esperando a que empiece](../../public/guias/img/jugador-espera.webp)
+
+## 3. Responde
+
+En la pantalla grande sale la pregunta con sus opciones. En tu celular salen botones del mismo **color y forma**:
+
+| Pantalla grande | Tu celular |
+|---|---|
+| ▲ opción roja | Botón rojo ▲ |
+| ◆ opción azul | Botón azul ◆ |
+| ● opción amarilla | Botón amarillo ● |
+| ■ opción verde | Botón verde ■ |
+
+Toca el botón de la respuesta que crees correcta. **Solo puedes responder una vez**, así que piénsalo bien.
+
+![Botones de respuesta](../../public/guias/img/jugador-botones.webp)
+
+## 4. Gana puntos
+
+- Si aciertas ganas de **500 a 1000 puntos**. Mientras más rápido contestes, más puntos.
+- Si fallas o no contestas, ganas 0.
+- Después de cada pregunta tu celular te dice si acertaste y en qué lugar vas.
+
+![Resultado de la pregunta](../../public/guias/img/jugador-correcto.webp)
+
+Al final, la pantalla grande muestra el **podio** con los 3 primeros y tu celular te dice tu lugar.
+
+![Final de la partida](../../public/guias/img/jugador-podio.webp)
 
 ## Si algo falla
 
-- Si alguien llega tarde, puede entrar con el mismo PIN; la TV avisa "se unió".
-- Si a un jugador se le cae el internet, vuelve a abrir la página y regresa con sus puntos.
-- Si una partida no tiene jugadores, el botón **Empezar** sale gris.
-
-Más detalles y soluciones en el [manual completo](manual-completo.md).
+| Qué pasa | Qué hacer |
+|---|---|
+| "No hay ninguna partida abierta con ese PIN" | Revisa los 6 números en la pantalla grande |
+| "Ese nombre ya está en uso" | Alguien ya tiene ese apodo. Escribe otro |
+| Se te fue el internet | Vuelve a abrir la página. Regresas con tus puntos |
+| Llegaste tarde | Entra con el mismo PIN. Las preguntas que ya pasaron te cuentan 0 |

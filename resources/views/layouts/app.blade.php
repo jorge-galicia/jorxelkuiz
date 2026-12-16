@@ -20,6 +20,7 @@
             <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
                 <a href="{{ route('quizzes.index') }}" class="text-lg font-bold">JorxelKuiz</a>
                 <div class="flex items-center gap-1">
+                <a href="{{ route('guia') }}" class="rounded px-3 py-1 text-sm hover:bg-kuiz-morado-oscuro">Guía</a>
                 @can('administrar-anfitriones')
                     <a href="{{ route('anfitriones.index') }}" class="rounded px-3 py-1 text-sm hover:bg-kuiz-morado-oscuro">Anfitriones</a>
                 @endcan

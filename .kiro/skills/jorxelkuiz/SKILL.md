@@ -62,3 +62,9 @@ No implementes funciones de fases posteriores sin que el usuario lo pida.
 Interfaz en español de México, pensada para celular primero. Código y nombres de tablas como en el PRD (español). Antes de dar algo por terminado, ejecuta las pruebas disponibles.
 
 App instalable (PWA): public/sw.js solo guarda /build/, /avatares/ y /marca/. Nunca debe interceptar /kuiz/*.json, páginas ni POST (una prueba de seguridad lo vigila). Si cambian el logo o los avatares, sube la versión de CACHE. El manifiesto es la ruta manifest (ManifestController); los iconos salen de scripts/generar-iconos.ps1. Marca en public/marca/ (kuiz.svg, kuiz-icono.svg).
+
+Guías de uso: la fuente es `docs/manual/guia-rapida.md` (jugadores, pop-up "¿Cómo se juega?" en `/j` y al elegir avatar), `docs/manual/manual-completo.md` (anfitriones, `/guia`) y `docs/manual/administrador.md` (servidor, no se publica). `npm run guias` (scripts/generar-guias.mjs) juega una partida de muestra en una base SQLite temporal, guarda capturas en `public/guias/img`, escribe los HTML con `php artisan kuiz:guias` e imprime los PDF; todo se sube a git. **Cada vez que un cambio afecte una pantalla o el texto de una guía, reconstruye las guías con `npm run guias` y revisa las capturas.** Los HTML de las guías no usan public/build (estilos dentro del archivo), así funcionan aunque cambie el CSS compilado. El pop-up carga un archivo estático: no agrega PHP al camino de los 60 celulares.
+
+Super admin: el usuario de `KUIZ_HOST_USERNAME` (config `kuiz.superadmin`, Gate `administrar-anfitriones`). Es el único que da de alta anfitriones en `/anfitriones`. No hay columna de rol en la base.
+
+Colores de marca (Tailwind `@theme` en resources/css/app.css): `kuiz-morado` #6b23a8 para la barra y botones principales, `kuiz-naranja` #f47a20 para botones de agregar y la línea bajo la barra. Los colores de las respuestas (rojo, azul, amarillo, verde) no cambian.

@@ -44,6 +44,13 @@ Corre el script en segundo plano con la salida a un archivo de `storage/logs/` y
   - `docs/manual/manual-completo.md`: todas las pantallas, campos, reglas, mensajes de error, problemas comunes y comandos del administrador.
 - Escribe para el anfitrión, en español de México, sin jerga técnica. Quita la marca "en construcción" de lo que ya funcione.
 - El script falla si hay cambios visibles sin cambios en `docs/manual/`.
+- Las guías tienen capturas de pantalla, HTML y PDF en `public/guias/` (se suben a git y al servidor):
+  - `guia-rapida.md` es para **jugadores**: la abre el botón **¿Cómo se juega?** al escribir el PIN y al elegir avatar (pop-up con `public/guias/guia-rapida.html` y su PDF).
+  - `manual-completo.md` es para **anfitriones**: botón **Guía** en la barra (`/guia`) con **Descargar PDF**.
+  - `administrador.md` es para quien mantiene el servidor; no se publica.
+- **Si cambió una pantalla (`resources/views`, `resources/css`, `resources/js`) o el texto de la guía rápida o del manual, reconstruye las guías con `npm run guias`** y revisa las capturas antes de subir. Si agregas o cambias una pantalla que sale en una guía, agrega o ajusta su captura en `scripts/generar-guias.mjs` y su imagen en el `.md`.
+- `npm run guias` usa una base SQLite temporal y Chrome; no toca MySQL. Necesita `npm run build` hecho.
+- El script falla si cambiaron pantallas o guías y no cambiaron los PDF de `public/guias/`, y `GuiasTest` falla si los HTML no coinciden con el Markdown.
 
 ## 5. Prueba de fuerza controlada
 

@@ -10,5 +10,6 @@
                class="w-full rounded-xl bg-white px-4 py-4 text-center font-mono text-4xl tracking-[0.3em] text-slate-900 placeholder:text-slate-300">
         @error('pin') <p class="rounded-lg bg-black/30 px-3 py-2 text-center text-yellow-300">{{ $message }}</p> @enderror
         <button class="w-full rounded-xl bg-green-500 py-4 text-2xl font-bold hover:bg-green-400">Entrar</button>
+        @include('jugar._guia')
     </form>
 @endsection

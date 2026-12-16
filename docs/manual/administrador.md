@@ -1,0 +1,68 @@
+# Kuiz · Guía del administrador
+
+Esta guía es para quien instala y mantiene Kuiz. No se publica en la app: los anfitriones ven el manual del anfitrión y los jugadores la guía rápida.
+
+## Comandos
+
+Desde la carpeta del proyecto:
+
+| Tarea | Comando |
+|---|---|
+| Crear o actualizar las tablas | `php artisan migrate` |
+| Crear o actualizar al super admin (lee `KUIZ_HOST_*` del `.env`) | `php artisan db:seed --class=AnfitrionSeeder` |
+| Cargar o recargar el pack "Navidad mexicana" | `php artisan db:seed --class=NavidadMexicanaSeeder` |
+| Compilar estilos y scripts | `npm run build` |
+| Habilitar imágenes subidas | `php artisan storage:link` |
+| Revisión completa antes de subir cambios | `powershell -File scripts/pre-push.ps1` |
+| Volver a generar capturas, HTML y PDF de las guías (usa Chrome) | `npm run guias` |
+| Volver a generar los iconos de la app (usa Chrome) | `powershell -File scripts/generar-iconos.ps1` |
+| Volver a descargar los avatares | `powershell -File scripts/descargar-avatares.ps1` |
+| Simular una partida con 60 jugadores (solo local) | `php scripts/simular-partida.php --jugadores=60 --preguntas=3` |
+| Borrar jugadores de más de 30 días y cerrar partidas abandonadas | `php artisan kuiz:limpiar` |
+
+## Super admin y anfitriones
+
+El super admin es el usuario de `KUIZ_HOST_USERNAME` en el `.env`. No se guarda en la base de datos: para pasar el cargo a otra cuenta basta con cambiar esa línea y correr `php artisan config:clear` (o `config:cache` en producción). Desde la pantalla **Anfitriones** da de alta a los demás.
+
+## Guías
+
+La fuente de las guías es el Markdown de `docs/manual`:
+
+| Archivo | Para quién | Dónde se ve |
+|---|---|---|
+| `guia-rapida.md` | Jugadores | Botón **¿Cómo se juega?** al escribir el PIN y al elegir avatar; `public/guias/guia-rapida.pdf` |
+| `manual-completo.md` | Anfitriones | Botón **Guía** en la barra de arriba (`/guia`); `public/guias/manual-anfitrion.pdf` |
+| `administrador.md` | Administrador | Solo en el repositorio |
+
+`npm run guias` levanta una copia temporal de Kuiz con su propia base SQLite (no toca MySQL), juega una partida de muestra con Chrome, guarda las capturas en `public/guias/img`, escribe los HTML con `php artisan kuiz:guias` e imprime los PDF. Todo eso se sube a git. Córrelo cada vez que cambie una pantalla o el texto de una guía; la revisión antes del push falla si cambió una guía y no sus PDF.
+
+## Producción (cPanel)
+
+- La carpeta del dominio debe apuntar a `public/`.
+- Las credenciales de MySQL se leen de `jwd_secrets/jwd-kuiz.php` (ruta en `JWD_SECRETOS` del `.env`). El `.env` no lleva `DB_PASSWORD`.
+- `public/build` no está en git: compila con `npm run build` y súbelo, o compila en el servidor si tiene Node.
+- Después de cada `git pull`: `composer install --no-dev -o`, `php artisan migrate --force`, `php artisan config:cache && php artisan route:cache && php artisan view:cache`.
+
+### Tareas programadas
+
+En el cPanel agrega un cron que corra cada minuto:
+
+```
+* * * * * cd /ruta/al/proyecto && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Con eso, `kuiz:limpiar` corre solo todos los días a las 4:00. Borra los jugadores y respuestas de más de 30 días, cierra las partidas abiertas sin actividad por más de un día y borra sus archivos de estado.
+
+## Avatares
+
+Son 26 imágenes en `public/avatares`. `jorxel.svg` es el logo propio de Jorxel Web & Design: es el avatar por defecto y va al centro del QR. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`.
+
+## App instalable
+
+La app solo guarda estilos, imágenes y avatares. Si cambias el logo o los avatares, cambia `CACHE` en `public/sw.js` (por ejemplo a `kuiz-estaticos-v2`) para que los navegadores bajen los nuevos.
+
+## Archivos de estado
+
+Cada partida escribe su estado en `public/kuiz/<código>.json`. Apache sirve ese archivo directo a los celulares, sin pasar por PHP, y por eso el juego aguanta 60 jugadores en el cPanel. La carpeta debe tener permiso de escritura para PHP. Esos archivos no se suben a git.
+
+En el `.env` de producción deja `CACHE_STORE=file`: así el contador de PIN equivocados no carga la base de datos. PHP necesita **OPcache** activo.

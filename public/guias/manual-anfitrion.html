@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6b23a8">
+    <title>Manual del anfitrión · Kuiz</title>
+    <style>
+        :root { --morado: #6b23a8; --morado-oscuro: #531a82; --naranja: #f47a20; --tinta: #2a0a45; --azul: #25509f; --verde: #0d9a39; }
+        * { box-sizing: border-box; }
+        html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { margin: 0; background: #f4f1f8; color: #1f1830; font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        .barra { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .6rem 1rem;
+                 background: var(--morado); border-bottom: 4px solid var(--naranja); }
+        .barra a { color: #fff; text-decoration: none; font-weight: 600; padding: .35rem .8rem; border-radius: .5rem; }
+        .barra a:hover { background: var(--morado-oscuro); }
+        .barra .pdf { margin-left: auto; background: var(--naranja); color: var(--tinta); }
+        .barra .pdf:hover { background: #dc6a12; }
+        .hoja { max-width: 820px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+        .portada { text-align: center; padding: 1.5rem 1rem 1.25rem; margin-bottom: 1.5rem; background: #fff; border-radius: 1.25rem;
+                   box-shadow: 0 2px 10px rgb(42 10 69 / .08); border-top: 8px solid var(--morado); }
+        .portada img { width: min(320px, 80%); }
+        .portada h1 { margin: .5rem 0 0; font-size: 2rem; color: var(--morado); }
+        .portada .franja { display: flex; justify-content: center; gap: .35rem; margin-top: .75rem; }
+        .portada .franja span { width: 2.5rem; height: .35rem; border-radius: 1rem; }
+        h2 { margin: 2.2rem 0 .8rem; padding: .45rem .8rem; color: #fff; background: var(--morado); border-left: 8px solid var(--naranja);
+             border-radius: .5rem; font-size: 1.35rem; break-after: avoid; }
+        h3 { margin: 1.5rem 0 .5rem; color: var(--morado); font-size: 1.12rem; break-after: avoid; }
+        h3::before { content: ''; display: inline-block; width: .55rem; height: .55rem; margin-right: .5rem; border-radius: 50%; background: var(--naranja); vertical-align: middle; }
+        p, li { margin: .4rem 0; }
+        ol, ul { padding-left: 1.4rem; }
+        li::marker { color: var(--morado); font-weight: 700; }
+        strong { color: var(--tinta); }
+        code { background: #ede4f7; color: var(--morado-oscuro); padding: .05rem .35rem; border-radius: .3rem; font-size: .9em; }
+        hr { border: 0; border-top: 2px dashed #d9c8ee; margin: 1.5rem 0; }
+        table { width: 100%; border-collapse: collapse; margin: .8rem 0; background: #fff; border-radius: .6rem; overflow: hidden; font-size: .93rem; break-inside: avoid; }
+        th { background: var(--tinta); color: #fff; text-align: left; padding: .5rem .65rem; }
+        td { padding: .5rem .65rem; border-top: 1px solid #eee5f6; vertical-align: top; }
+        tr:nth-child(even) td { background: #faf7fd; }
+        /* Capturas: centradas, con marco; las de celular salen angostas y altas. */
+        p:has(> img) { text-align: center; break-inside: avoid; }
+        img { max-width: 100%; max-height: 520px; border-radius: .9rem; box-shadow: 0 6px 22px rgb(42 10 69 / .18); border: 3px solid #fff; }
+        .portada img { box-shadow: none; border: 0; border-radius: 0; max-height: none; }
+        .pie { margin-top: 2.5rem; text-align: center; color: #7a6c8c; font-size: .85rem; }
+        @page { size: Letter; margin: 14mm 14mm 16mm; }
+        @media print {
+            body { background: #fff; font-size: 12pt; }
+            .barra { display: none; }
+            .hoja { max-width: none; padding: 0; }
+            .portada { box-shadow: none; border: 2px solid #eadff5; border-top: 8px solid var(--morado); }
+            img { max-height: 11cm; box-shadow: none; border: 1px solid #ddd; }
+            h2 { break-before: auto; }
+        }
+    </style>
+</head>
+<body>
+        <main class="hoja">
+        <header class="portada">
+            <img src="../marca/kuiz-login.svg" alt="Kuiz">
+            <h1>Manual del anfitrión</h1>
+            <div class="franja" aria-hidden="true">
+                <span style="background:#25509f"></span><span style="background:#f47a20"></span><span style="background:#0d9a39"></span><span style="background:#6b23a8"></span>
+            </div>
+        </header>
+        <p>Este manual describe lo que Kuiz hace hoy. También lo encuentras dentro de la app en <strong>Guía</strong>, arriba a la derecha, con un botón para descargarlo en PDF.</p>
+<h2>1. Qué es Kuiz</h2>
+<p>Kuiz es un juego de trivia en vivo. El <strong>anfitrión</strong> crea los quizzes y proyecta la partida en una TV o laptop. Los <strong>jugadores</strong> responden desde su celular, sin instalar nada. Gana quien acierta más y más rápido.</p>
+<table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Qué hace</th>
+<th>Necesita cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anfitrión</td>
+<td>Crea quizzes y controla la partida</td>
+<td>Sí, usuario o correo y contraseña</td>
+</tr>
+<tr>
+<td>Jugador</td>
+<td>Responde desde su celular</td>
+<td>No, solo un apodo</td>
+</tr>
+</tbody>
+</table>
+<p>Los jugadores tienen su propia guía corta: el botón <strong>¿Cómo se juega?</strong> en la pantalla del PIN y en la de elegir avatar. También la puedes imprimir desde <strong>Guía → Guía para jugadores (PDF)</strong>.</p>
+<h2>2. Qué necesitas</h2>
+<ul>
+<li><strong>Anfitrión:</strong> un navegador actualizado (Chrome, Edge, Safari o Firefox) en celular o laptop.</li>
+<li><strong>Pantalla grande (para jugar):</strong> una TV conectada a la laptop o con Chromecast.</li>
+<li><strong>Jugadores:</strong> un celular con navegador e internet (WiFi o datos móviles).</li>
+</ul>
+<p>El editor funciona desde el celular. Las pantallas se adaptan al tamaño del dispositivo.</p>
+<h2>3. Entrar y salir</h2>
+<h3>Entrar</h3>
+<ol>
+<li>Abre <code>https://kuiz.jorxel.com</code>.</li>
+<li>En <strong>Usuario o correo</strong> escribe tu usuario o tu correo. Los dos funcionan.</li>
+<li>Escribe tu <strong>contraseña</strong>.</li>
+<li>Marca <strong>Recordarme</strong> si no quieres volver a escribirla en ese dispositivo. No lo marques en equipos prestados.</li>
+<li>Toca <strong>Entrar</strong>.</li>
+</ol>
+<p><img src="img/login.webp" alt="Pantalla de entrada" /></p>
+<p>Si escribes mal los datos verás &quot;Usuario, correo o contraseña incorrectos.&quot; Después de <strong>5 intentos fallidos en un minuto</strong> el sistema te hace esperar un momento antes de volver a intentar. Esto protege tu cuenta.</p>
+<h3>La barra de arriba</h3>
+<table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JorxelKuiz</strong></td>
+<td>Te regresa a <strong>Mis quizzes</strong></td>
+</tr>
+<tr>
+<td><strong>Guía</strong></td>
+<td>Abre este manual y su PDF</td>
+</tr>
+<tr>
+<td><strong>Anfitriones</strong></td>
+<td>Solo lo ve el super admin (sección 8)</td>
+</tr>
+<tr>
+<td><strong>Salir</strong></td>
+<td>Cierra tu sesión</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Mis quizzes</h2>
+<p>Es la pantalla principal. Muestra tus quizzes con su número de preguntas y su tema. Cada anfitrión ve solo sus propios quizzes.</p>
+<p><img src="img/mis-quizzes.webp" alt="Mis quizzes" /></p>
+<h3>Crear un quiz</h3>
+<ol>
+<li>Toca <strong>+ Nuevo</strong>.</li>
+<li>Llena los campos:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué es</th>
+<th>Reglas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Título</td>
+<td>El nombre del quiz</td>
+<td>Obligatorio, máximo 150 caracteres</td>
+</tr>
+<tr>
+<td>Tema</td>
+<td>La apariencia del juego</td>
+<td><strong>Navidad:</strong> fondo rojo y verde, nieve y música. <strong>Normal:</strong> fondo morado, sin nieve ni música</td>
+</tr>
+<tr>
+<td>Público</td>
+<td>Si otros anfitriones podrán usarlo</td>
+<td>Opcional</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Toca <strong>Crear quiz</strong>. Pasarás directo a la pantalla del quiz para agregar preguntas.</li>
+</ol>
+<p><img src="img/nuevo-quiz.webp" alt="Nuevo quiz" /></p>
+<h3>Editar los datos de un quiz</h3>
+<ol>
+<li>En <strong>Mis quizzes</strong>, toca el quiz.</li>
+<li>Toca su título (arriba) para desplegar el formulario.</li>
+<li>Cambia lo que necesites y toca <strong>Guardar datos del quiz</strong>.</li>
+</ol>
+<h3>Borrar un quiz</h3>
+<ol>
+<li>Abre el quiz.</li>
+<li>Al final de la página toca <strong>Borrar quiz</strong> y confirma.</li>
+</ol>
+<p>Se borran también todas sus preguntas. <strong>No se puede deshacer.</strong></p>
+<h2>5. Preguntas</h2>
+<h3>Agregar una pregunta</h3>
+<ol>
+<li>Abre el quiz y toca <strong>+ Pregunta</strong>.</li>
+<li>Escribe la <strong>pregunta</strong> (máximo 300 caracteres).</li>
+<li>Elige el <strong>tipo</strong>:
+<ul>
+<li><strong>Opción múltiple:</strong> de 2 a 4 opciones. Las opciones 3 y 4 son opcionales.</li>
+<li><strong>Verdadero/falso:</strong> las opciones &quot;Verdadero&quot; y &quot;Falso&quot; se crean solas.</li>
+</ul>
+</li>
+<li>Elige el <strong>tiempo</strong> que tendrán los jugadores: 5, 10, 20, 30, 60, 90 o 120 segundos.</li>
+<li>Marca la <strong>respuesta correcta</strong>:
+<ul>
+<li>En opción múltiple, toca el círculo ✓ a la izquierda de la opción.</li>
+<li>En verdadero/falso, toca el botón de la respuesta correcta; queda resaltado en verde.</li>
+</ul>
+</li>
+<li>Si quieres, sube una <strong>imagen</strong> (JPG, PNG, GIF o WebP, máximo 2 MB). Se verá en la pantalla grande.</li>
+<li>Toca:
+<ul>
+<li><strong>Guardar y agregar otra</strong> para seguir capturando preguntas, o</li>
+<li><strong>Guardar</strong> para volver al quiz.</li>
+</ul>
+</li>
+</ol>
+<p><img src="img/pregunta.webp" alt="Nueva pregunta" /></p>
+<h3>Colores de las opciones</h3>
+<p>Cada opción tiene un color fijo, que es el que verán los jugadores en su celular:</p>
+<table>
+<thead>
+<tr>
+<th>Posición</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opción 1</td>
+<td>Rojo ▲</td>
+</tr>
+<tr>
+<td>Opción 2</td>
+<td>Azul ◆</td>
+</tr>
+<tr>
+<td>Opción 3</td>
+<td>Amarillo ●</td>
+</tr>
+<tr>
+<td>Opción 4</td>
+<td>Verde ■</td>
+</tr>
+</tbody>
+</table>
+<p>En verdadero/falso, <strong>Verdadero</strong> es azul y <strong>Falso</strong> es rojo.</p>
+<p>Consejo: cambia la posición de la respuesta correcta entre preguntas para que nadie adivine por el color.</p>
+<h3>Errores comunes al guardar</h3>
+<table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Escribe al menos 2 opciones.&quot;</td>
+<td>Llena por lo menos las opciones 1 y 2</td>
+</tr>
+<tr>
+<td>&quot;La respuesta correcta debe ser una opción con texto.&quot;</td>
+<td>Marcaste como correcta una opción vacía; marca otra o escríbele texto</td>
+</tr>
+<tr>
+<td>&quot;El archivo imagen debe ser una imagen.&quot;</td>
+<td>Sube un archivo de imagen, no PDF ni otro tipo</td>
+</tr>
+<tr>
+<td>&quot;...no puede pesar más de 2048 KB.&quot;</td>
+<td>Reduce la imagen o toma una captura más chica</td>
+</tr>
+</tbody>
+</table>
+<h3>Editar, ordenar y borrar</h3>
+<p>En la pantalla del quiz cada pregunta muestra sus opciones, con la correcta en verde y marcada con ✓.</p>
+<p><img src="img/editar-quiz.webp" alt="Pantalla del quiz" /></p>
+<ul>
+<li><strong>Editar:</strong> cambia lo necesario y toca <strong>Guardar</strong>. Para quitar la imagen, marca <strong>Quitar imagen</strong> antes de guardar. Si dejas vacía una opción que antes tenía texto, esa opción se elimina.</li>
+<li><strong>↑ y ↓:</strong> suben o bajan la pregunta. El número de la izquierda es su lugar en la partida.</li>
+<li><strong>Borrar:</strong> confirma y las demás se renumeran solas. <strong>No se puede deshacer.</strong></li>
+</ul>
+<h2>6. Pack &quot;Navidad mexicana&quot;</h2>
+<p>Kuiz incluye un quiz listo con 15 preguntas sobre posadas, piñatas, comida de temporada, Reyes Magos, Año Nuevo y otras tradiciones.</p>
+<ul>
+<li>12 de opción múltiple (20 segundos cada una).</li>
+<li>3 de verdadero/falso (10 segundos cada una).</li>
+<li>Tema: Navidad.</li>
+</ul>
+<p>Puedes editarlo como cualquier otro quiz. Si el administrador vuelve a cargar el pack, <strong>se reemplazan sus preguntas</strong> y se pierden tus cambios. Si quieres conservar una versión propia, crea un quiz nuevo con otro título.</p>
+<h2>7. Partida en vivo</h2>
+<h3>Antes de empezar</h3>
+<ul>
+<li>Conecta la laptop a la TV (cable HDMI o Chromecast) y pon el navegador en pantalla completa (tecla F11).</li>
+<li>Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles.</li>
+<li>Cada partida aguanta hasta 80 jugadores o equipos.</li>
+</ul>
+<h3>Iniciar la partida</h3>
+<ol>
+<li>Abre el quiz desde <strong>Mis quizzes</strong>.</li>
+<li>En el recuadro verde <strong>¿Listos para jugar?</strong> elige el modo:
+<ul>
+<li><strong>Individual:</strong> cada persona juega con su celular.</li>
+<li><strong>Equipos (un celular por equipo):</strong> cada celular es un equipo. Útil cuando hay niños pequeños o abuelos sin celular.</li>
+</ul>
+</li>
+<li>Toca <strong>Iniciar partida</strong>.</li>
+</ol>
+<p>El recuadro solo aparece si el quiz tiene al menos una pregunta.</p>
+<h3>Sala de espera</h3>
+<p>La pantalla grande muestra el <strong>PIN de 6 dígitos</strong>, el <strong>código QR</strong> con el escudo de Kuiz al centro y la dirección para entrar. A la derecha aparece cada jugador con su avatar en cuanto entra.</p>
+<p><img src="img/tv-espera.webp" alt="Sala de espera en la TV" /></p>
+<p>Cuando estén todos, toca <strong>Empezar</strong>. El botón sale gris mientras no haya ningún jugador.</p>
+<h3>Durante cada pregunta</h3>
+<p>La TV muestra la pregunta, la imagen (si tiene), las opciones con su color y forma, el reloj y cuántos ya respondieron. Los celulares solo muestran los botones de color.</p>
+<p><img src="img/tv-pregunta.webp" alt="Pregunta en la TV" /></p>
+<ul>
+<li>Cada jugador toca el color de la respuesta que cree correcta. <strong>Solo se puede responder una vez.</strong></li>
+<li>La pregunta se cierra sola cuando se acaba el tiempo o cuando respondieron todos.</li>
+<li>Puedes cerrarla antes con <strong>Cerrar pregunta</strong>.</li>
+</ul>
+<h3>Después de cada pregunta</h3>
+<p>La TV marca la respuesta correcta con ✓ y muestra cuántos eligieron cada opción. Cada celular dice <strong>¡Correcto!</strong> con los puntos ganados, <strong>Incorrecto</strong> o <strong>No respondiste</strong>, y el lugar que lleva el jugador.</p>
+<p><img src="img/tv-resultado.webp" alt="Resultado en la TV" /></p>
+<p>Tú eliges qué sigue:</p>
+<ul>
+<li><strong>Siguiente pregunta:</strong> pasa directo a la próxima.</li>
+<li><strong>Ver top 5:</strong> muestra a los 5 primeros con su avatar y sus puntos. Desde ahí toca <strong>Siguiente pregunta</strong>.</li>
+</ul>
+<p><img src="img/tv-top5.webp" alt="Top 5" /></p>
+<h3>Puntaje</h3>
+<p>Una respuesta correcta vale entre <strong>500 y 1000 puntos</strong> según la rapidez: contestar al instante da 1000 y en el último segundo da 500. Una respuesta incorrecta o sin contestar da 0. El servidor mide el tiempo, así que nadie puede hacer trampa con el reloj de su celular.</p>
+<h3>Final</h3>
+<p>Después de la última pregunta toca <strong>Ver podio</strong>. La TV muestra a los 3 primeros en el podio con confeti y, debajo, los lugares 4 y 5. Cada celular muestra su lugar final y sus puntos.</p>
+<p><img src="img/tv-podio.webp" alt="Podio" /></p>
+<p>Para acabar antes de tiempo, toca <strong>Terminar partida</strong> abajo a la derecha. El juego pasa directo al podio.</p>
+<h3>Tema Navidad: nieve y música</h3>
+<p>Si el quiz tiene tema <strong>Navidad</strong>, la TV y los celulares muestran nieve cayendo detrás del juego. Arriba de la pantalla grande hay dos botones:</p>
+<table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>🔇 Música: no / 🎵 Música: sí</strong></td>
+<td>Prende o apaga <em>Jingle Bells</em> con campanitas. Empieza apagada: el navegador solo deja sonar audio después de un clic. Baja de volumen mientras hay una pregunta abierta</td>
+</tr>
+<tr>
+<td><strong>❄️ Nieve: sí / no</strong></td>
+<td>Prende o apaga la nieve en la TV. Se recuerda para la siguiente partida en esa computadora</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>La música suena solo en la TV, no en los celulares. Sube el volumen de la TV o de la laptop.</li>
+<li><em>Jingle Bells</em> es de 1857 y es de dominio público. El navegador la toca nota por nota, sin grabaciones.</li>
+<li>Si el celular de un jugador tiene activado &quot;Reducir movimiento&quot;, no le sale la nieve.</li>
+</ul>
+<h3>Si alguien llega tarde</h3>
+<ul>
+<li>Puede entrar con el mismo PIN o QR en cualquier momento antes del podio.</li>
+<li>La pantalla grande muestra unos segundos un aviso arriba a la derecha, por ejemplo &quot;Ana se unió&quot;, con su avatar.</li>
+<li>Si entra durante una pregunta, puede contestarla con el tiempo que quede, pero gana menos aunque acierte.</li>
+<li>Las preguntas que ya pasaron le cuentan 0 puntos.</li>
+</ul>
+<h3>Si se cae el internet</h3>
+<ul>
+<li><strong>Jugador:</strong> vuelve a abrir la página o espera a que regrese la señal. El celular recuerda quién es y regresa con sus puntos. Si le tocó una pregunta mientras estaba fuera, esa cuenta como no respondida.</li>
+<li><strong>Pantalla grande:</strong> aparece un aviso amarillo &quot;Sin conexión con el servidor. Reintentando…&quot;. El juego sigue en cuanto vuelve la red. Si recargas la página, la partida continúa donde iba.</li>
+<li>Si un jugador borra los datos del navegador o cambia de celular, debe entrar con un apodo nuevo y empieza en 0.</li>
+</ul>
+<h3>Instalar Kuiz como app</h3>
+<p>Puedes dejar Kuiz como un ícono en la pantalla de inicio de tu celular o en el escritorio de tu laptop. Se abre sin la barra del navegador. Los jugadores no necesitan instalar nada.</p>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Android (Chrome)</td>
+<td>Abre la página, toca los tres puntos y elige <strong>Instalar aplicación</strong></td>
+</tr>
+<tr>
+<td>iPhone (Safari)</td>
+<td>Toca <strong>Compartir</strong> y elige <strong>Añadir a pantalla de inicio</strong></td>
+</tr>
+<tr>
+<td>Laptop (Chrome o Edge)</td>
+<td>Toca el ícono de instalar a la derecha de la barra de direcciones</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Anfitriones (solo super admin)</h2>
+<p>El super admin es la cuenta principal de Kuiz. Es el único que ve el botón <strong>Anfitriones</strong> en la barra de arriba. Ahí ve a todos los anfitriones con su usuario, su correo y cuántos quizzes tienen.</p>
+<p><img src="img/anfitriones.webp" alt="Lista de anfitriones" /></p>
+<h3>Dar de alta a un anfitrión</h3>
+<ol>
+<li>Toca <strong>Anfitriones</strong> y luego <strong>+ Nuevo</strong>.</li>
+<li>Escribe su <strong>nombre</strong>, su <strong>usuario</strong> (solo letras, números, punto, guion y guion bajo) y su <strong>correo</strong>.</li>
+<li>Escribe una <strong>contraseña</strong> de al menos 10 caracteres y repítela.</li>
+<li>Toca <strong>Crear anfitrión</strong> y pásale sus datos por un medio privado.</li>
+</ol>
+<p>El nuevo anfitrión entra con su usuario o su correo, crea sus propios quizzes y juega igual que tú. No ve los quizzes de los demás ni puede crear anfitriones.</p>
+<table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;El valor del campo usuario ya está en uso.&quot;</td>
+<td>Ese usuario ya existe; elige otro</td>
+</tr>
+<tr>
+<td>&quot;El valor del campo correo ya está en uso.&quot;</td>
+<td>Ese correo ya tiene cuenta</td>
+</tr>
+<tr>
+<td>&quot;La confirmación de contraseña no coincide.&quot;</td>
+<td>Escribe la misma contraseña en los dos campos</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Privacidad</h2>
+<ul>
+<li>Los jugadores solo dan un <strong>apodo</strong> y un <strong>avatar</strong>. No se pide correo, teléfono ni nombre real.</li>
+<li>Los datos de jugadores y respuestas se borran a los <strong>30 días</strong>.</li>
+<li>Las contraseñas se guardan cifradas; nadie puede leerlas, ni siquiera el administrador.</li>
+</ul>
+<h2>10. Problemas comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No puedo entrar y mis datos son correctos</td>
+<td>Revisa mayúsculas y minúsculas de la contraseña. Si fallaste 5 veces, espera un minuto</td>
+</tr>
+<tr>
+<td>Me saca a la pantalla de entrar</td>
+<td>Tu sesión expiró. Vuelve a entrar; marca &quot;Recordarme&quot; en tu propio dispositivo</td>
+</tr>
+<tr>
+<td>La página se ve sin colores ni estilos</td>
+<td>Avisa al administrador</td>
+</tr>
+<tr>
+<td>La imagen de una pregunta no aparece</td>
+<td>Avisa al administrador</td>
+</tr>
+<tr>
+<td>&quot;403 Forbidden&quot; al abrir un quiz</td>
+<td>Ese quiz es de otro anfitrión; solo su dueño puede editarlo</td>
+</tr>
+<tr>
+<td>&quot;No hay ninguna partida abierta con ese PIN&quot;</td>
+<td>Revisa los 6 dígitos en la TV. Si la partida ya terminó, inicia otra</td>
+</tr>
+<tr>
+<td>&quot;Ese nombre ya está en uso&quot;</td>
+<td>Otro jugador ya tiene ese apodo; que elija uno distinto</td>
+</tr>
+<tr>
+<td>&quot;La partida está llena&quot;</td>
+<td>Ya hay 80 jugadores o equipos</td>
+</tr>
+<tr>
+<td>&quot;Demasiados PIN equivocados&quot;</td>
+<td>Desde esa red se escribieron más de 30 PIN incorrectos en un minuto. Esperen un minuto. Quien escribe el PIN correcto nunca se bloquea</td>
+</tr>
+<tr>
+<td>No sale la opción <strong>Instalar</strong></td>
+<td>La página debe abrir con <code>https://</code></td>
+</tr>
+<tr>
+<td>El botón <strong>Empezar</strong> está gris</td>
+<td>Todavía no entra ningún jugador</td>
+</tr>
+<tr>
+<td>Los celulares tardan en ver la siguiente pregunta</td>
+<td>Es normal un retraso de hasta 1 segundo. Si es mayor, revisa la señal del WiFi</td>
+</tr>
+</tbody>
+</table>
+
+        <p class="pie">Kuiz · Jorxel Web &amp; Design</p>
+    </main>
+</body>
+</html>
