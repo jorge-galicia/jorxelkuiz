@@ -210,7 +210,7 @@ Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El ju
 
 ### Temas: efecto, música y avatares
 
-Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y en los celulares), trae su propia música y ofrece a los jugadores avatares de su mundo. El logo de Jorxel siempre está disponible.
+Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y en los celulares), trae su propia música y ofrece a los jugadores avatares de su mundo. El primer avatar es el logo, y es el que usa quien no elige: en Navidad, el logo de Jorxel con gorro de Santa; en los demás temas, el logo de Kuiz.
 
 | Tema | Efecto | Música | Avatares |
 |---|---|---|---|
@@ -218,7 +218,7 @@ Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y 
 | **Mundo mágico 🧙** | Velas flotando y chispas doradas | Vals misterioso con celesta | Mago, lechuza, varita, dragón, castillo y 10 más |
 | **Cuento de hadas 🏰** | Estrellas que titilan y estrellas fugaces con polvo de hada | Vals de caja de música | Princesa, hada, sirena, unicornio, genio y 10 más |
 | **Galaxia 🚀** | Viaje entre las estrellas | Marcha con metales y timbales | Astronauta, cohete, alien, robot, ovni y 10 más |
-| **Normal** | Ninguno | Ninguna | Los de Navidad |
+| **Normal** | Ninguno | Ninguna | Los de Navidad, con el logo de Kuiz en lugar del de Jorxel |
 
 ![Tema Mundo mágico en la TV](../../public/guias/img/tema-magia.webp)
 

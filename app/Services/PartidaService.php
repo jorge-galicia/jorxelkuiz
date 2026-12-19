@@ -35,6 +35,8 @@ class PartidaService
     public const AVATARES = [
         // Logo de Jorxel Web & Design: avatar por defecto y centro del QR. Imagen propia, no de Noto.
         'jorxel' => 'Jorxel',
+        // Logo de Kuiz (copia de public/marca/kuiz.svg): avatar por defecto de los temas que no son Navidad.
+        'kuiz' => 'Kuiz',
         'reno' => 'Reno', 'santa' => 'Santa Claus', 'mama_noel' => 'Mamá Noel', 'arbol' => 'Árbol de Navidad',
         'muneco' => 'Muñeco de nieve', 'estrella' => 'Estrella', 'regalo' => 'Regalo', 'campana' => 'Campana',
         'galleta' => 'Galleta', 'pinguino' => 'Pingüino', 'angel' => 'Angelito', 'copo' => 'Copo de nieve',
@@ -58,7 +60,10 @@ class PartidaService
         'ninja' => 'Ninja', 'linterna' => 'Sable de luz', 'tierra' => 'Planeta Tierra',
     ];
 
-    /** Avatares que se ofrecen en cada grupo de temas (ver Temas::TEMAS['avatares']). Jorxel va siempre primero. */
+    /**
+     * Avatares que se ofrecen en cada grupo de temas (ver Temas::TEMAS['avatares']).
+     * Antes de ellos va el logo del tema (Temas::TEMAS['logo']), que es el avatar por defecto.
+     */
     public const AVATARES_POR_TEMA = [
         'navidad' => [
             'reno', 'santa', 'mama_noel', 'arbol', 'muneco', 'estrella', 'regalo', 'campana', 'galleta', 'pinguino',
@@ -89,7 +94,7 @@ class PartidaService
     {
         $claves = $tema === null
             ? array_keys(self::AVATARES)
-            : ['jorxel', ...self::AVATARES_POR_TEMA[Temas::datos($tema)['avatares']]];
+            : [Temas::datos($tema)['logo'], ...self::AVATARES_POR_TEMA[Temas::datos($tema)['avatares']]];
 
         return collect($claves)
             ->mapWithKeys(fn ($clave) => [$clave => ['nombre' => self::AVATARES[$clave], 'url' => asset("avatares/$clave.svg")]])

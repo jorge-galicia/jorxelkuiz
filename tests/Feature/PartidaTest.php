@@ -117,9 +117,25 @@ class PartidaTest extends TestCase
             $config = $this->get("/j/{$p->pin}")->assertSee("data-efecto=\"$efecto\"", false)->viewData('config');
 
             $this->assertArrayHasKey($suyo, $config['avatares'], "$tema debe ofrecer $suyo");
-            $this->assertArrayHasKey('jorxel', $config['avatares']);
+            // Fuera de Navidad el avatar por defecto es el logo de Kuiz, no el de Jorxel con gorro de Santa.
+            $this->assertSame('kuiz', $config['avatarDefecto']);
+            $this->assertSame('kuiz', array_key_first($config['avatares']));
+            $this->assertArrayNotHasKey('jorxel', $config['avatares']);
             $this->assertArrayNotHasKey($ajeno, $config['avatares'], "$tema no debe ofrecer $ajeno");
         }
+    }
+
+    public function test_en_navidad_el_avatar_por_defecto_es_jorxel_con_gorro(): void
+    {
+        $p = $this->iniciar();
+        $config = $this->get("/j/{$p->pin}")->viewData('config');
+
+        $this->assertSame('jorxel', $config['avatarDefecto']);
+        $this->assertSame('jorxel', array_key_first($config['avatares']));
+        $this->assertArrayNotHasKey('kuiz', $config['avatares']);
+
+        $this->quiz->update(['tema' => 'normal']);
+        $this->assertSame('kuiz', $this->get("/j/{$p->pin}")->viewData('config')['avatarDefecto']);
     }
 
     public function test_no_se_puede_entrar_con_un_avatar_de_otro_tema(): void

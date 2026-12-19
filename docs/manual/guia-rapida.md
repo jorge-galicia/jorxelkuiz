@@ -11,7 +11,7 @@ Escanea con la cámara el código QR que sale en la pantalla grande. También pu
 ## 2. Escribe tu apodo y elige tu avatar
 
 - Escribe tu **apodo**, de 1 a 20 letras. Si juegan por equipos, escribe el **nombre del equipo**.
-- Toca el **avatar** que más te guste. Si no eliges, juegas con el logo de Jorxel.
+- Toca el **avatar** que más te guste. Si no eliges, juegas con el logo de Kuiz (en Navidad, con el logo de Jorxel con gorro de Santa).
 - Toca **¡Entrar!**.
 
 ![Apodo y avatar](../../public/guias/img/jugador-avatar.webp)

@@ -60,7 +60,7 @@ Cada tema está en `app/Support/Temas.php` (nombre, fondo, efecto, botón y grup
 
 ## Avatares
 
-Son 70 imágenes en `public/avatares`, unas 15 a 25 por tema. `jorxel.svg` es el logo propio de Jorxel Web & Design: es el avatar por defecto y va al centro del QR. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`.
+Son 71 imágenes en `public/avatares`, unas 15 a 25 por tema. `jorxel.svg` es el logo de Jorxel Web & Design con gorro de Santa: es el avatar por defecto del tema Navidad. `kuiz.svg` es una copia de `public/marca/kuiz.svg` y es el avatar por defecto de los demás temas (campo `logo` en `app/Support/Temas.php`); si cambias el logo de Kuiz, cópialo también ahí. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`.
 
 ## App instalable
 

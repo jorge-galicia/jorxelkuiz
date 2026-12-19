@@ -6,6 +6,7 @@ use App\Models\Jugador;
 use App\Models\Partida;
 use App\Services\JuegoException;
 use App\Services\PartidaService;
+use App\Support\Temas;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -57,6 +58,8 @@ class JugarController extends Controller
                 'ahora' => $this->juego->ahoraMs(),
                 // Solo los avatares del tema: son los que el jugador puede elegir.
                 'avatares' => PartidaService::avatares($partida->quiz->tema),
+                // Si el jugador no elige: logo de Jorxel con gorro en Navidad, logo de Kuiz en los demás temas.
+                'avatarDefecto' => Temas::datos($partida->quiz->tema)['logo'],
                 'urls' => [
                     'unirse' => route('jugar.unirse', $pin),
                     'reconectar' => route('jugar.reconectar', $pin),

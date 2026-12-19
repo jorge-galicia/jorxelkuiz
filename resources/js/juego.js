@@ -271,8 +271,8 @@ export function jugador(cfg) {
         e: null,
         yo: null,
         apodo: '',
-        // Si el jugador no elige, juega con el logo de Jorxel.
-        avatar: 'jorxel',
+        // Si el jugador no elige, juega con el logo del tema (Jorxel en Navidad, Kuiz en los demás).
+        avatar: cfg.avatarDefecto ?? 'jorxel',
         avatares: cfg.avatares,
         colores: COLORES,
         errores: {},

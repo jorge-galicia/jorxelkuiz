@@ -6,6 +6,7 @@ namespace App\Support;
  * Temas de la partida: fondo, efecto animado, música y avatares.
  * Las clases de Tailwind de "fondo" se compilan porque app.css incluye app/Support con @source.
  * El efecto y la música están en resources/js/temas.js con la misma clave.
+ * logo: avatar por defecto. El logo de Jorxel con gorro de Santa solo va en Navidad; los demás usan el de Kuiz.
  */
 class Temas
 {
@@ -17,6 +18,7 @@ class Temas
             'efecto' => null,
             'boton' => null,
             'avatares' => 'navidad',
+            'logo' => 'kuiz',
         ],
         'navidad' => [
             'nombre' => 'Navidad 🎄',
@@ -25,6 +27,7 @@ class Temas
             'efecto' => 'nieve',
             'boton' => '❄️ Nieve',
             'avatares' => 'navidad',
+            'logo' => 'jorxel',
         ],
         'magia' => [
             'nombre' => 'Mundo mágico 🧙',
@@ -33,6 +36,7 @@ class Temas
             'efecto' => 'magia',
             'boton' => '🕯️ Velas',
             'avatares' => 'magia',
+            'logo' => 'kuiz',
         ],
         'fantasia' => [
             'nombre' => 'Cuento de hadas 🏰',
@@ -41,6 +45,7 @@ class Temas
             'efecto' => 'estrellas',
             'boton' => '✨ Estrellas',
             'avatares' => 'fantasia',
+            'logo' => 'kuiz',
         ],
         'galaxia' => [
             'nombre' => 'Galaxia 🚀',
@@ -49,6 +54,7 @@ class Temas
             'efecto' => 'galaxia',
             'boton' => '🌌 Estrellas',
             'avatares' => 'galaxia',
+            'logo' => 'kuiz',
         ],
     ];
 
