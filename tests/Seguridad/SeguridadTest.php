@@ -222,4 +222,17 @@ class SeguridadTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false)
             ->assertSee('&lt;script&gt;', false);
     }
+
+    /**
+     * Las pone Apache (public/.htaccess), así que aquí se revisa el archivo; scripts/pre-push.ps1 las revisa en el Apache local.
+     * X-Frame-Options debe ser SAMEORIGIN: con DENY se rompe el pop-up "¿Cómo se juega?", que es un iframe del mismo sitio.
+     */
+    public function test_apache_envia_las_cabeceras_de_seguridad(): void
+    {
+        $htaccess = file_get_contents(public_path('.htaccess'));
+
+        $this->assertStringContainsString('Header always set X-Content-Type-Options "nosniff"', $htaccess);
+        $this->assertStringContainsString('Header always set X-Frame-Options "SAMEORIGIN"', $htaccess);
+        $this->assertMatchesRegularExpression('/Header always set Strict-Transport-Security "max-age=\d{7,}" "expr=%\{HTTPS\} == \'on\'"/', $htaccess);
+    }
 }

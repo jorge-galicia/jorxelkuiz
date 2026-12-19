@@ -95,6 +95,11 @@ Etapa '2. Prueba de seguridad' {
     }
     Write-Host '  Sin secretos en git'
 
+    # Cabeceras de seguridad de public/.htaccess, tal como las manda el Apache local (HSTS solo va con https).
+    $cabeceras = (curl.exe -s -o NUL -D - --max-time 10 "$BaseUrl/login") -join "`n"
+    if ($cabeceras -notmatch '(?im)^x-content-type-options:\s*nosniff') { throw 'Apache no manda X-Content-Type-Options: nosniff (¿mod_headers activo?)' }
+    if ($cabeceras -notmatch '(?im)^x-frame-options:\s*SAMEORIGIN') { throw 'Apache no manda X-Frame-Options: SAMEORIGIN' }
+    Write-Host '  Cabeceras de seguridad OK'
     $exampleDebug = Select-String -Path .env.example -Pattern '^KUIZ_HOST_PASSWORD=.+' -Quiet
     if ($exampleDebug) { throw '.env.example contiene una contraseña de anfitrión' }
 

@@ -1,3 +1,15 @@
+<IfModule mod_headers.c>
+    # Cabeceras de seguridad para todo lo que sirve Apache: páginas, JSON de estado, guías e imágenes.
+    # "always" también las pone en redirecciones y errores.
+    # No adivinar el tipo de archivo (un SVG o JSON nunca se ejecuta como otra cosa).
+    Header always set X-Content-Type-Options "nosniff"
+    # Solo Kuiz puede meterse a sí mismo en un iframe: el pop-up "¿Cómo se juega?" carga /guias/guia-rapida.html.
+    # Con DENY ese pop-up se rompería.
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Solo con HTTPS: el navegador recuerda un año que el sitio va siempre por https. En local (http) no se envía.
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
