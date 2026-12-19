@@ -208,6 +208,10 @@ Después de la última pregunta toca **Ver podio**. La TV muestra a los 3 primer
 
 Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El juego pasa directo al podio.
 
+### Otros productos de Jorxel
+
+Al final del juego, en el celular de cada jugador y abajo del podio en la TV (hay que bajar la pantalla), sale **Conoce nuestros otros productos** con dos botones: **Invitaciones** (https://jorxel.com/invitaciones) y **Q•Smart** (https://jorxel.com/qsmart). También aparecen al final de las dos guías en PDF. Se abren en una pestaña nueva, así que el jugador no pierde su lugar en la partida. En el celular se ven uno debajo del otro, y en pantallas más anchas, lado a lado.
+
 ### Temas: efecto, música y avatares
 
 Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y en los celulares), trae su propia música y ofrece a los jugadores avatares de su mundo. El primer avatar es el logo, y es el que usa quien no elige: en Navidad, el logo de Jorxel con gorro de Santa; en los demás temas, el logo de Kuiz.

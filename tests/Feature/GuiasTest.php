@@ -42,6 +42,34 @@ class GuiasTest extends TestCase
             ->assertSee(asset('guias/guia-rapida.pdf'));
     }
 
+    /** "Conoce nuestros otros productos": los dos enlaces salen al final del juego (TV y celular) y de las guías, en pestaña nueva y sin dar acceso a window.opener. */
+    public function test_los_enlaces_a_otros_productos_abren_en_pestana_nueva(): void
+    {
+        $anfitrion = User::factory()->create();
+        $quiz = $anfitrion->quizzes()->create(['titulo' => 'Q', 'tema' => 'normal']);
+        $pregunta = $quiz->preguntas()->create(['orden' => 1, 'texto' => '¿?', 'tipo' => 'verdadero_falso', 'tiempo_seg' => 10]);
+        $pregunta->opciones()->create(['texto' => 'Verdadero', 'color' => 'azul', 'es_correcta' => true]);
+        config(['kuiz.ruta_estado' => storage_path('framework/testing/kuiz-productos')]);
+        $this->actingAs($anfitrion)->post("/quizzes/{$quiz->id}/partidas", ['modo' => 'individual']);
+        $partida = \App\Models\Partida::sole();
+
+        $paginas = [
+            'TV' => $this->actingAs($anfitrion)->get("/partidas/{$partida->id}")->getContent(),
+            'celular' => $this->get("/j/{$partida->pin}")->getContent(),
+            'manual' => $this->actingAs($anfitrion)->get('/guia')->getContent(),
+            'guía de jugadores (HTML)' => file_get_contents(public_path('guias/guia-rapida.html')),
+        ];
+
+        foreach ($paginas as $donde => $html) {
+            $this->assertStringContainsString('Conoce nuestros otros productos', $html, $donde);
+            foreach (['https://jorxel.com/invitaciones', 'https://jorxel.com/qsmart'] as $url) {
+                $this->assertMatchesRegularExpression('#<a href="'.preg_quote($url, '#').'"[^>]*target="_blank"[^>]*rel="noopener noreferrer"#', $html, "$donde: $url");
+            }
+        }
+
+        \Illuminate\Support\Facades\File::deleteDirectory(config('kuiz.ruta_estado'));
+    }
+
     public function test_existen_los_pdf_y_todas_las_capturas_que_usan_las_guias(): void
     {
         foreach (Guias::DOCUMENTOS as $doc => $datos) {

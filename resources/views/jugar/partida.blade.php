@@ -94,6 +94,7 @@
                 <p class="mt-4 text-3xl font-black">¡Terminó la partida!</p>
                 <p x-show="yo?.lugar" class="mt-3 text-xl">Quedaste en el lugar <b x-text="yo?.lugar"></b> de <span x-text="yo?.jugadores"></span></p>
                 <p class="mt-1 text-xl">con <b x-text="yo?.puntos"></b> puntos</p>
+                @include('partials.productos')
             </div>
 
             <p x-show="aviso" x-text="aviso" class="mx-4 mb-4 rounded-lg bg-black/30 px-3 py-2 text-center text-yellow-300"></p>

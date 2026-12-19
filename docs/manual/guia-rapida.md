@@ -47,6 +47,8 @@ Al final, la pantalla grande muestra el **podio** con los 3 primeros y tu celula
 
 ![Final de la partida](../../public/guias/img/jugador-podio.webp)
 
+Abajo de tu lugar salen los botones **Invitaciones** y **Q•Smart**, otros productos de Jorxel. Si los tocas, se abren en una pestaña nueva y tu partida no se pierde.
+
 ## Si algo falla
 
 | Qué pasa | Qué hacer |

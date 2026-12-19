@@ -41,6 +41,18 @@
         p:has(> img) { text-align: center; break-inside: avoid; }
         img { max-width: 100%; max-height: 520px; border-radius: .9rem; box-shadow: 0 6px 22px rgb(42 10 69 / .18); border: 3px solid #fff; }
         .portada img { box-shadow: none; border: 0; border-radius: 0; max-height: none; }
+        /* "Conoce nuestros otros productos" (partials/productos.blade.php, variante clara). Una columna en celular, dos desde 480 px. */
+        .productos-claro { margin-top: 2.2rem; padding: 1.1rem 1rem 1.25rem; background: #fff; border-radius: 1.1rem; border-top: 6px solid var(--naranja);
+                           box-shadow: 0 2px 10px rgb(42 10 69 / .08); break-inside: avoid; text-align: center; }
+        .productos-titulo { margin: 0 0 .8rem; padding: 0; background: none; border: 0; color: var(--morado); font-size: 1.2rem; }
+        .productos-lista { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+        @media (min-width: 480px) { .productos-lista { grid-template-columns: 1fr 1fr; } }
+        .producto-claro { display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: .7rem 1rem; text-align: left; text-decoration: none;
+                          color: var(--tinta); background: #f4f1f8; border: 2px solid #e3d6f2; border-radius: .9rem; }
+        .producto-claro:hover, .producto-claro:focus-visible { border-color: var(--naranja); outline: none; }
+        .producto-icono { font-size: 1.9rem; line-height: 1; }
+        .producto-nombre { display: block; font-weight: 800; color: var(--morado); font-size: 1.05rem; line-height: 1.2; }
+        .producto-detalle { display: block; font-size: .85rem; color: #5b4f6e; line-height: 1.3; }
         .pie { margin-top: 2.5rem; text-align: center; color: #7a6c8c; font-size: .85rem; }
         @page { size: Letter; margin: 14mm 14mm 16mm; }
         @media print {
@@ -363,6 +375,8 @@
 <p>Después de la última pregunta toca <strong>Ver podio</strong>. La TV muestra a los 3 primeros en el podio con confeti y, debajo, los lugares 4 y 5. Cada celular muestra su lugar final y sus puntos.</p>
 <p><img src="img/tv-podio.webp" alt="Podio" /></p>
 <p>Para acabar antes de tiempo, toca <strong>Terminar partida</strong> abajo a la derecha. El juego pasa directo al podio.</p>
+<h3>Otros productos de Jorxel</h3>
+<p>Al final del juego, en el celular de cada jugador y abajo del podio en la TV (hay que bajar la pantalla), sale <strong>Conoce nuestros otros productos</strong> con dos botones: <strong>Invitaciones</strong> (<a href="https://jorxel.com/invitaciones">https://jorxel.com/invitaciones</a>) y <strong>Q•Smart</strong> (<a href="https://jorxel.com/qsmart">https://jorxel.com/qsmart</a>). También aparecen al final de las dos guías en PDF. Se abren en una pestaña nueva, así que el jugador no pierde su lugar en la partida. En el celular se ven uno debajo del otro, y en pantallas más anchas, lado a lado.</p>
 <h3>Temas: efecto, música y avatares</h3>
 <p>Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y en los celulares), trae su propia música y ofrece a los jugadores avatares de su mundo. El primer avatar es el logo, y es el que usa quien no elige: en Navidad, el logo de Jorxel con gorro de Santa; en los demás temas, el logo de Kuiz.</p>
 <table>
@@ -572,6 +586,27 @@
 </tbody>
 </table>
 
+        <section class="productos productos-claro mx-auto w-full max-w-md text-center " aria-labelledby="otros-productos">
+    <h2 id="otros-productos" class="productos-titulo">Conoce nuestros otros productos</h2>
+    <div class="productos-lista ">
+                    <a href="https://jorxel.com/invitaciones" target="_blank" rel="noopener noreferrer"
+               class="producto-claro">
+                <span aria-hidden="true" class="producto-icono">💌</span>
+                <span class="min-w-0">
+                    <span class="producto-nombre">Invitaciones</span>
+                    <span class="producto-detalle">Bodas, XV años y más</span>
+                </span>
+            </a>
+                    <a href="https://jorxel.com/qsmart" target="_blank" rel="noopener noreferrer"
+               class="producto-claro">
+                <span aria-hidden="true" class="producto-icono">📇</span>
+                <span class="min-w-0">
+                    <span class="producto-nombre">Q•Smart</span>
+                    <span class="producto-detalle">Tarjeta de presentación digital</span>
+                </span>
+            </a>
+            </div>
+</section>
         <p class="pie">Kuiz · Jorxel Web &amp; Design</p>
     </main>
 </body>

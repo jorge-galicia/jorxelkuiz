@@ -154,7 +154,8 @@
                 </template>
             </ol>
 
-            <a href="{{ route('quizzes.edit', $partida->quiz) }}" class="mt-10 rounded-xl bg-white/20 px-6 py-3 text-xl hover:bg-white/30">Volver al quiz</a>
+            <a href="{{ route('quizzes.edit', $partida->quiz) }}" class="mt-8 rounded-xl bg-white/20 px-6 py-3 text-xl hover:bg-white/30">Volver al quiz</a>
+            @include('partials.productos')
         </section>
     </template>
 

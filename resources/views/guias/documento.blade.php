@@ -45,6 +45,18 @@
         p:has(> img) { text-align: center; break-inside: avoid; }
         img { max-width: 100%; max-height: 520px; border-radius: .9rem; box-shadow: 0 6px 22px rgb(42 10 69 / .18); border: 3px solid #fff; }
         .portada img { box-shadow: none; border: 0; border-radius: 0; max-height: none; }
+        /* "Conoce nuestros otros productos" (partials/productos.blade.php, variante clara). Una columna en celular, dos desde 480 px. */
+        .productos-claro { margin-top: 2.2rem; padding: 1.1rem 1rem 1.25rem; background: #fff; border-radius: 1.1rem; border-top: 6px solid var(--naranja);
+                           box-shadow: 0 2px 10px rgb(42 10 69 / .08); break-inside: avoid; text-align: center; }
+        .productos-titulo { margin: 0 0 .8rem; padding: 0; background: none; border: 0; color: var(--morado); font-size: 1.2rem; }
+        .productos-lista { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+        @media (min-width: 480px) { .productos-lista { grid-template-columns: 1fr 1fr; } }
+        .producto-claro { display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: .7rem 1rem; text-align: left; text-decoration: none;
+                          color: var(--tinta); background: #f4f1f8; border: 2px solid #e3d6f2; border-radius: .9rem; }
+        .producto-claro:hover, .producto-claro:focus-visible { border-color: var(--naranja); outline: none; }
+        .producto-icono { font-size: 1.9rem; line-height: 1; }
+        .producto-nombre { display: block; font-weight: 800; color: var(--morado); font-size: 1.05rem; line-height: 1.2; }
+        .producto-detalle { display: block; font-size: .85rem; color: #5b4f6e; line-height: 1.3; }
         .pie { margin-top: 2.5rem; text-align: center; color: #7a6c8c; font-size: .85rem; }
         @page { size: Letter; margin: 14mm 14mm 16mm; }
         @media print {
@@ -74,6 +86,7 @@
             </div>
         </header>
         {!! $contenido !!}
+        @include('partials.productos', ['fondo' => 'claro'])
         <p class="pie">Kuiz · Jorxel Web &amp; Design</p>
     </main>
 </body>
