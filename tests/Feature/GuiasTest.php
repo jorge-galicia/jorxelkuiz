@@ -62,6 +62,10 @@ class GuiasTest extends TestCase
 
         foreach ($paginas as $donde => $html) {
             $this->assertStringContainsString('Conoce nuestros otros productos', $html, $donde);
+            foreach (['productos/invitaciones.png', 'productos/qsmart.svg'] as $logo) {
+                $this->assertStringContainsString('marca/'.$logo, $html, "$donde: falta el logo $logo");
+                $this->assertFileExists(public_path('marca/'.$logo));
+            }
             foreach (['https://jorxel.com/invitaciones', 'https://jorxel.com/qsmart'] as $url) {
                 $this->assertMatchesRegularExpression('#<a href="'.preg_quote($url, '#').'"[^>]*target="_blank"[^>]*rel="noopener noreferrer"#', $html, "$donde: $url");
             }

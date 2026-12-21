@@ -59,6 +59,7 @@ Es la pantalla principal. Muestra tus quizzes con su número de preguntas y su t
 |---|---|---|
 | Título | El nombre del quiz | Obligatorio, máximo 150 caracteres |
 | Tema | La apariencia del juego: fondo, efecto animado, música y avatares | **Navidad**, **Mundo mágico**, **Cuento de hadas**, **Galaxia** o **Normal** (sin efecto ni música). Ver la sección 7, "Temas" |
+| Mezclar el orden de las preguntas | Cada partida nueva baraja las preguntas, para que si lo juegan otra vez no salgan en la misma secuencia | Viene marcada en los quizzes nuevos. Desmárcala si tus preguntas deben ir en un orden fijo, por ejemplo cuando una explica a la anterior |
 | Público | Si otros anfitriones podrán usarlo | Opcional |
 
 3. Toca **Crear quiz**. Pasarás directo a la pantalla del quiz para agregar preguntas.
@@ -129,7 +130,7 @@ En la pantalla del quiz cada pregunta muestra sus opciones, con la correcta en v
 ![Pantalla del quiz](../../public/guias/img/editar-quiz.webp)
 
 - **Editar:** cambia lo necesario y toca **Guardar**. Para quitar la imagen, marca **Quitar imagen** antes de guardar. Si dejas vacía una opción que antes tenía texto, esa opción se elimina.
-- **↑ y ↓:** suben o bajan la pregunta. El número de la izquierda es su lugar en la partida.
+- **↑ y ↓:** suben o bajan la pregunta. El número de la izquierda es su lugar en el editor. Si el quiz tiene marcada la opción **Mezclar el orden de las preguntas**, en cada partida salen en otro orden; el de aquí es solo el orden base.
 - **Borrar:** confirma y las demás se renumeran solas. **No se puede deshacer.**
 
 ## 6. Quizzes listos para jugar
@@ -144,7 +145,7 @@ Kuiz incluye cuatro quizzes completos. Salen en **Mis quizzes** del super admin 
 | **Star Wars: que la Fuerza te acompañe** | 20 (16 y 4) | Galaxia | Jedi, Sith, naves, planetas y droides de la saga |
 
 - Las preguntas de opción múltiple duran 20 segundos y las de verdadero/falso 10.
-- La respuesta correcta va cambiando de color para que nadie gane adivinando.
+- La respuesta correcta va cambiando de color para que nadie gane adivinando, y cada partida las baraja en otro orden.
 - Puedes editarlos como cualquier otro quiz. Si el administrador vuelve a cargar un pack, **se reemplazan sus preguntas** y se pierden tus cambios. Si quieres conservar una versión propia, crea un quiz nuevo con otro título.
 
 ## 7. Partida en vivo
@@ -154,6 +155,7 @@ Kuiz incluye cuatro quizzes completos. Salen en **Mis quizzes** del super admin 
 - Conecta la laptop a la TV (cable HDMI o Chromecast) y pon el navegador en pantalla completa (tecla F11).
 - Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles.
 - Cada partida aguanta hasta 80 jugadores o equipos.
+- Si el quiz mezcla el orden, la TV avisa en cada pregunta su número (**Pregunta 3 de 20**) como siempre, pero no será la tercera del editor. El orden se decide al iniciar la partida y no cambia mientras se juega; con 2 o más preguntas, una partida nueva nunca repite el orden de la anterior.
 
 ### Iniciar la partida
 
@@ -210,7 +212,7 @@ Para acabar antes de tiempo, toca **Terminar partida** abajo a la derecha. El ju
 
 ### Otros productos de Jorxel
 
-Al final del juego, en el celular de cada jugador y abajo del podio en la TV (hay que bajar la pantalla), sale **Conoce nuestros otros productos** con dos botones: **Invitaciones** (https://jorxel.com/invitaciones) y **Q•Smart** (https://jorxel.com/qsmart). También aparecen al final de las dos guías en PDF. Se abren en una pestaña nueva, así que el jugador no pierde su lugar en la partida. En el celular se ven uno debajo del otro, y en pantallas más anchas, lado a lado.
+Al final del juego, en el celular de cada jugador y abajo del podio en la TV (hay que bajar la pantalla), sale **Conoce nuestros otros productos** con dos tarjetas con su logo: **Invitaciones** (https://jorxel.com/invitaciones) y **Q•Smart** (https://jorxel.com/qsmart). También aparecen al final de las dos guías en PDF. Se abren en una pestaña nueva, así que el jugador no pierde su lugar en la partida. En el celular se ven uno debajo del otro, y en pantallas más anchas, lado a lado.
 
 ### Temas: efecto, música y avatares
 

@@ -32,7 +32,7 @@ abstract class PackSeeder extends Seeder
         DB::transaction(function () use ($anfitrion) {
             $quiz = $anfitrion->quizzes()->updateOrCreate(
                 ['titulo' => static::TITULO],
-                ['tema' => static::TEMA, 'publico' => true],
+                ['tema' => static::TEMA, 'publico' => true, 'orden_aleatorio' => true],
             );
 
             $quiz->preguntas()->delete();

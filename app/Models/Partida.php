@@ -11,13 +11,14 @@ class Partida extends Model
     protected $table = 'partidas';
 
     protected $fillable = [
-        'quiz_id', 'pin', 'canal', 'estado', 'fase', 'modo',
+        'quiz_id', 'pin', 'canal', 'estado', 'fase', 'modo', 'orden_preguntas',
         'pregunta_orden', 'pregunta_inicio_ms', 'version', 'iniciada_at', 'terminada_at',
     ];
 
     protected function casts(): array
     {
         return [
+            'orden_preguntas' => 'array',
             'pregunta_orden' => 'integer',
             'pregunta_inicio_ms' => 'integer',
             'version' => 'integer',

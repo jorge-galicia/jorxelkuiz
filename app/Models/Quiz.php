@@ -10,11 +10,11 @@ class Quiz extends Model
 {
     protected $table = 'quizzes';
 
-    protected $fillable = ['user_id', 'titulo', 'tema', 'publico'];
+    protected $fillable = ['user_id', 'titulo', 'tema', 'publico', 'orden_aleatorio'];
 
     protected function casts(): array
     {
-        return ['publico' => 'boolean'];
+        return ['publico' => 'boolean', 'orden_aleatorio' => 'boolean'];
     }
 
     public function user(): BelongsTo

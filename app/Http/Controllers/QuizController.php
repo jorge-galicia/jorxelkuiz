@@ -21,7 +21,7 @@ class QuizController extends Controller
 
     public function create(): View
     {
-        return view('quizzes.form', ['quiz' => new Quiz(['tema' => 'navidad']), 'temas' => Temas::nombres()]);
+        return view('quizzes.form', ['quiz' => new Quiz(['tema' => 'navidad', 'orden_aleatorio' => true]), 'temas' => Temas::nombres()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -66,6 +66,7 @@ class QuizController extends Controller
         ], [], ['titulo' => 'título', 'tema' => 'tema']);
 
         $datos['publico'] = $request->boolean('publico');
+        $datos['orden_aleatorio'] = $request->boolean('orden_aleatorio');
 
         return $datos;
     }

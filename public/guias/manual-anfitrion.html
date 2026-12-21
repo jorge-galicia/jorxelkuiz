@@ -47,13 +47,11 @@
         .productos-titulo { margin: 0 0 .8rem; padding: 0; background: none; border: 0; color: var(--morado); font-size: 1.2rem; }
         .productos-lista { display: grid; grid-template-columns: 1fr; gap: .7rem; }
         @media (min-width: 480px) { .productos-lista { grid-template-columns: 1fr 1fr; } }
-        .producto-claro { display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: .7rem 1rem; text-align: left; text-decoration: none;
-                          color: var(--tinta); background: #f4f1f8; border: 2px solid #e3d6f2; border-radius: .9rem; }
+        .producto-claro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; min-height: 5.5rem; padding: .8rem 1rem;
+                          text-decoration: none; color: var(--tinta); background: #f4f1f8; border: 2px solid #e3d6f2; border-radius: .9rem; }
         .producto-claro:hover, .producto-claro:focus-visible { border-color: var(--naranja); outline: none; }
-        .producto-icono { font-size: 1.9rem; line-height: 1; }
-        .producto-nombre { display: block; font-weight: 800; color: var(--morado); font-size: 1.05rem; line-height: 1.2; }
-        .producto-detalle { display: block; font-size: .85rem; color: #5b4f6e; line-height: 1.3; }
-        .pie { margin-top: 2.5rem; text-align: center; color: #7a6c8c; font-size: .85rem; }
+        .producto-logo { height: 2.5rem; width: auto; max-width: 100%; object-fit: contain; border: 0; border-radius: 0; box-shadow: none; max-height: 2.5rem; }
+        .producto-detalle { display: block; font-size: .85rem; color: #5b4f6e; line-height: 1.3; text-align: center; }        .pie { margin-top: 2.5rem; text-align: center; color: #7a6c8c; font-size: .85rem; }
         @page { size: Letter; margin: 14mm 14mm 16mm; }
         @media print {
             body { background: #fff; font-size: 12pt; }
@@ -172,6 +170,11 @@
 <td><strong>Navidad</strong>, <strong>Mundo mágico</strong>, <strong>Cuento de hadas</strong>, <strong>Galaxia</strong> o <strong>Normal</strong> (sin efecto ni música). Ver la sección 7, &quot;Temas&quot;</td>
 </tr>
 <tr>
+<td>Mezclar el orden de las preguntas</td>
+<td>Cada partida nueva baraja las preguntas, para que si lo juegan otra vez no salgan en la misma secuencia</td>
+<td>Viene marcada en los quizzes nuevos. Desmárcala si tus preguntas deben ir en un orden fijo, por ejemplo cuando una explica a la anterior</td>
+</tr>
+<tr>
 <td>Público</td>
 <td>Si otros anfitriones podrán usarlo</td>
 <td>Opcional</td>
@@ -283,7 +286,7 @@
 <p><img src="img/editar-quiz.webp" alt="Pantalla del quiz" /></p>
 <ul>
 <li><strong>Editar:</strong> cambia lo necesario y toca <strong>Guardar</strong>. Para quitar la imagen, marca <strong>Quitar imagen</strong> antes de guardar. Si dejas vacía una opción que antes tenía texto, esa opción se elimina.</li>
-<li><strong>↑ y ↓:</strong> suben o bajan la pregunta. El número de la izquierda es su lugar en la partida.</li>
+<li><strong>↑ y ↓:</strong> suben o bajan la pregunta. El número de la izquierda es su lugar en el editor. Si el quiz tiene marcada la opción <strong>Mezclar el orden de las preguntas</strong>, en cada partida salen en otro orden; el de aquí es solo el orden base.</li>
 <li><strong>Borrar:</strong> confirma y las demás se renumeran solas. <strong>No se puede deshacer.</strong></li>
 </ul>
 <h2>6. Quizzes listos para jugar</h2>
@@ -326,7 +329,7 @@
 </table>
 <ul>
 <li>Las preguntas de opción múltiple duran 20 segundos y las de verdadero/falso 10.</li>
-<li>La respuesta correcta va cambiando de color para que nadie gane adivinando.</li>
+<li>La respuesta correcta va cambiando de color para que nadie gane adivinando, y cada partida las baraja en otro orden.</li>
 <li>Puedes editarlos como cualquier otro quiz. Si el administrador vuelve a cargar un pack, <strong>se reemplazan sus preguntas</strong> y se pierden tus cambios. Si quieres conservar una versión propia, crea un quiz nuevo con otro título.</li>
 </ul>
 <h2>7. Partida en vivo</h2>
@@ -335,6 +338,7 @@
 <li>Conecta la laptop a la TV (cable HDMI o Chromecast) y pon el navegador en pantalla completa (tecla F11).</li>
 <li>Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles.</li>
 <li>Cada partida aguanta hasta 80 jugadores o equipos.</li>
+<li>Si el quiz mezcla el orden, la TV avisa en cada pregunta su número (<strong>Pregunta 3 de 20</strong>) como siempre, pero no será la tercera del editor. El orden se decide al iniciar la partida y no cambia mientras se juega; con 2 o más preguntas, una partida nueva nunca repite el orden de la anterior.</li>
 </ul>
 <h3>Iniciar la partida</h3>
 <ol>
@@ -376,7 +380,7 @@
 <p><img src="img/tv-podio.webp" alt="Podio" /></p>
 <p>Para acabar antes de tiempo, toca <strong>Terminar partida</strong> abajo a la derecha. El juego pasa directo al podio.</p>
 <h3>Otros productos de Jorxel</h3>
-<p>Al final del juego, en el celular de cada jugador y abajo del podio en la TV (hay que bajar la pantalla), sale <strong>Conoce nuestros otros productos</strong> con dos botones: <strong>Invitaciones</strong> (<a href="https://jorxel.com/invitaciones">https://jorxel.com/invitaciones</a>) y <strong>Q•Smart</strong> (<a href="https://jorxel.com/qsmart">https://jorxel.com/qsmart</a>). También aparecen al final de las dos guías en PDF. Se abren en una pestaña nueva, así que el jugador no pierde su lugar en la partida. En el celular se ven uno debajo del otro, y en pantallas más anchas, lado a lado.</p>
+<p>Al final del juego, en el celular de cada jugador y abajo del podio en la TV (hay que bajar la pantalla), sale <strong>Conoce nuestros otros productos</strong> con dos tarjetas con su logo: <strong>Invitaciones</strong> (<a href="https://jorxel.com/invitaciones">https://jorxel.com/invitaciones</a>) y <strong>Q•Smart</strong> (<a href="https://jorxel.com/qsmart">https://jorxel.com/qsmart</a>). También aparecen al final de las dos guías en PDF. Se abren en una pestaña nueva, así que el jugador no pierde su lugar en la partida. En el celular se ven uno debajo del otro, y en pantallas más anchas, lado a lado.</p>
 <h3>Temas: efecto, música y avatares</h3>
 <p>Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y en los celulares), trae su propia música y ofrece a los jugadores avatares de su mundo. El primer avatar es el logo, y es el que usa quien no elige: en Navidad, el logo de Jorxel con gorro de Santa; en los demás temas, el logo de Kuiz.</p>
 <table>
@@ -591,19 +595,15 @@
     <div class="productos-lista ">
                     <a href="https://jorxel.com/invitaciones" target="_blank" rel="noopener noreferrer"
                class="producto-claro">
-                <span aria-hidden="true" class="producto-icono">💌</span>
-                <span class="min-w-0">
-                    <span class="producto-nombre">Invitaciones</span>
-                    <span class="producto-detalle">Bodas, XV años y más</span>
-                </span>
+                <img src="../marca/productos/invitaciones.png" alt="Invitaciones" width="290" height="82" loading="lazy" decoding="async"
+                     class="producto-logo">
+                <span class="producto-detalle">Invitaciones digitales para bodas y XV años</span>
             </a>
                     <a href="https://jorxel.com/qsmart" target="_blank" rel="noopener noreferrer"
                class="producto-claro">
-                <span aria-hidden="true" class="producto-icono">📇</span>
-                <span class="min-w-0">
-                    <span class="producto-nombre">Q•Smart</span>
-                    <span class="producto-detalle">Tarjeta de presentación digital</span>
-                </span>
+                <img src="../marca/productos/qsmart.svg" alt="Q•Smart" width="565" height="180" loading="lazy" decoding="async"
+                     class="producto-logo">
+                <span class="producto-detalle">Tu tarjeta de presentación digital</span>
             </a>
             </div>
 </section>

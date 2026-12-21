@@ -43,7 +43,7 @@ La fuente de las guías es el Markdown de `docs/manual`:
 - `public/.htaccess` manda las cabeceras de seguridad `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` y, solo con HTTPS, `Strict-Transport-Security` de un año. Necesita `mod_headers` (activo en cPanel y en XAMPP). No cambies `SAMEORIGIN` por `DENY`: rompería el pop-up "¿Cómo se juega?". Con HSTS, el navegador ya no deja abrir el sitio por http durante un año; si algún día el dominio se queda sin SSL, los visitantes que ya entraron no podrán abrirlo hasta renovarlo.
 - Las credenciales de MySQL se leen de `jwd_secrets/jwd-kuiz.php` (ruta en `JWD_SECRETOS` del `.env`). El `.env` no lleva `DB_PASSWORD`.
 - `public/build` no está en git: compila con `npm run build` y súbelo, o compila en el servidor si tiene Node.
-- Después de cada `git pull`: `composer install --no-dev -o`, `php artisan migrate --force`, `php artisan config:cache && php artisan route:cache && php artisan view:cache`.
+- Después de cada `git pull`: `composer install --no-dev -o`, `php artisan migrate --force` (el orden alterno de preguntas agrega dos columnas: `quizzes.orden_aleatorio` y `partidas.orden_preguntas`; los quizzes que ya existían quedan con el orden mezclado activado), `php artisan config:cache && php artisan route:cache && php artisan view:cache`.
 
 ### Tareas programadas
 

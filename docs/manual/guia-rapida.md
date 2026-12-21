@@ -33,6 +33,8 @@ En la pantalla grande sale la pregunta con sus opciones. En tu celular salen bot
 
 Toca el botón de la respuesta que crees correcta. **Solo puedes responder una vez**, así que piénsalo bien.
 
+Si juegas el mismo quiz otra vez, las preguntas pueden salir en otro orden.
+
 ![Botones de respuesta](../../public/guias/img/jugador-botones.webp)
 
 ## 4. Gana puntos
@@ -47,7 +49,7 @@ Al final, la pantalla grande muestra el **podio** con los 3 primeros y tu celula
 
 ![Final de la partida](../../public/guias/img/jugador-podio.webp)
 
-Abajo de tu lugar salen los botones **Invitaciones** y **Q•Smart**, otros productos de Jorxel. Si los tocas, se abren en una pestaña nueva y tu partida no se pierde.
+Abajo de tu lugar salen las tarjetas de **Invitaciones** y **Q•Smart**, otros productos de Jorxel. Si los tocas, se abren en una pestaña nueva y tu partida no se pierde.
 
 ## Si algo falla
 

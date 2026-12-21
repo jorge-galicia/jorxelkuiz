@@ -132,6 +132,7 @@ class PartidaService
             'modo' => $modo,
             'estado' => 'espera',
             'fase' => 'espera',
+            'orden_preguntas' => $quiz->orden_aleatorio ? $this->barajar($quiz) : null,
         ]);
 
         $this->publicar($partida);
@@ -471,15 +472,59 @@ class PartidaService
     }
 
     /**
+     * Ids de las preguntas del quiz en orden al azar. Con 2 o más preguntas nunca repite el orden de la
+     * última partida del mismo quiz, para que quien juega de nuevo vea las preguntas en otra secuencia.
+     *
+     * @return list<int>
+     */
+    private function barajar(Quiz $quiz): array
+    {
+        $ids = $quiz->preguntas()->pluck('id')->all();
+        $anterior = $quiz->partidas()->latest('id')->value('orden_preguntas');
+
+        for ($intento = 0; $intento < 10; $intento++) {
+            shuffle($ids);
+            if (count($ids) < 2 || $ids !== $anterior) {
+                break;
+            }
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Preguntas de la partida en el orden en que se juegan: el que se barajó al crearla,
+     * o el del editor si el quiz no es aleatorio. Se calcula una vez por partida y petición.
+     *
      * @return Collection<int, Pregunta>
      */
     private function preguntas(Partida $p): Collection
     {
-        return $this->preguntas[$p->quiz_id] ??= Pregunta::where('quiz_id', $p->quiz_id)
-            ->orderBy('orden')
-            ->with(['opciones' => fn ($q) => $q->orderBy('id')])
-            ->get()
-            ->values();
+        return $this->preguntas[$p->id] ??= $this->ordenar(
+            Pregunta::where('quiz_id', $p->quiz_id)
+                ->orderBy('orden')
+                ->with(['opciones' => fn ($q) => $q->orderBy('id')])
+                ->get(),
+            $p->orden_preguntas,
+        );
+    }
+
+    /**
+     * Si se borró una pregunta durante la partida, su id sobra y se ignora; si se agregó una, va al final.
+     *
+     * @param  Collection<int, Pregunta>  $todas  en el orden del editor
+     * @param  list<int>|null  $orden
+     * @return Collection<int, Pregunta>
+     */
+    private function ordenar(Collection $todas, ?array $orden): Collection
+    {
+        if (! $orden) {
+            return $todas->values();
+        }
+
+        $posicion = array_flip($orden);
+
+        return $todas->sortBy(fn (Pregunta $q) => $posicion[$q->id] ?? PHP_INT_MAX)->values();
     }
 
     private function pregunta(Partida $p, int $n): Pregunta

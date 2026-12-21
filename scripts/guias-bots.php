@@ -34,7 +34,15 @@ const BOTS = [
 ];
 
 $partida = fn () => $juego->activaPorPin((string) ($op['pin'] ?? '')) ?? throw new RuntimeException('No hay partida con ese PIN');
-$pregunta = fn ($p) => $p->quiz->preguntas()->where('orden', (int) $op['n'])->with('opciones')->firstOrFail();
+// La pregunta n de la partida: si el quiz mezcla el orden, la n-ésima del orden barajado (no la n-ésima del editor).
+$pregunta = function ($p) use ($op) {
+    $n = (int) $op['n'];
+    $id = $p->orden_preguntas[$n - 1] ?? null;
+
+    return $id
+        ? $p->quiz->preguntas()->with('opciones')->findOrFail($id)
+        : $p->quiz->preguntas()->where('orden', $n)->with('opciones')->firstOrFail();
+};
 
 switch ($op['accion'] ?? '') {
     case 'anfitrion':

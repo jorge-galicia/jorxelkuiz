@@ -51,13 +51,11 @@
         .productos-titulo { margin: 0 0 .8rem; padding: 0; background: none; border: 0; color: var(--morado); font-size: 1.2rem; }
         .productos-lista { display: grid; grid-template-columns: 1fr; gap: .7rem; }
         @media (min-width: 480px) { .productos-lista { grid-template-columns: 1fr 1fr; } }
-        .producto-claro { display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: .7rem 1rem; text-align: left; text-decoration: none;
-                          color: var(--tinta); background: #f4f1f8; border: 2px solid #e3d6f2; border-radius: .9rem; }
+        .producto-claro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; min-height: 5.5rem; padding: .8rem 1rem;
+                          text-decoration: none; color: var(--tinta); background: #f4f1f8; border: 2px solid #e3d6f2; border-radius: .9rem; }
         .producto-claro:hover, .producto-claro:focus-visible { border-color: var(--naranja); outline: none; }
-        .producto-icono { font-size: 1.9rem; line-height: 1; }
-        .producto-nombre { display: block; font-weight: 800; color: var(--morado); font-size: 1.05rem; line-height: 1.2; }
-        .producto-detalle { display: block; font-size: .85rem; color: #5b4f6e; line-height: 1.3; }
-        .pie { margin-top: 2.5rem; text-align: center; color: #7a6c8c; font-size: .85rem; }
+        .producto-logo { height: 2.5rem; width: auto; max-width: 100%; object-fit: contain; border: 0; border-radius: 0; box-shadow: none; max-height: 2.5rem; }
+        .producto-detalle { display: block; font-size: .85rem; color: #5b4f6e; line-height: 1.3; text-align: center; }        .pie { margin-top: 2.5rem; text-align: center; color: #7a6c8c; font-size: .85rem; }
         @page { size: Letter; margin: 14mm 14mm 16mm; }
         @media print {
             body { background: #fff; font-size: 12pt; }
@@ -86,7 +84,7 @@
             </div>
         </header>
         {!! $contenido !!}
-        @include('partials.productos', ['fondo' => 'claro'])
+        @include('partials.productos', ['fondo' => 'claro', 'marca' => $enLinea ? asset('marca').'/' : '../marca/'])
         <p class="pie">Kuiz · Jorxel Web &amp; Design</p>
     </main>
 </body>
