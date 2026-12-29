@@ -58,6 +58,15 @@ class PartidaService
         'planeta' => 'Planeta', 'luna' => 'Luna', 'cometa' => 'Cometa', 'satelite' => 'Satélite',
         'estrella_brillante' => 'Estrella brillante', 'telescopio' => 'Telescopio', 'invasor' => 'Invasor',
         'ninja' => 'Ninja', 'linterna' => 'Sable de luz', 'tierra' => 'Planeta Tierra',
+        // Superhéroes (íconos genéricos; también usa 'rayo' y 'robot')
+        'superheroe' => 'Superhéroe', 'escudo' => 'Escudo', 'martillo' => 'Martillo', 'arana' => 'Araña',
+        'pantera' => 'Pantera', 'hormiga' => 'Hormiga', 'arco' => 'Arco y flecha', 'mapache' => 'Mapache',
+        'arbol_viviente' => 'Árbol viviente', 'gema' => 'Gema', 'guantelete' => 'Guantelete', 'biceps' => 'Superfuerza',
+        'fuego' => 'Fuego',
+        // Dinosaurios (también usa 'cometa')
+        'trex' => 'Tiranosaurio', 'saurio' => 'Saurópodo', 'huevo' => 'Huevo', 'hueso' => 'Hueso', 'volcan' => 'Volcán',
+        'palmera' => 'Palmera', 'helecho' => 'Helecho', 'cocodrilo' => 'Cocodrilo', 'tortuga' => 'Tortuga', 'roca' => 'Roca',
+        'diente' => 'Diente', 'pluma' => 'Pluma', 'lupa' => 'Lupa de paleontólogo', 'ave' => 'Ave',
     ];
 
     /**
@@ -81,6 +90,14 @@ class PartidaService
         'galaxia' => [
             'astronauta', 'cohete', 'alien', 'robot', 'ovni', 'planeta', 'luna', 'cometa', 'satelite', 'estrella_brillante',
             'telescopio', 'invasor', 'ninja', 'linterna', 'tierra',
+        ],
+        'heroes' => [
+            'superheroe', 'escudo', 'martillo', 'rayo', 'arana', 'pantera', 'hormiga', 'arco', 'mapache', 'arbol_viviente',
+            'gema', 'guantelete', 'biceps', 'robot', 'fuego',
+        ],
+        'dinos' => [
+            'trex', 'saurio', 'huevo', 'hueso', 'volcan', 'palmera', 'helecho', 'cocodrilo', 'tortuga', 'roca',
+            'diente', 'pluma', 'cometa', 'lupa', 'ave',
         ],
     ];
 

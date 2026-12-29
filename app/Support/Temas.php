@@ -56,6 +56,24 @@ class Temas
             'avatares' => 'galaxia',
             'logo' => 'kuiz',
         ],
+        'heroes' => [
+            'nombre' => 'Superhéroes 🦸',
+            'fondo' => 'bg-linear-to-b from-[#07112e] via-[#2a0a24] to-[#6b0f1a]',
+            'color' => '#07112e',
+            'efecto' => 'heroes',
+            'boton' => '⚡ Energía',
+            'avatares' => 'heroes',
+            'logo' => 'kuiz',
+        ],
+        'dinos' => [
+            'nombre' => 'Dinosaurios 🦖',
+            'fondo' => 'bg-linear-to-b from-[#0d2412] via-[#2c2a0e] to-[#6a2a0b]',
+            'color' => '#0d2412',
+            'efecto' => 'jungla',
+            'boton' => '🌋 Jungla',
+            'avatares' => 'dinos',
+            'logo' => 'kuiz',
+        ],
     ];
 
     /** Para el selector del formulario: clave => nombre. */

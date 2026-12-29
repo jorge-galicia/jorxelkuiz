@@ -8,8 +8,10 @@ use App\Models\User;
 use App\Services\PartidaService;
 use App\Support\Temas;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\DinosauriosSeeder;
 use Database\Seeders\DisneySeeder;
 use Database\Seeders\HarryPotterSeeder;
+use Database\Seeders\MarvelSeeder;
 use Database\Seeders\NavidadMexicanaSeeder;
 use Database\Seeders\StarWarsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,6 +26,8 @@ class PacksTest extends TestCase
         HarryPotterSeeder::class => 20,
         DisneySeeder::class => 20,
         StarWarsSeeder::class => 20,
+        MarvelSeeder::class => 24,
+        DinosauriosSeeder::class => 24,
     ];
 
     protected function setUp(): void
@@ -59,7 +63,7 @@ class PacksTest extends TestCase
     /** Que nadie gane por adivinar el color: la correcta cae en cada color al menos 3 veces. */
     public function test_la_respuesta_correcta_cambia_de_color(): void
     {
-        foreach ([HarryPotterSeeder::class, DisneySeeder::class, StarWarsSeeder::class] as $pack) {
+        foreach ([HarryPotterSeeder::class, DisneySeeder::class, StarWarsSeeder::class, MarvelSeeder::class, DinosauriosSeeder::class] as $pack) {
             $correctas = collect($pack::PREGUNTAS)->filter(fn ($p) => $p[1] !== null)->countBy(fn ($p) => PreguntaRequest::COLORES[$p[2]]);
             foreach (PreguntaRequest::COLORES as $color) {
                 $this->assertGreaterThanOrEqual(3, $correctas[$color] ?? 0, "$pack: pocas correctas en $color");
@@ -77,7 +81,7 @@ class PacksTest extends TestCase
         $this->assertDatabaseCount('opciones', 16 * 4 + 4 * 2);
     }
 
-    public function test_el_seeder_general_carga_los_cuatro_packs(): void
+    public function test_el_seeder_general_carga_los_seis_packs(): void
     {
         putenv('KUIZ_HOST_EMAIL=anfitrion@example.com');
         putenv('KUIZ_HOST_PASSWORD=una-contrasena-larga');
@@ -86,7 +90,7 @@ class PacksTest extends TestCase
 
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertSame(4, Quiz::count());
+        $this->assertSame(6, Quiz::count());
     }
 
     public function test_cada_tema_tiene_avatares_con_imagen(): void

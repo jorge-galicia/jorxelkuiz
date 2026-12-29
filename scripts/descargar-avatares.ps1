@@ -31,6 +31,14 @@ $avatares = [ordered]@{
     astronauta = '1f9d1_200d_1f680'; cohete = '1f680'; alien = '1f47d'; robot = '1f916'; ovni = '1f6f8'
     planeta = '1fa90'; luna = '1f319'; cometa = '2604'; satelite = '1f6f0'; estrella_brillante = '1f31f'
     telescopio = '1f52d'; invasor = '1f47e'; ninja = '1f977'; linterna = '1f526'; tierra = '1f30e'
+    # Superheroes (iconos genericos: Noto no incluye personajes con marca registrada). Tambien usa: rayo, robot.
+    superheroe = '1f9b8'; escudo = '1f6e1'; martillo = '1f528'; arana = '1f577'; pantera = '1f406'
+    hormiga = '1f41c'; arco = '1f3f9'; mapache = '1f99d'; arbol_viviente = '1f333'; gema = '1f48e'
+    guantelete = '1f9e4'; biceps = '1f4aa'; fuego = '1f525'
+    # Dinosaurios. Tambien usa: cometa.
+    trex = '1f996'; saurio = '1f995'; huevo = '1f95a'; hueso = '1f9b4'; volcan = '1f30b'
+    palmera = '1f334'; helecho = '1f33f'; cocodrilo = '1f40a'; tortuga = '1f422'; roca = '1faa8'
+    diente = '1f9b7'; pluma = '1fab6'; lupa = '1f50d'; ave = '1f426'
 }
 
 New-Item -ItemType Directory -Force public/avatares | Out-Null

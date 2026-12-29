@@ -6,6 +6,8 @@
  *   magia     Mundo mágico: velas flotando y chispas doradas que suben.
  *   estrellas Cuento de hadas: estrellas que titilan y estrellas fugaces con polvo de hada.
  *   galaxia   Galaxia: viaje entre estrellas.
+ *   heroes    Superhéroes: chispas de energía y rayos suaves.
+ *   jungla    Dinosaurios: luciérnagas y ceniza de un volcán.
  *
  * Música: el navegador la toca nota por nota con Web Audio; no se descarga ninguna grabación.
  *   Navidad: "Jingle Bells" (James Lord Pierpont, 1857, dominio público).
@@ -171,7 +173,126 @@ const EFECTOS = {
             }
         },
     },
+
+    // Superhéroes: chispas de energía que suben y, cada 4 a 9 segundos, un rayo con un destello suave.
+    // El destello es tenue (10 % de opacidad) y dura medio segundo: nunca parpadea rápido.
+    heroes: {
+        crear: (n) => ({
+            chispas: Array.from({ length: n }, () => chispaHeroe(false)),
+            rayo: null,
+            espera: 2500,
+            destello: 0,
+        }),
+        cuadro(ctx, e, dt, w, h, t) {
+            if (e.destello > 0) {
+                ctx.fillStyle = `rgba(150, 190, 255, ${e.destello * 0.1})`;
+                ctx.fillRect(0, 0, w, h);
+                e.destello -= 0.03 * dt;
+            }
+            for (const c of e.chispas) {
+                c.y -= c.v * dt * 0.0009;
+                c.x += Math.sin(t / 700 + c.fase) * 0.0003 * dt;
+                if (c.y < -0.02) Object.assign(c, chispaHeroe(true));
+                const brillo = 0.4 + 0.6 * Math.abs(Math.sin(t / 350 + c.fase));
+                ctx.fillStyle = `rgba(${c.color}, ${brillo})`;
+                ctx.beginPath();
+                ctx.arc(c.x * w, c.y * h, c.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            e.espera -= dt * 16.7;
+            if (!e.rayo && e.espera <= 0) {
+                e.rayo = { puntos: rayoZigzag(w, h), vida: 1 };
+                e.espera = azar(4000, 9000);
+                e.destello = 1;
+            }
+            if (e.rayo) {
+                const r = e.rayo;
+                ctx.lineJoin = 'round';
+                for (const [ancho, color] of [[9, `rgba(90, 150, 255, ${r.vida * 0.25})`], [3, `rgba(220, 235, 255, ${r.vida})`]]) {
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = ancho;
+                    ctx.beginPath();
+                    r.puntos.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+                    ctx.stroke();
+                }
+                r.vida -= 0.05 * dt;
+                if (r.vida <= 0) e.rayo = null;
+            }
+        },
+    },
+
+    // Dinosaurios: luciérnagas entre la selva y ceniza y brasas que caen de un volcán lejano.
+    jungla: {
+        crear: (n) => ({
+            luciernagas: Array.from({ length: Math.max(10, Math.round(n * 0.5)) }, () => luciernaga()),
+            ceniza: Array.from({ length: n }, () => cenizaVolcan(false)),
+        }),
+        cuadro(ctx, e, dt, w, h, t) {
+            for (const c of e.ceniza) {
+                c.y += c.v * dt * 0.0006;
+                c.x += Math.sin(t / 1300 + c.fase) * 0.0002 * dt;
+                if (c.y > 1.02) Object.assign(c, cenizaVolcan(true));
+                ctx.fillStyle = `rgba(${c.color}, ${c.alpha})`;
+                ctx.beginPath();
+                ctx.arc(c.x * w, c.y * h, c.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            for (const l of e.luciernagas) {
+                l.x += Math.sin(t / 1700 + l.fase) * 0.0004 * dt * l.v;
+                l.y += Math.cos(t / 2100 + l.fase) * 0.0003 * dt * l.v;
+                l.x = (l.x + 1.02) % 1.04 - 0.02;
+                l.y = Math.min(0.97, Math.max(0.3, l.y));
+                const brillo = Math.max(0, Math.sin(t / 650 + l.fase * 3));
+                if (brillo < 0.05) continue;
+                const px = l.x * w;
+                const py = l.y * h;
+                const halo = ctx.createRadialGradient(px, py, 0, px, py, 14);
+                halo.addColorStop(0, `rgba(210, 255, 120, ${brillo * 0.55})`);
+                halo.addColorStop(1, 'rgba(210, 255, 120, 0)');
+                ctx.fillStyle = halo;
+                ctx.fillRect(px - 14, py - 14, 28, 28);
+                ctx.fillStyle = `rgba(245, 255, 190, ${brillo})`;
+                ctx.beginPath();
+                ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        },
+    },
 };
+
+function chispaHeroe(abajo) {
+    const colores = ['255,214,107', '255,96,76', '130,190,255'];
+    return {
+        x: Math.random(), y: abajo ? 1.02 : Math.random(), r: azar(0.7, 2.2), v: azar(0.4, 1.6),
+        fase: azar(0, Math.PI * 2), color: colores[Math.floor(Math.random() * colores.length)],
+    };
+}
+
+/** Rayo en zigzag de arriba hacia el centro de la pantalla. */
+function rayoZigzag(w, h) {
+    let x = azar(0.1, 0.9) * w;
+    let y = 0;
+    const puntos = [[x, y]];
+    const tramos = 9;
+    for (let i = 0; i < tramos; i++) {
+        x += azar(-60, 60);
+        y += (h * 0.62) / tramos;
+        puntos.push([x, y]);
+    }
+    return puntos;
+}
+
+function luciernaga() {
+    return { x: Math.random(), y: azar(0.35, 0.95), fase: azar(0, Math.PI * 2), v: azar(0.4, 1.2) };
+}
+
+function cenizaVolcan(arriba) {
+    const brasa = Math.random() < 0.35;
+    return {
+        x: Math.random(), y: arriba ? -0.02 : Math.random(), r: brasa ? azar(1, 2.4) : azar(0.8, 2),
+        v: azar(0.4, 1.3), fase: azar(0, Math.PI * 2), color: brasa ? '255,150,60' : '200,195,185', alpha: brasa ? 0.85 : 0.4,
+    };
+}
 
 function copo(arriba) {
     return { x: Math.random(), y: arriba ? -0.02 : Math.random(), r: azar(1, 4), v: azar(0.4, 1.5), fase: azar(0, Math.PI * 2), deriva: azar(0.3, 1) };
@@ -302,6 +423,36 @@ const PISTAS = {
         ],
         bajo: ['C3', 'Ab2', 'F2', 'G2', 'C3', 'Eb3', 'F2', 'G2', 'Ab2', 'Bb2', 'G2', 'C3'],
     },
+    // Marcha heroica en sol mayor, con metales y timbales. Melodía original: no es la de ninguna película.
+    heroes: {
+        tempo: 120, compas: 4, voz: 'metal', bajoVoz: 'timbal',
+        melodia: [
+            ['G4', 1], ['D5', 1], ['G5', 2], ['F#5', 1], ['E5', 1], ['D5', 2],
+            ['E4', 1], ['B4', 1], ['E5', 2], ['D5', 1], ['C5', 1], ['B4', 2],
+            ['C5', 1], ['G5', 1], ['E5', 2], ['D5', 1], ['B4', 1], ['G4', 2],
+            ['A4', 1], ['C5', 1], ['E5', 1], ['F#5', 1], ['G5', 2], ['D5', 1], ['B4', 1],
+            ['B4', 1], ['D5', 1], ['G5', 1], ['B5', 1], ['A5', 2], ['F#5', 2],
+            ['G5', 1], ['E5', 1], ['C5', 1], ['E5', 1], ['D5', 3], ['B4', 1],
+            ['E5', 1], ['G5', 1], ['B5', 1], ['G5', 1], ['A5', 1], ['F#5', 1], ['D5', 2],
+            ['G5', 1], ['F#5', 1], ['E5', 1], ['D5', 1], ['G5', 4],
+        ],
+        bajo: ['G2', 'G2', 'E2', 'G2', 'C2', 'G2', 'A2', 'D2', 'G2', 'D2', 'C2', 'G2', 'E2', 'D2', 'D2', 'G2'],
+    },
+    // Percusión de tambores y marimba en la menor pentatónica. Melodía original.
+    jungla: {
+        tempo: 100, compas: 4, voz: 'marimba', bajoVoz: 'timbal',
+        melodia: [
+            ['A3', 1], ['C4', 0.5], ['D4', 0.5], ['E4', 1], ['D4', 1], ['C4', 1], ['A3', 1], ['E3', 2],
+            ['A3', 1], ['C4', 0.5], ['D4', 0.5], ['E4', 1], ['G4', 1], ['E4', 2], ['D4', 1], ['C4', 1],
+            ['D4', 1], ['E4', 0.5], ['G4', 0.5], ['A4', 1], ['G4', 1], ['E4', 1], ['D4', 1], ['C4', 2],
+            ['A3', 0.5], ['C4', 0.5], ['E4', 1], ['D4', 1], ['C4', 1], ['A3', 4],
+            ['A4', 1], ['C5', 0.5], ['D5', 0.5], ['E5', 1], ['D5', 1], ['C5', 1], ['A4', 1], ['E4', 2],
+            ['A4', 1], ['C5', 0.5], ['D5', 0.5], ['E5', 1], ['G5', 1], ['E5', 2], ['D5', 1], ['C5', 1],
+            ['D5', 1], ['E5', 0.5], ['G5', 0.5], ['A5', 1], ['G5', 1], ['E5', 1], ['D5', 1], ['C5', 2],
+            ['A4', 0.5], ['C5', 0.5], ['E5', 1], ['D5', 1], ['C5', 1], ['A4', 4],
+        ],
+        bajo: ['A2', 'A2', 'A2', 'E2', 'D2', 'D2', 'E2', 'A2', 'A2', 'A2', 'C3', 'E2', 'D2', 'D2', 'E2', 'A2'],
+    },
 };
 
 const VOLUMEN = 0.12;
@@ -367,6 +518,7 @@ export class Musica {
             case 'campana': return this.parciales(f, t, Math.max(0.5, duracion), [[1, 0.5], [2, 0.15], [3, 0.05]], salida);
             case 'celesta': return this.parciales(f, t, Math.max(1.3, duracion), [[1, 0.45], [4, 0.07], [6, 0.02]], salida);
             case 'caja': return this.parciales(f, t, Math.max(0.9, duracion), [[1, 0.4], [3, 0.09], [6, 0.03]], salida);
+            case 'marimba': return this.parciales(f, t, Math.max(0.4, Math.min(duracion, 0.9)), [[1, 0.55], [4, 0.14]], salida);
             case 'metal': return this.metal(f, t, duracion, salida);
             case 'timbal': return this.timbal(f, t, salida);
             default: return this.suave(f, t, duracion, salida);

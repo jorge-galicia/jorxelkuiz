@@ -10,8 +10,8 @@ Desde la carpeta del proyecto:
 |---|---|
 | Crear o actualizar las tablas | `php artisan migrate` |
 | Crear o actualizar al super admin (lee `KUIZ_HOST_*` del `.env`) | `php artisan db:seed --class=AnfitrionSeeder` |
-| Cargar o recargar los 4 quizzes listos (también crea al super admin) | `php artisan db:seed` |
-| Cargar o recargar un solo quiz | `php artisan db:seed --class=NavidadMexicanaSeeder` (o `HarryPotterSeeder`, `DisneySeeder`, `StarWarsSeeder`) |
+| Cargar o recargar los 6 quizzes listos (también crea al super admin) | `php artisan db:seed` |
+| Cargar o recargar un solo quiz | `php artisan db:seed --class=NavidadMexicanaSeeder` (o `HarryPotterSeeder`, `DisneySeeder`, `StarWarsSeeder`, `MarvelSeeder`, `DinosauriosSeeder`) |
 | Compilar estilos y scripts | `npm run build` |
 | Habilitar imágenes subidas | `php artisan storage:link` |
 | Revisión completa antes de subir cambios | `powershell -File scripts/pre-push.ps1` |
@@ -61,7 +61,7 @@ Cada tema está en `app/Support/Temas.php` (nombre, fondo, efecto, botón y grup
 
 ## Avatares
 
-Son 71 imágenes en `public/avatares`, unas 15 a 25 por tema. `jorxel.svg` es el logo de Jorxel Web & Design con gorro de Santa: es el avatar por defecto del tema Navidad. `kuiz.svg` es una copia de `public/marca/kuiz.svg` y es el avatar por defecto de los demás temas (campo `logo` en `app/Support/Temas.php`); si cambias el logo de Kuiz, cópialo también ahí. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`.
+Son 98 imágenes en `public/avatares`, unas 15 a 25 por tema. `jorxel.svg` es el logo de Jorxel Web & Design con gorro de Santa: es el avatar por defecto del tema Navidad. `kuiz.svg` es una copia de `public/marca/kuiz.svg` y es el avatar por defecto de los demás temas (campo `logo` en `app/Support/Temas.php`); si cambias el logo de Kuiz, cópialo también ahí. Las otras 25 son de **Noto Emoji** de Google (licencia Apache 2.0), con su licencia en `public/avatares/LICENSE.txt`.
 
 ## App instalable
 

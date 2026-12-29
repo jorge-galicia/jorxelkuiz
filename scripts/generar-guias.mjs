@@ -210,7 +210,7 @@ async function capturas(browser) {
     await foto(jug, 'jugador-podio', 2000);
 
     // Temas: una pregunta en la TV y los avatares en el celular de cada pack.
-    for (const [titulo, tema] of [['Hogwarts', 'magia'], ['Disney', 'fantasia'], ['Star Wars', 'galaxia']]) {
+    for (const [titulo, tema] of [['Hogwarts', 'magia'], ['Disney', 'fantasia'], ['Star Wars', 'galaxia'], ['Marvel', 'heroes'], ['Dinosaurios', 'dinos']]) {
         const url = await urlDeQuiz(cel, titulo);
         if (!url) throw new Error(`No encontré el quiz "${titulo}"`);
         await tv.goto(url);

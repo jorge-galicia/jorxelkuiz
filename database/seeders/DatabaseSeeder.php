@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
             HarryPotterSeeder::class,
             DisneySeeder::class,
             StarWarsSeeder::class,
+            MarvelSeeder::class,
+            DinosauriosSeeder::class,
         ]);
     }
 }

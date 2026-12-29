@@ -135,7 +135,7 @@ En la pantalla del quiz cada pregunta muestra sus opciones, con la correcta en v
 
 ## 6. Quizzes listos para jugar
 
-Kuiz incluye cuatro quizzes completos. Salen en **Mis quizzes** del super admin y son públicos.
+Kuiz incluye seis quizzes completos. Salen en **Mis quizzes** del super admin y son públicos.
 
 | Quiz | Preguntas | Tema | De qué trata |
 |---|---|---|---|
@@ -143,6 +143,8 @@ Kuiz incluye cuatro quizzes completos. Salen en **Mis quizzes** del super admin 
 | **Hogwarts: ¿eres un mago de verdad?** | 20 (16 y 4) | Mundo mágico | Personajes, hechizos, casas, Quidditch y objetos de Harry Potter |
 | **Disney: la magia de los clásicos** | 20 (16 y 4) | Cuento de hadas | Princesas, Pixar, canciones y personajes de Disney |
 | **Star Wars: que la Fuerza te acompañe** | 20 (16 y 4) | Galaxia | Jedi, Sith, naves, planetas y droides de la saga |
+| **Marvel: de Iron Man a Doctor Doom** | 24 (20 y 4) | Superhéroes | De *Iron Man* (2008) a *Avengers: Doomsday* (2026): Vengadores, Piedras del Infinito, Los 4 Fantásticos y Doctor Doom |
+| **Dinosaurios: expedición al Mesozoico** | 24 (20 y 4) | Dinosaurios | T. rex, Triceratops, Velociraptor, el asteroide de Yucatán, un dinosaurio de Coahuila y más |
 
 - Las preguntas de opción múltiple duran 20 segundos y las de verdadero/falso 10.
 - La respuesta correcta va cambiando de color para que nadie gane adivinando, y cada partida las baraja en otro orden.
@@ -224,6 +226,8 @@ Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y 
 | **Mundo mágico 🧙** | Velas flotando y chispas doradas | Vals misterioso con celesta | Mago, lechuza, varita, dragón, castillo y 10 más |
 | **Cuento de hadas 🏰** | Estrellas que titilan y estrellas fugaces con polvo de hada | Vals de caja de música | Princesa, hada, sirena, unicornio, genio y 10 más |
 | **Galaxia 🚀** | Viaje entre las estrellas | Marcha con metales y timbales | Astronauta, cohete, alien, robot, ovni y 10 más |
+| **Superhéroes 🦸** | Chispas de energía y, de vez en cuando, un rayo suave | Marcha heroica con metales y timbales | Escudo, martillo, telaraña, pantera, gema y 10 más |
+| **Dinosaurios 🦖** | Luciérnagas entre la selva y ceniza de un volcán | Tambores y marimba | Tiranosaurio, huevo, hueso, volcán, helecho y 10 más |
 | **Normal** | Ninguno | Ninguna | Los de Navidad, con el logo de Kuiz en lugar del de Jorxel |
 
 ![Tema Mundo mágico en la TV](../../public/guias/img/tema-magia.webp)
@@ -231,6 +235,10 @@ Cada tema cambia el fondo, pone un efecto animado detrás del juego (en la TV y 
 ![Tema Cuento de hadas en la TV](../../public/guias/img/tema-fantasia.webp)
 
 ![Tema Galaxia en la TV](../../public/guias/img/tema-galaxia.webp)
+
+![Tema Superhéroes en la TV](../../public/guias/img/tema-heroes.webp)
+
+![Tema Dinosaurios en la TV](../../public/guias/img/tema-dinos.webp)
 
 Así ve cada jugador los avatares del tema Galaxia en su celular:
 
@@ -241,11 +249,12 @@ Arriba de la pantalla grande hay dos botones:
 | Botón | Qué hace |
 |---|---|
 | **🔇 Música: no / 🎵 Música: sí** | Prende o apaga la música del tema. Empieza apagada: el navegador solo deja sonar audio después de un clic. Baja de volumen mientras hay una pregunta abierta |
-| **Efecto: sí / no** (❄️ Nieve, 🕯️ Velas, ✨ Estrellas o 🌌 Estrellas) | Prende o apaga el efecto en la TV. Se recuerda para la siguiente partida en esa computadora |
+| **Efecto: sí / no** (❄️ Nieve, 🕯️ Velas, ✨ Estrellas, 🌌 Estrellas, ⚡ Energía o 🌋 Jungla) | Prende o apaga el efecto en la TV. Se recuerda para la siguiente partida en esa computadora |
 
 - La música suena solo en la TV, no en los celulares. Sube el volumen de la TV o de la laptop.
-- El navegador toca la música nota por nota, sin grabaciones. *Jingle Bells* (1857) es de dominio público. Las melodías de Mundo mágico, Cuento de hadas y Galaxia son originales de Kuiz: no son las de las películas, que tienen derechos de autor.
+- El navegador toca la música nota por nota, sin grabaciones. *Jingle Bells* (1857) es de dominio público. Las melodías de Mundo mágico, Cuento de hadas, Galaxia, Superhéroes y Dinosaurios son originales de Kuiz: no son las de las películas, que tienen derechos de autor.
 - Si el celular de un jugador tiene activado "Reducir movimiento", no le sale el efecto.
+- En el tema Superhéroes, el rayo sale solo cada 4 a 9 segundos y con un destello muy tenue, para que no moleste a nadie.
 
 ### Si alguien llega tarde
 

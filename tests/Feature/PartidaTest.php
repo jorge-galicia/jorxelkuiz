@@ -110,7 +110,7 @@ class PartidaTest extends TestCase
     public function test_cada_tema_trae_su_efecto_y_sus_avatares(): void
     {
         $p = $this->iniciar();
-        foreach (['magia' => ['magia', 'mago', 'reno'], 'fantasia' => ['estrellas', 'princesa', 'mago'], 'galaxia' => ['galaxia', 'cohete', 'princesa']] as $tema => [$efecto, $suyo, $ajeno]) {
+        foreach (['magia' => ['magia', 'mago', 'reno'], 'fantasia' => ['estrellas', 'princesa', 'mago'], 'galaxia' => ['galaxia', 'cohete', 'princesa'], 'heroes' => ['heroes', 'escudo', 'trex'], 'dinos' => ['jungla', 'trex', 'escudo']] as $tema => [$efecto, $suyo, $ajeno]) {
             $this->quiz->update(['tema' => $tema]);
 
             $this->actingAs($this->anfitrion)->get("/partidas/{$p->id}")->assertSee("data-efecto=\"$efecto\"", false);
