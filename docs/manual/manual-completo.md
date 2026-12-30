@@ -165,9 +165,33 @@ Kuiz incluye seis quizzes completos. Salen en **Mis quizzes** del super admin y 
 2. En el recuadro verde **¿Listos para jugar?** elige el modo:
    - **Individual:** cada persona juega con su celular.
    - **Equipos (un celular por equipo):** cada celular es un equipo. Útil cuando hay niños pequeños o abuelos sin celular.
-3. Toca **Iniciar partida**.
+3. Si quieres que nadie pueda copiar, marca **Modo difícil** (ver abajo).
+4. Toca **Iniciar partida**.
 
 El recuadro solo aparece si el quiz tiene al menos una pregunta.
+
+### Modo difícil (anti copia)
+
+Es un interruptor que eliges al iniciar cada partida. Sirve cuando los jugadores están juntos, por ejemplo en un salón, y no quieres que se copien con un "es la azul" o mirando el celular del vecino.
+
+- **En la TV:** salen la pregunta y los cuadros de respuesta en colores pastel, sin formas. Son los mismos para todos.
+- **En cada celular:** las mismas respuestas aparecen en **otro orden y con otros colores pastel**, también sin formas. A cada jugador le toca un arreglo distinto, y cambia en cada pregunta.
+- **El tiempo no cambia.** Es lo que lo hace difícil: hay que leer el texto de la respuesta, no buscar un color.
+
+![Modo difícil en la TV](../../public/guias/img/dificil-tv.webp)
+
+Así ven la misma pregunta dos jugadores distintos:
+
+![Celular de Ana](../../public/guias/img/dificil-ana.webp)
+
+![Celular de Beto](../../public/guias/img/dificil-beto.webp)
+
+Qué logra y qué no:
+
+- Nadie puede decir "la azul" o "la de arriba a la derecha" y que le sirva a otro, ni copiar el toque de quien tiene al lado.
+- Sí pueden decir la respuesta en voz alta ("Capitán América"). Eso no se puede evitar.
+- Es una medida contra la copia casual, no una seguridad técnica: quien manipule su propio navegador podría saltársela.
+- Los jugadores tienen que saber leer, así que no es buena idea con niños pequeños.
 
 ### Sala de espera
 

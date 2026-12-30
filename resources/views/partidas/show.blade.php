@@ -76,8 +76,9 @@
             <div class="grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
                 <template x-for="o in e.opciones" :key="o.c">
                     <div class="relative flex items-center gap-4 overflow-hidden rounded-2xl px-6 py-5 text-2xl font-bold shadow-lg lg:text-4xl"
-                         :class="[colores[o.c].fondo, e.fase === 'resultado' && e.resultado?.correcta !== o.c ? 'opacity-40' : '']">
-                        <span x-text="colores[o.c].forma"></span>
+                         :class="[e.dificil ? pastel[o.c] + ' text-slate-900' : colores[o.c].fondo, e.fase === 'resultado' && e.resultado?.correcta !== o.c ? 'opacity-40' : '']">
+                        {{-- Modo difícil: pastel y sin forma. Los celulares tienen otros colores y otro orden. --}}
+                        <span x-show="!e.dificil" x-text="colores[o.c].forma"></span>
                         <span class="flex-1" x-text="o.t"></span>
                         <template x-if="e.fase === 'resultado'">
                             <span class="flex items-center gap-3">
@@ -85,7 +86,8 @@
                                 <span class="rounded-lg bg-black/25 px-3" x-text="e.resultado?.conteo?.[o.c] ?? 0"></span>
                             </span>
                         </template>
-                        <span x-show="e.fase === 'resultado'" class="absolute bottom-0 left-0 h-2 bg-white/70"
+                        <span x-show="e.fase === 'resultado'" class="absolute bottom-0 left-0 h-2"
+                              :class="e.dificil ? 'bg-slate-900/50' : 'bg-white/70'"
                               :style="`width: ${(e.resultado?.conteo?.[o.c] ?? 0) / maxConteo() * 100}%`"></span>
                     </div>
                 </template>

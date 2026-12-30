@@ -232,6 +232,42 @@ async function capturas(browser) {
         await esperarTexto(tv, '¡Podio!');
     }
 
+    // Modo difícil: la TV con pasteles fijos y sin formas, y dos celulares que ven las mismas respuestas
+    // en otro orden y con otros colores.
+    {
+        await tv.goto(navidad);
+        await tv.evaluate(() => document.querySelector('input[name="dificil"]').click());
+        await pulsarYNavegar(tv, 'Iniciar partida');
+        const pinDificil = (await tv.title()).match(/\d{6}/)?.[0];
+        bots('unir', { pin: pinDificil });
+
+        const betoCtx = await browser.createBrowserContext();
+        const beto = await betoCtx.newPage();
+        await beto.setViewport(CELULAR);
+        for (const [pagina, apodo] of [[jug, 'Ana'], [beto, 'Beto']]) {
+            await pagina.goto(`${base}/j/${pinDificil}`);
+            await pagina.waitForSelector('#apodo', { visible: true });
+            await pagina.type('#apodo', apodo);
+            await pulsar(pagina, '¡Entrar!');
+            await esperarTexto(pagina, '¡Ya estás dentro!');
+        }
+        await pulsar(tv, 'Empezar');
+        await esperarTexto(tv, 'Pregunta 1 de');
+        const arreglo = (pagina) =>
+            pagina.evaluate(() => [...document.querySelectorAll('[x-show="puedeResponder()"] button[aria-label]')].map((b) => `${b.getAttribute('aria-label')}|${b.className.match(/bg-\w+-200/)?.[0]}`).join(','));
+        await jug.waitForFunction(() => document.querySelectorAll('[x-show="puedeResponder()"] button[aria-label]').length >= 2);
+        await beto.waitForFunction(() => document.querySelectorAll('[x-show="puedeResponder()"] button[aria-label]').length >= 2);
+        if ((await arreglo(jug)) === (await arreglo(beto))) {
+            const datos = (pagina) => pagina.evaluate(() => ({ dificil: window.Alpine.$data(document.querySelector('[x-data]')).e?.dificil, token: Object.entries(localStorage).filter(([k]) => k.startsWith('kuiz:')).map(([k, v]) => `${k}=${String(v).slice(0, 8)}`) }));
+            throw new Error(`Ana y Beto recibieron el mismo arreglo.\nAna: ${await arreglo(jug)} ${JSON.stringify(await datos(jug))}\nBeto: ${await arreglo(beto)} ${JSON.stringify(await datos(beto))}`);
+        }
+        await foto(tv, 'dificil-tv', 900);
+        await foto(jug, 'dificil-ana', 300);
+        await foto(beto, 'dificil-beto', 300);
+        await pulsar(tv, 'Terminar partida');
+        await esperarTexto(tv, '¡Podio!');
+        await betoCtx.close();
+    }
     await anfitrion.close();
     await jugadorCtx.close();
 }

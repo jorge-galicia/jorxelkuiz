@@ -18,7 +18,7 @@ use App\Models\Partida;
 use App\Models\Quiz;
 use App\Services\PartidaService;
 
-$op = getopt('', ['url:', 'jugadores::', 'preguntas::', 'quiz::', 'max-p95::']);
+$op = getopt('', ['url:', 'jugadores::', 'preguntas::', 'quiz::', 'max-p95::', 'dificil']);
 $base = rtrim($op['url'] ?? 'http://localhost/jorxelkuiz/public', '/');
 $n = (int) ($op['jugadores'] ?? 60);
 $maxPreguntas = (int) ($op['preguntas'] ?? 3);
@@ -39,7 +39,8 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
 $juego = app(PartidaService::class);
 $quiz = isset($op['quiz']) ? Quiz::findOrFail($op['quiz']) : Quiz::has('preguntas')->orderBy('id')->firstOrFail();
-$partida = $juego->crear($quiz, 'individual');
+// --dificil: la partida se crea en modo difícil (el servidor publica el interruptor y puntúa igual).
+$partida = $juego->crear($quiz, 'individual', isset($op['dificil']));
 $total = min($maxPreguntas, $quiz->preguntas()->count());
 
 echo "Partida {$partida->pin} del quiz \"{$quiz->titulo}\": $n jugadores, $total preguntas\n";

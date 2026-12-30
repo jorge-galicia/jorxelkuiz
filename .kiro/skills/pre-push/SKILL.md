@@ -33,7 +33,7 @@ Corre el script en segundo plano con la salida a un archivo de `storage/logs/` y
 
 ## 3. Regresión: que no se rompa nada
 
-- `php artisan test` (todas las suites) y `npm run build` pasan.
+- `php artisan test` (todas las suites), `npm run test:js` (barajado del modo difícil) y `npm run build` pasan.
 - Si una prueba existente falla, arregla el código. Solo cambia la prueba si el comportamiento cambió a propósito, y dilo en el reporte.
 
 ## 4. Manual de usuario

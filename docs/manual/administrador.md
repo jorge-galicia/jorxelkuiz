@@ -15,10 +15,11 @@ Desde la carpeta del proyecto:
 | Compilar estilos y scripts | `npm run build` |
 | Habilitar imágenes subidas | `php artisan storage:link` |
 | Revisión completa antes de subir cambios | `powershell -File scripts/pre-push.ps1` |
+| Probar el barajado del modo difícil (JavaScript) | `npm run test:js` |
 | Volver a generar capturas, HTML y PDF de las guías (usa Chrome) | `npm run guias` |
 | Volver a generar los iconos de la app (usa Chrome) | `powershell -File scripts/generar-iconos.ps1` |
 | Volver a descargar los avatares | `powershell -File scripts/descargar-avatares.ps1` |
-| Simular una partida con 60 jugadores (solo local) | `php scripts/simular-partida.php --jugadores=60 --preguntas=3` |
+| Simular una partida con 60 jugadores (solo local; agrega `--dificil` para probar el modo difícil) | `php scripts/simular-partida.php --jugadores=60 --preguntas=3` |
 | Borrar jugadores de más de 30 días y cerrar partidas abandonadas | `php artisan kuiz:limpiar` |
 
 ## Super admin y anfitriones
@@ -66,6 +67,10 @@ Son 98 imágenes en `public/avatares`, unas 15 a 25 por tema. `jorxel.svg` es el
 ## App instalable
 
 La app solo guarda estilos, imágenes y avatares. Si cambias el logo o los avatares, cambia `CACHE` en `public/sw.js` (por ejemplo a `kuiz-estaticos-v2`) para que los navegadores bajen los nuevos.
+
+## Modo difícil
+
+Lo elige el anfitrión al iniciar la partida (`partidas.modo_dificil`, se publica como `dificil` en el JSON de estado). Cada celular baraja por su cuenta el orden y los colores pastel de las opciones, con una semilla que sale de su token y del número de pregunta (`resources/js/dificil.js`); lo que envía al servidor es siempre la clave original de la opción, así que el servidor y el puntaje no cambian. La migración agrega solo esa columna. Las pruebas del barajado están en `tests/js` y corren dentro de la revisión previa al push.
 
 ## Archivos de estado
 

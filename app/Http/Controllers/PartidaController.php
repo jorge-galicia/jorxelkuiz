@@ -26,7 +26,7 @@ class PartidaController extends Controller
 
         $modo = $request->validate(['modo' => ['required', Rule::in(['individual', 'equipos'])]])['modo'];
 
-        return redirect()->route('partidas.show', $this->juego->crear($quiz, $modo));
+        return redirect()->route('partidas.show', $this->juego->crear($quiz, $modo, $request->boolean('dificil')));
     }
 
     public function show(Partida $partida): View

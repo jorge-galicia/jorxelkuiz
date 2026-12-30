@@ -110,6 +110,7 @@ Etapa '2. Prueba de seguridad' {
 # --- 3. Regresión ----------------------------------------------------------
 Etapa '3. Regresión' {
     Ejecutar 'Todas las pruebas' { php artisan test }
+    Ejecutar 'Pruebas de JavaScript (modo dificil)' { npm run test:js }
     Ejecutar 'Compilación del front' { npm run build }
 }
 

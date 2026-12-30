@@ -18,7 +18,7 @@
 
     @if ($quiz->preguntas->isNotEmpty())
         <form method="POST" action="{{ route('partidas.store', $quiz) }}"
-              class="mb-6 flex flex-col gap-3 rounded-xl bg-green-700 p-4 text-white shadow sm:flex-row sm:items-center">
+              class="mb-6 flex flex-col gap-3 rounded-xl bg-green-700 p-4 text-white shadow sm:flex-row sm:flex-wrap sm:items-center">
             @csrf
             <span class="flex-1 text-lg font-bold">¿Listos para jugar?</span>
             <label for="modo" class="sr-only">Modo</label>
@@ -27,6 +27,10 @@
                 <option value="equipos">Equipos (un celular por equipo)</option>
             </select>
             <button class="rounded-lg bg-white px-5 py-3 font-bold text-green-800 hover:bg-green-50">Iniciar partida</button>
+            <label class="flex items-start gap-2 text-sm sm:basis-full">
+                <input type="checkbox" name="dificil" value="1" class="mt-0.5 h-4 w-4 shrink-0">
+                <span><b>Modo difícil</b> <span class="text-white/80">(anti copia: cada celular ve las respuestas en otro orden y con otros colores)</span></span>
+            </label>
         </form>
     @endif
     @error('juego') <div class="mb-4 rounded-lg bg-red-100 px-4 py-3 text-red-800">{{ $message }}</div> @enderror

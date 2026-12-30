@@ -1,6 +1,7 @@
 import axios from 'axios';
 import QRCode from 'qrcode';
 import confetti from 'canvas-confetti';
+import { opcionesDificil, PASTEL_TV } from './dificil';
 import { Musica } from './temas';
 
 // Fuera de Alpine: el AudioContext no debe quedar envuelto en un proxy reactivo.
@@ -157,6 +158,8 @@ export function anfitrion(cfg) {
     return {
         e: cfg.estado,
         colores: COLORES,
+        // Modo difícil: la TV usa pasteles fijos y sin formas; cada celular baraja los suyos.
+        pastel: PASTEL_TV,
         offset: cfg.ahora - Date.now(),
         restante: 0,
         enviando: false,
@@ -265,6 +268,8 @@ export function anfitrion(cfg) {
  */
 export function jugador(cfg) {
     const clave = `kuiz:${cfg.pin}`;
+    // Fuera del objeto reactivo a propósito: se escribe mientras la pantalla se dibuja y no debe volver a dibujarla.
+    let vistaCache = null;
 
     return {
         paso: 'cargando',
@@ -355,6 +360,18 @@ export function jugador(cfg) {
             this.restante = Math.max(0, Math.ceil((this.e.pregunta.fin - (Date.now() + this.offset)) / 1000));
         },
 
+        /**
+         * Opciones tal como se pintan en este celular. Normal: las de la TV, con su color y forma.
+         * Difícil: en otro orden y con pasteles propios de este jugador (ver dificil.js); se calculan
+         * una vez por pregunta para que no se muevan si la pantalla se redibuja.
+         */
+        vistaOpciones() {
+            const opciones = this.e?.opciones ?? [];
+            if (!this.e?.dificil) return opciones.map((o) => ({ ...o, fondo: COLORES[o.c].fondo, forma: COLORES[o.c].forma }));
+            const n = this.e.pregunta?.n;
+            if (vistaCache?.n !== n) vistaCache = { n, opciones: opcionesDificil(opciones, `${localStorage.getItem(clave)}:${n}`) };
+            return vistaCache.opciones;
+        },
         puedeResponder() {
             return this.e?.fase === 'pregunta' && this.respondida !== this.e.pregunta?.n && this.restante > 0;
         },

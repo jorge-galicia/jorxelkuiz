@@ -137,7 +137,10 @@ class PartidaService
         return (int) now()->getTimestampMs();
     }
 
-    public function crear(Quiz $quiz, string $modo): Partida
+    /**
+     * @param  bool  $dificil  Modo anti copia: cada celular ve las opciones en otro orden y con otros colores.
+     */
+    public function crear(Quiz $quiz, string $modo, bool $dificil = false): Partida
     {
         if (! $quiz->preguntas()->exists()) {
             throw new JuegoException('El quiz no tiene preguntas.');
@@ -147,6 +150,7 @@ class PartidaService
             'pin' => $this->pinLibre(),
             'canal' => bin2hex(random_bytes(12)),
             'modo' => $modo,
+            'modo_dificil' => $dificil,
             'estado' => 'espera',
             'fase' => 'espera',
             'orden_preguntas' => $quiz->orden_aleatorio ? $this->barajar($quiz) : null,
@@ -327,6 +331,8 @@ class PartidaService
             'v' => $p->version,
             'fase' => $p->fase,
             'modo' => $p->modo,
+            // Modo difícil: la TV muestra las opciones neutras y cada celular las baraja por su cuenta.
+            'dificil' => (bool) $p->modo_dificil,
             'titulo' => $p->quiz->titulo,
             'tema' => $p->quiz->tema,
             'total' => $preguntas->count(),

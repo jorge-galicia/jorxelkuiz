@@ -37,6 +37,10 @@ Si juegas el mismo quiz otra vez, las preguntas pueden salir en otro orden.
 
 ![Botones de respuesta](../../public/guias/img/jugador-botones.webp)
 
+### Modo difícil
+
+Si el anfitrión lo activa, en tu celular las respuestas salen **en otro orden y con otros colores** que en el de tus compañeros, y sin formas. Lee el texto de cada respuesta: decir "la azul" no le sirve a nadie, porque para cada quien el azul es otra.
+
 ## 4. Gana puntos
 
 - Si aciertas ganas de **500 a 1000 puntos**. Mientras más rápido contestes, más puntos.
