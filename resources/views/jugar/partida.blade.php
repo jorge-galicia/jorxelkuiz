@@ -59,10 +59,15 @@
 
             <div x-show="puedeResponder()" class="grid flex-1 gap-3 p-3" :class="(e.opciones?.length ?? 0) > 2 ? 'grid-cols-2' : 'grid-cols-1'">
                 <template x-for="o in e.opciones ?? []" :key="o.c">
+                    {{-- La pregunta se lee en la pantalla grande: aquí solo van las opciones, con su forma y su texto chico.
+                         El fondo oscuro del texto asegura que se lea sobre el amarillo. --}}
                     <button @click="responder(o.c)" :disabled="enviando" :aria-label="o.t"
-                            class="flex items-center justify-center rounded-2xl font-black shadow-lg transition active:scale-95"
-                            :class="[colores[o.c].fondo, e.pregunta?.tipo === 'verdadero_falso' ? 'text-4xl' : 'text-7xl']"
-                            x-text="e.pregunta?.tipo === 'verdadero_falso' ? o.t : colores[o.c].forma"></button>
+                            class="flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl p-2 font-black shadow-lg transition active:scale-95"
+                            :class="colores[o.c].fondo">
+                        <span class="text-5xl leading-none md:text-7xl" x-text="colores[o.c].forma"></span>
+                        <span class="max-w-full break-words rounded-lg bg-black/30 px-3 py-1 text-center font-semibold leading-tight"
+                              :class="e.pregunta?.tipo === 'verdadero_falso' ? 'text-2xl md:text-4xl' : 'text-sm md:text-xl'" x-text="o.t"></span>
+                    </button>
                 </template>
             </div>
 

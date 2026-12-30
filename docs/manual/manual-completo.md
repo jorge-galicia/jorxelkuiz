@@ -179,7 +179,7 @@ Cuando estén todos, toca **Empezar**. El botón sale gris mientras no haya ning
 
 ### Durante cada pregunta
 
-La TV muestra la pregunta, la imagen (si tiene), las opciones con su color y forma, el reloj y cuántos ya respondieron. Los celulares solo muestran los botones de color.
+La TV muestra la pregunta, la imagen (si tiene), las opciones con su color y forma, el reloj y cuántos ya respondieron. Los celulares no muestran la pregunta: solo las opciones, en botones de color con su forma y el texto de cada respuesta en letra chica (más grande en tabletas). Así nadie tiene que buscar el color en la TV y la pregunta se sigue leyendo en la pantalla grande.
 
 ![Pregunta en la TV](../../public/guias/img/tv-pregunta.webp)
 

@@ -22,14 +22,14 @@ Tu nombre y tu avatar aparecen en la pantalla grande. Espera a que empiece el ju
 
 ## 3. Responde
 
-En la pantalla grande sale la pregunta con sus opciones. En tu celular salen botones del mismo **color y forma**:
+La pregunta se lee en la pantalla grande. En tu celular salen solo las opciones, en botones del mismo **color y forma**, con el texto de cada respuesta en letra chica:
 
 | Pantalla grande | Tu celular |
 |---|---|
-| ▲ opción roja | Botón rojo ▲ |
-| ◆ opción azul | Botón azul ◆ |
-| ● opción amarilla | Botón amarillo ● |
-| ■ opción verde | Botón verde ■ |
+| ▲ opción roja | Botón rojo ▲ con su respuesta |
+| ◆ opción azul | Botón azul ◆ con su respuesta |
+| ● opción amarilla | Botón amarillo ● con su respuesta |
+| ■ opción verde | Botón verde ■ con su respuesta |
 
 Toca el botón de la respuesta que crees correcta. **Solo puedes responder una vez**, así que piénsalo bien.
 
