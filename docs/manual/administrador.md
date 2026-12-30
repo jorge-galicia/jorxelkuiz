@@ -21,6 +21,7 @@ Desde la carpeta del proyecto:
 | Volver a descargar los avatares | `powershell -File scripts/descargar-avatares.ps1` |
 | Simular una partida con 60 jugadores (solo local; agrega `--dificil` para probar el modo difícil) | `php scripts/simular-partida.php --jugadores=60 --preguntas=3` |
 | Borrar jugadores de más de 30 días y cerrar partidas abandonadas | `php artisan kuiz:limpiar` |
+| Meter jugadores de prueba a una partida que tú inicias (local o `kuiz.jorxel.com`) | `php scripts/jugadores-remotos.php --url=https://kuiz.jorxel.com --pin=123456 --jugadores=60` |
 
 ## Super admin y anfitriones
 
@@ -37,6 +38,17 @@ La fuente de las guías es el Markdown de `docs/manual`:
 | `administrador.md` | Administrador | Solo en el repositorio |
 
 `npm run guias` levanta una copia temporal de Kuiz con su propia base SQLite (no toca MySQL), juega una partida de muestra con Chrome, guarda las capturas en `public/guias/img`, escribe los HTML con `php artisan kuiz:guias` e imprime los PDF. Todo eso se sube a git. Córrelo cada vez que cambie una pantalla o el texto de una guía; la revisión antes del push falla si cambió una guía y no sus PDF.
+
+## Probar la carga en producción
+
+`scripts/jugadores-remotos.php` simula celulares reales (una conexión por jugador, consulta cada 500 ms, responde con retraso al azar) contra una partida que ya existe. No necesita contraseña: el anfitrión eres tú.
+
+1. En el sitio crea un quiz de prueba (por ejemplo "Prueba de carga" con 3 preguntas) e inicia una partida con él. Nunca uses un quiz de verdad: los jugadores de prueba quedan guardados en esa partida.
+2. Corre `php scripts/jugadores-remotos.php --url=https://kuiz.jorxel.com --pin=<PIN> --jugadores=60`. Con `--entrada-seg=20` reparte la entrada como si la gente escaneara el QR poco a poco; con `--solo-sala` solo prueba la entrada y la sala de espera.
+3. Cuando diga que entraron, toca **Empezar** y avanza hasta el podio. Al final imprime las latencias y un OK o un FALLA.
+4. Borra el quiz de prueba: se borran con él su partida, sus jugadores y sus respuestas.
+
+Solo apunta a `localhost`, `127.0.0.1` y `kuiz.jorxel.com`; para otro servidor propio agrega `--permitir-remoto`.
 
 ## Producción (cPanel)
 
@@ -71,6 +83,10 @@ La app solo guarda estilos, imágenes y avatares. Si cambias el logo o los avata
 ## Modo difícil
 
 Lo elige el anfitrión al iniciar la partida (`partidas.modo_dificil`, se publica como `dificil` en el JSON de estado). Cada celular baraja por su cuenta el orden y los colores pastel de las opciones, con una semilla que sale de su token y del número de pregunta (`resources/js/dificil.js`); lo que envía al servidor es siempre la clave original de la opción, así que el servidor y el puntaje no cambian. La migración agrega solo esa columna. Las pruebas del barajado están en `tests/js` y corren dentro de la revisión previa al push.
+
+## Filtro de apodos
+
+Las listas están en `config/groserias.php`: `bloqueadas` (expresiones de palabras completas), `compuestas` (frases pegadas como "hijodeputa") y `permitidas` (palabras que nunca se bloquean, como "chingón" y "cabrón"). Para bloquear o permitir otra palabra, edita ese archivo y despliega; con `config:cache` activo corre `php artisan config:cache` después. Las palabras se escriben sin acentos y con las letras repetidas reducidas a una ("shitty" se escribe `shity`), porque así se comparan. La política es bloquear solo groserías fuertes; los modismos suaves se dejan pasar a propósito. Las pruebas están en `tests/Feature/ApodosTest.php`: agrega ahí un caso por cada palabra que cambies.
 
 ## Archivos de estado
 

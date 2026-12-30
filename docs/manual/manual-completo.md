@@ -155,7 +155,7 @@ Kuiz incluye seis quizzes completos. Salen en **Mis quizzes** del super admin y 
 ### Antes de empezar
 
 - Conecta la laptop a la TV (cable HDMI o Chromecast) y pon el navegador en pantalla completa (tecla F11).
-- Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles.
+- Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles. Usa un WiFi estable: el juego consulta al servidor varias veces por segundo, y un WiFi que se corta hace que los celulares se queden trabados.
 - Cada partida aguanta hasta 80 jugadores o equipos.
 - Si el quiz mezcla el orden, la TV avisa en cada pregunta su número (**Pregunta 3 de 20**) como siempre, pero no será la tercera del editor. El orden se decide al iniciar la partida y no cambia mientras se juega; con 2 o más preguntas, una partida nueva nunca repite el orden de la anterior.
 
@@ -293,6 +293,14 @@ Arriba de la pantalla grande hay dos botones:
 - **Pantalla grande:** aparece un aviso amarillo "Sin conexión con el servidor. Reintentando…". El juego sigue en cuanto vuelve la red. Si recargas la página, la partida continúa donde iba.
 - Si un jugador borra los datos del navegador o cambia de celular, debe entrar con un apodo nuevo y empieza en 0.
 
+### Apodos con groserías
+
+Al entrar, Kuiz rechaza los apodos y nombres de equipo con groserías fuertes y le pide al jugador que escriba otro ("Ese apodo no está permitido. Elige otro."). El mensaje no repite la palabra.
+
+- Solo frena las groserías. Los modismos suaves se aceptan: "El más chingón" es un apodo válido.
+- También detecta los disfraces más comunes, como letras repetidas, números en lugar de letras ("p3nd3j0") o letras separadas.
+- No es infalible. Si alguien logra entrar con un apodo que no debía, la pantalla grande lo muestra y puedes pedirle que cambie de apodo; por ahora no hay botón para sacar a un jugador.
+
 ### Instalar Kuiz como app
 
 Puedes dejar Kuiz como un ícono en la pantalla de inicio de tu celular o en el escritorio de tu laptop. Se abre sin la barra del navegador. Los jugadores no necesitan instalar nada.
@@ -341,8 +349,10 @@ El nuevo anfitrión entra con su usuario o su correo, crea sus propios quizzes y
 | "403 Forbidden" al abrir un quiz | Ese quiz es de otro anfitrión; solo su dueño puede editarlo |
 | "No hay ninguna partida abierta con ese PIN" | Revisa los 6 dígitos en la TV. Si la partida ya terminó, inicia otra |
 | "Ese nombre ya está en uso" | Otro jugador ya tiene ese apodo; que elija uno distinto |
+| "Ese apodo no está permitido" | El apodo tiene una grosería; que escriba otro |
 | "La partida está llena" | Ya hay 80 jugadores o equipos |
 | "Demasiados PIN equivocados" | Desde esa red se escribieron más de 30 PIN incorrectos en un minuto. Esperen un minuto. Quien escribe el PIN correcto nunca se bloquea |
 | No sale la opción **Instalar** | La página debe abrir con `https://` |
 | El botón **Empezar** está gris | Todavía no entra ningún jugador |
 | Los celulares tardan en ver la siguiente pregunta | Es normal un retraso de hasta 1 segundo. Si es mayor, revisa la señal del WiFi |
+| A varios jugadores se les traba el celular | Casi siempre es un WiFi intermitente, no el juego. Pídeles que usen sus datos móviles, o cambia a otra red; al volver a abrir la página regresan con sus puntos. En una prueba con 10 celulares, el juego funcionó bien en cuanto se cambió a una red estable |

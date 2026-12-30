@@ -348,7 +348,7 @@
 <h3>Antes de empezar</h3>
 <ul>
 <li>Conecta la laptop a la TV (cable HDMI o Chromecast) y pon el navegador en pantalla completa (tecla F11).</li>
-<li>Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles.</li>
+<li>Todos los celulares deben tener internet. Pueden usar el WiFi de la casa o sus datos móviles. Usa un WiFi estable: el juego consulta al servidor varias veces por segundo, y un WiFi que se corta hace que los celulares se queden trabados.</li>
 <li>Cada partida aguanta hasta 80 jugadores o equipos.</li>
 <li>Si el quiz mezcla el orden, la TV avisa en cada pregunta su número (<strong>Pregunta 3 de 20</strong>) como siempre, pero no será la tercera del editor. El orden se decide al iniciar la partida y no cambia mientras se juega; con 2 o más preguntas, una partida nueva nunca repite el orden de la anterior.</li>
 </ul>
@@ -513,6 +513,13 @@
 <li><strong>Pantalla grande:</strong> aparece un aviso amarillo &quot;Sin conexión con el servidor. Reintentando…&quot;. El juego sigue en cuanto vuelve la red. Si recargas la página, la partida continúa donde iba.</li>
 <li>Si un jugador borra los datos del navegador o cambia de celular, debe entrar con un apodo nuevo y empieza en 0.</li>
 </ul>
+<h3>Apodos con groserías</h3>
+<p>Al entrar, Kuiz rechaza los apodos y nombres de equipo con groserías fuertes y le pide al jugador que escriba otro (&quot;Ese apodo no está permitido. Elige otro.&quot;). El mensaje no repite la palabra.</p>
+<ul>
+<li>Solo frena las groserías. Los modismos suaves se aceptan: &quot;El más chingón&quot; es un apodo válido.</li>
+<li>También detecta los disfraces más comunes, como letras repetidas, números en lugar de letras (&quot;p3nd3j0&quot;) o letras separadas.</li>
+<li>No es infalible. Si alguien logra entrar con un apodo que no debía, la pantalla grande lo muestra y puedes pedirle que cambie de apodo; por ahora no hay botón para sacar a un jugador.</li>
+</ul>
 <h3>Instalar Kuiz como app</h3>
 <p>Puedes dejar Kuiz como un ícono en la pantalla de inicio de tu celular o en el escritorio de tu laptop. Se abre sin la barra del navegador. Los jugadores no necesitan instalar nada.</p>
 <table>
@@ -614,6 +621,10 @@
 <td>Otro jugador ya tiene ese apodo; que elija uno distinto</td>
 </tr>
 <tr>
+<td>&quot;Ese apodo no está permitido&quot;</td>
+<td>El apodo tiene una grosería; que escriba otro</td>
+</tr>
+<tr>
 <td>&quot;La partida está llena&quot;</td>
 <td>Ya hay 80 jugadores o equipos</td>
 </tr>
@@ -632,6 +643,10 @@
 <tr>
 <td>Los celulares tardan en ver la siguiente pregunta</td>
 <td>Es normal un retraso de hasta 1 segundo. Si es mayor, revisa la señal del WiFi</td>
+</tr>
+<tr>
+<td>A varios jugadores se les traba el celular</td>
+<td>Casi siempre es un WiFi intermitente, no el juego. Pídeles que usen sus datos móviles, o cambia a otra red; al volver a abrir la página regresan con sus puntos. En una prueba con 10 celulares, el juego funcionó bien en cuanto se cambió a una red estable</td>
 </tr>
 </tbody>
 </table>

@@ -10,7 +10,7 @@ Escanea con la cámara el código QR que sale en la pantalla grande. También pu
 
 ## 2. Escribe tu apodo y elige tu avatar
 
-- Escribe tu **apodo**, de 1 a 20 letras. Si juegan por equipos, escribe el **nombre del equipo**.
+- Escribe tu **apodo**, de 1 a 20 letras. Si juegan por equipos, escribe el **nombre del equipo**. No se aceptan groserías.
 - Toca el **avatar** que más te guste. Si no eliges, juegas con el logo de Kuiz (en Navidad, con el logo de Jorxel con gorro de Santa).
 - Toca **¡Entrar!**.
 
@@ -61,5 +61,7 @@ Abajo de tu lugar salen las tarjetas de **Invitaciones** y **Q•Smart**, otros 
 |---|---|
 | "No hay ninguna partida abierta con ese PIN" | Revisa los 6 números en la pantalla grande |
 | "Ese nombre ya está en uso" | Alguien ya tiene ese apodo. Escribe otro |
+| "Ese apodo no está permitido" | Tiene una grosería. Escribe otro |
 | Se te fue el internet | Vuelve a abrir la página. Regresas con tus puntos |
+| Tu celular se queda trabado o tarda mucho | Casi siempre es el WiFi, que está intermitente. Apaga el WiFi y usa tus datos móviles, o cámbiate a otra red, y vuelve a abrir la página |
 | Llegaste tarde | Entra con el mismo PIN. Las preguntas que ya pasaron te cuentan 0 |

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Jugador;
 use App\Models\Partida;
+use App\Rules\ApodoPermitido;
 use App\Services\JuegoException;
 use App\Services\PartidaService;
 use App\Support\Temas;
@@ -75,7 +76,7 @@ class JugarController extends Controller
         $partida = $this->partidaPorPin($request, $pin) ?? throw new JuegoException('Esa partida ya terminó o el PIN no existe.', 404);
 
         $datos = $request->validate([
-            'apodo' => ['required', 'string', 'max:20'],
+            'apodo' => ['required', 'string', 'max:20', new ApodoPermitido],
             'avatar' => ['required', Rule::in(array_keys(PartidaService::avatares($partida->quiz->tema)))],
         ], [], ['apodo' => $partida->modo === 'equipos' ? 'nombre del equipo' : 'apodo', 'avatar' => 'avatar']);
 
