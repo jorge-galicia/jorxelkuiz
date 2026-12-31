@@ -123,6 +123,27 @@ Consejo: cambia la posición de la respuesta correcta entre preguntas para que n
 | "El archivo imagen debe ser una imagen." | Sube un archivo de imagen, no PDF ni otro tipo |
 | "...no puede pesar más de 2048 KB." | Reduce la imagen o toma una captura más chica |
 
+### Importar preguntas desde Excel
+Si ya tienes tus preguntas en una hoja de cálculo, no las escribas una por una. En la pantalla del quiz toca **Importar de Excel**.
+
+![Importar preguntas de Excel](../../public/guias/img/importar.webp)
+
+1. Toca **plantilla-preguntas-kuiz.xlsx** para descargar la plantilla. Trae tres hojas: **Instrucciones**, **Ejemplo** (ya llena, para que veas cómo) y **Preguntas** (vacía, la que se importa).
+2. Llena la hoja **Preguntas**, una pregunta por fila desde la fila 2. No cambies los encabezados.
+3. Guarda el archivo como `.xlsx` (máximo 2 MB y 200 preguntas), elígelo y toca **Importar preguntas**.
+
+| Columna | Qué escribir |
+| --- | --- |
+| Pregunta | Hasta 300 caracteres. |
+| Tipo | **Opción múltiple** o **Verdadero/Falso**. Si lo dejas vacío, se toma Verdadero/Falso cuando no hay opciones. |
+| Opción 1 a Opción 4 | Hasta 150 caracteres cada una. Mínimo 2, sin huecos entre ellas. En Verdadero/Falso se dejan vacías. |
+| Correcta | En opción múltiple: el número de la opción (1 a 4), su letra (A a D) o el texto exacto. En Verdadero/Falso: Verdadero o Falso. |
+| Tiempo | 5, 10, 20, 30, 60, 90 o 120 segundos. Vacío: 20 en opción múltiple y 10 en Verdadero/Falso. |
+
+- **Agregar al final** conserva las preguntas que ya tiene el quiz. **Reemplazarlas** las borra antes (y sus imágenes), por eso pide que marques una casilla de confirmación. No se puede deshacer.
+- Si una fila tiene un error, **no se importa nada** y la pantalla te dice qué fila corregir. Arregla el archivo y súbelo de nuevo.
+- Las imágenes no se importan. Agrégalas después desde el editor de cada pregunta.
+
 ### Editar, ordenar y borrar
 
 En la pantalla del quiz cada pregunta muestra sus opciones, con la correcta en verde y marcada con ✓.

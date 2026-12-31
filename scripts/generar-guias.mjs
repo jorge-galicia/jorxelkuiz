@@ -145,6 +145,9 @@ async function capturas(browser) {
     const navidad = await urlDeQuiz(cel, 'Navidad mexicana');
     await cel.goto(navidad);
     await foto(cel, 'editar-quiz');
+    await cel.goto(navidad.replace(/\/edit$/, '/importar'));
+    await foto(cel, 'importar');
+    await cel.goto(navidad);
 
     bots('anfitrion');
     await cel.goto(`${base}/anfitriones`);

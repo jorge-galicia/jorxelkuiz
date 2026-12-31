@@ -3,6 +3,7 @@
 use App\Http\Controllers\AnfitrionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GuiaController;
+use App\Http\Controllers\ImportarPreguntasController;
 use App\Http\Controllers\JugarController;
 use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\PartidaController;
@@ -44,6 +45,10 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::resource('quizzes', QuizController::class)->except('show');
+    Route::get('/plantilla-preguntas.xlsx', [ImportarPreguntasController::class, 'plantilla'])->name('preguntas.plantilla');
+    Route::get('/quizzes/{quiz}/importar', [ImportarPreguntasController::class, 'create'])->name('quizzes.importar.create');
+    Route::post('/quizzes/{quiz}/importar', [ImportarPreguntasController::class, 'store'])
+        ->middleware('throttle:10,1')->name('quizzes.importar.store');
     Route::resource('quizzes.preguntas', PreguntaController::class)
         ->shallow()
         ->except(['index', 'show'])

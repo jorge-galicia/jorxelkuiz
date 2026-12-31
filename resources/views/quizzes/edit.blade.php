@@ -37,7 +37,10 @@
 
     <div class="mb-3 flex items-center justify-between">
         <h2 class="text-xl font-bold">Preguntas ({{ $quiz->preguntas->count() }})</h2>
-        <a href="{{ route('quizzes.preguntas.create', $quiz) }}" class="rounded-lg bg-kuiz-naranja px-4 py-2 font-semibold text-kuiz-tinta hover:bg-kuiz-naranja-oscuro">+ Pregunta</a>
+        <div class="flex gap-2">
+            <a href="{{ route('quizzes.importar.create', $quiz) }}" class="rounded-lg bg-white px-4 py-2 font-semibold text-kuiz-morado shadow hover:bg-slate-50">Importar de Excel</a>
+            <a href="{{ route('quizzes.preguntas.create', $quiz) }}" class="rounded-lg bg-kuiz-naranja px-4 py-2 font-semibold text-kuiz-tinta hover:bg-kuiz-naranja-oscuro">+ Pregunta</a>
+        </div>
     </div>
 
     @forelse ($quiz->preguntas as $pregunta)

@@ -281,6 +281,49 @@
 </tr>
 </tbody>
 </table>
+<h3>Importar preguntas desde Excel</h3>
+<p>Si ya tienes tus preguntas en una hoja de cálculo, no las escribas una por una. En la pantalla del quiz toca <strong>Importar de Excel</strong>.</p>
+<p><img src="img/importar.webp" alt="Importar preguntas de Excel" /></p>
+<ol>
+<li>Toca <strong>plantilla-preguntas-kuiz.xlsx</strong> para descargar la plantilla. Trae tres hojas: <strong>Instrucciones</strong>, <strong>Ejemplo</strong> (ya llena, para que veas cómo) y <strong>Preguntas</strong> (vacía, la que se importa).</li>
+<li>Llena la hoja <strong>Preguntas</strong>, una pregunta por fila desde la fila 2. No cambies los encabezados.</li>
+<li>Guarda el archivo como <code>.xlsx</code> (máximo 2 MB y 200 preguntas), elígelo y toca <strong>Importar preguntas</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Qué escribir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pregunta</td>
+<td>Hasta 300 caracteres.</td>
+</tr>
+<tr>
+<td>Tipo</td>
+<td><strong>Opción múltiple</strong> o <strong>Verdadero/Falso</strong>. Si lo dejas vacío, se toma Verdadero/Falso cuando no hay opciones.</td>
+</tr>
+<tr>
+<td>Opción 1 a Opción 4</td>
+<td>Hasta 150 caracteres cada una. Mínimo 2, sin huecos entre ellas. En Verdadero/Falso se dejan vacías.</td>
+</tr>
+<tr>
+<td>Correcta</td>
+<td>En opción múltiple: el número de la opción (1 a 4), su letra (A a D) o el texto exacto. En Verdadero/Falso: Verdadero o Falso.</td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td>5, 10, 20, 30, 60, 90 o 120 segundos. Vacío: 20 en opción múltiple y 10 en Verdadero/Falso.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Agregar al final</strong> conserva las preguntas que ya tiene el quiz. <strong>Reemplazarlas</strong> las borra antes (y sus imágenes), por eso pide que marques una casilla de confirmación. No se puede deshacer.</li>
+<li>Si una fila tiene un error, <strong>no se importa nada</strong> y la pantalla te dice qué fila corregir. Arregla el archivo y súbelo de nuevo.</li>
+<li>Las imágenes no se importan. Agrégalas después desde el editor de cada pregunta.</li>
+</ul>
 <h3>Editar, ordenar y borrar</h3>
 <p>En la pantalla del quiz cada pregunta muestra sus opciones, con la correcta en verde y marcada con ✓.</p>
 <p><img src="img/editar-quiz.webp" alt="Pantalla del quiz" /></p>
